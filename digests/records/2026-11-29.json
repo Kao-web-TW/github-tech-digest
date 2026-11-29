@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-29",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-11-27 stars:>=20 | topic:machine-learning created:>=2026-11-27 stars:>=20 | topic:llm created:>=2026-11-27 stars:>=20 | topic:ai-agent created:>=2026-11-27 stars:>=20 | topic:generative-ai created:>=2026-11-27 stars:>=20",
+  "notice": {
+    "lede": "今日候選數量異常稀少，僅 3 個 repo 符合條件。",
+    "body": "過去兩天內（2026-11-27 起）五個 AI/ML 相關 topic 中，新建且達 20 星以上的 repo 數量遠低於以往，topic:llm 與 topic:generative-ai 甚至零筆命中。這可能反映近期單日新建倉庫量的自然波動，或是搜尋索引對極新 repo 的收錄延遲，建議留意後續幾天候選量是否恢復正常範圍。"
+  },
+  "candidates": [
+    {
+      "full_name": "Red2076-arch/waifu2x-image-upscaler-windows",
+      "html_url": "https://github.com/Red2076-arch/waifu2x-image-upscaler-windows",
+      "stars": 1116,
+      "selected": true,
+      "summary": "把 waifu2x-ncnn-vulkan 封裝成免裝 CUDA 的 Windows 桌面應用，用 AI 放大／去噪動畫與照片圖片，支援跨廠牌 GPU（Vulkan 加速）與批次處理。",
+      "tech": "ncnn 推理框架 + Vulkan GPU 加速，底層為 waifu2x 超解析度模型；同時提供 GUI 與 CLI（waifu2x-ncnn-vulkan.exe）雙模式。",
+      "feasibility": "高 — 下載 release zip 即可執行，免 CUDA、免安裝，可在一般 Windows 顯卡（Intel/AMD/NVIDIA）直接跑；原始碼可用 CMake 跨平台建置。",
+      "limits": "官方發布僅 Windows GUI；本質是現有 waifu2x-ncnn-vulkan 的包裝與美化，非全新模型；效能受 GPU/VRAM 與圖片解析度限制。",
+      "reason": "star 數高（1116）、功能完整且本地可行性佳，是成熟可用的 AI 影像增強工具，選入。"
+    },
+    {
+      "full_name": "Emirborovac/phone-connector-for-claude",
+      "html_url": "https://github.com/Emirborovac/phone-connector-for-claude",
+      "stars": 93,
+      "selected": true,
+      "summary": "讓 Claude Code 透過 Android Emulator 或真實手機（ADB）操作手機 App（Email、LinkedIn、Instagram、Facebook、X、YouTube），協助讀信、回覆、發文，並在真正送出前先讓使用者確認。",
+      "tech": "Claude Code plugin/skill + Android ADB 操作（screen dump 轉文字清單、tap/type/scroll），搭配 Android Emulator（Google 官方）或實機連線；無需 root。",
+      "feasibility": "中 — 純本機執行（ADB + Python script），但需安裝 Java、Android SDK/Emulator（約 2GB+ 下載）或改用實機（僅需約 10MB adb）；首次設定約 10-20 分鐘。",
+      "limits": "僅支援 Android（無 iOS）；部分 App（多數銀行 App）在模擬器上無法執行；目前輸入僅支援英文字元/符號；操作速度受限於畫面讀取（1-4 秒/次），非即時互動場景。",
+      "reason": "把 AI agent 能力延伸到真實手機 App 操作，概念新穎且內建送出前人工確認的安全機制，雖 star 數（93）不高但功能完整可行，選入。"
+    },
+    {
+      "full_name": "shifulegend/claude-ready",
+      "html_url": "https://github.com/shifulegend/claude-ready",
+      "stars": 21,
+      "selected": true,
+      "summary": "提供 `/claude-ready` 這個 Claude Code skill，自動稽查專案並產生/合併 CLAUDE.md、路徑範圍的 `.claude/rules/`，以及 `.claude/settings.json` 的權限與 hooks 設定。",
+      "tech": "Shell script 安裝器（install.sh）+ Claude Code skill（SKILL.md）驅動的互動式問答流程，無額外 AI 模型依賴。",
+      "feasibility": "高 — 純 bash/skill，提供 `--global`/`--repo`/`--symlink` 三種安裝模式，支援 dry-run 預覽，幾分鐘內可套用到既有專案。",
+      "limits": "僅服務 Claude Code 使用者（非通用 AI 工具）；star 數偏低（21）且剛建立，社群驗證有限；會寫入專案設定檔，需人工 review 以避免覆蓋既有設定。",
+      "reason": "推測：雖然 star 數較低且屬新建專案，但解決 Claude Code 專案設定的真實痛點、本地可行性高、文件完整，予以選入補足今日候選數量不足。"
+    }
+  ]
+}
