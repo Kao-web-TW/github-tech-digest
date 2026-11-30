@@ -65,7 +65,10 @@ def commit_and_push(paths: list[Path], repo_root: Path, message: str) -> None:
     relatives = [str(path.relative_to(repo_root)) for path in paths]
     subprocess.run(["git", "add", *relatives], cwd=repo_root, check=True)
     subprocess.run(["git", "commit", "-m", message], cwd=repo_root, check=True)
-    subprocess.run(["git", "push"], cwd=repo_root, check=True)
+    # Each daily routine run starts on a fresh branch with no upstream yet,
+    # so a bare `git push` fails with "no upstream configured". Set it
+    # explicitly on every push (a no-op once it's already tracking).
+    subprocess.run(["git", "push", "-u", "origin", "HEAD"], cwd=repo_root, check=True)
 
 
 if __name__ == "__main__":
