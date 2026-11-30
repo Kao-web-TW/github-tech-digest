@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-30",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-11-28 stars:>=20 | topic:machine-learning created:>=2026-11-28 stars:>=20 | topic:llm created:>=2026-11-28 stars:>=20 | topic:ai-agent created:>=2026-11-28 stars:>=20 | topic:generative-ai created:>=2026-11-28 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜非常單薄，只有 2 個新 repo 在 48 小時內累積到 20 star 以上，且其中一個涉及移除模型安全防護，不適合正面推薦。",
+    "body": "今天 5 個 topic 的搜尋合計只找到 2 個符合條件的新 repo，顯示這兩天 GitHub 上新建立且快速衝星的 AI 專案數量明顯偏低（相較以往每日常見 10-30 個候選的量級）。其中 Oathbreaker-AI/oathburn 是知名「abliteration」工具 Heretic 的維護分支，用途是自動移除開源模型的拒答/審查機制；雖然技術上有趣（屬於可本地執行的模型編輯工具），但其核心賣點是繞過模型的安全防護與審查，與本精選想呈現「負責任可用的 AI 整合工具」的方向有落差，因此本次不列入精選，僅記錄觀察。另一個候選 shifulegend/claude-ready 則是實用的 Claude Code 開發輔助 skill，列入精選。"
+  },
+  "candidates": [
+    {
+      "full_name": "shifulegend/claude-ready",
+      "html_url": "https://github.com/shifulegend/claude-ready",
+      "stars": 92,
+      "selected": true,
+      "summary": "提供一個 Claude Code skill（/claude-ready），掃描既有 repo 的專案設定（package.json、pyproject.toml、CI workflow、既有 CLAUDE.md/.claude 設定等），互動式產生精簡的 CLAUDE.md、依路徑範圍生效的 .claude/rules/，以及 .claude/settings.json 的權限與 hooks 設定，用來取代每個新專案重複手動建置 Claude Code 設定的流程。",
+      "tech": "純 Bash 腳本 + Claude Code 自訂 skill（Markdown 指令定義），不涉及額外模型訓練或推論，執行時由 Claude Code CLI 本身讀取專案檔案並產生設定檔。",
+      "feasibility": "可行性高：只需要 Claude Code CLI（建議 v2.1.286+）、git、bash（含 Windows 的 Git Bash/WSL），依 global/per-repo/symlink 三種方式安裝 skill 後即可在任意本地專案執行 /claude-ready，沒有外部服務依賴。",
+      "limits": "依賴 Claude Code CLI 本身的版本與行為（部分功能如 /doctor prompt-audit、/auto-mode-setup 需要較新版本）；產生的設定品質仍取決於 Claude 對專案的判讀，複雜/多語言 monorepo 可能需要手動調整；目前 star 數剛起步（92），社群驗證有限。",
+      "reason": "實用且可立即在本地落地的 Claude Code 開發輔助工具，能解決重複建置專案 AI 協作設定的痛點，技術門檻低、對本精選讀者（Claude Code 使用者）高度相關。"
+    },
+    {
+      "full_name": "Oathbreaker-AI/oathburn",
+      "html_url": "https://github.com/Oathbreaker-AI/oathburn",
+      "stars": 92,
+      "selected": false,
+      "reason": "技術上是知名 abliteration 工具 Heretic 的維護分支，核心功能是自動移除開源權重 LLM 的拒答與審查機制（README 明確以此為預設行為），雖可本地執行且有一定技術含量，但主要用途是繞過模型的安全防護，與本精選希望呈現「負責任可用的 AI 整合工具」方向不符，故不列入精選（編輯判斷，非品質問題）。"
+    }
+  ]
+}
