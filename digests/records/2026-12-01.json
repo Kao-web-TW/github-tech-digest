@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-01",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-11-29 stars:>=20 | topic:machine-learning created:>=2026-11-29 stars:>=20 | topic:llm created:>=2026-11-29 stars:>=20 | topic:ai-agent created:>=2026-11-29 stars:>=20 | topic:generative-ai created:>=2026-11-29 stars:>=20",
+  "notice": {
+    "lede": "今日候選榜幾乎全被假冒知名開源 AI 工具的釣魚/惡意安裝包範本佔據,真正新專案僅有 1 個。",
+    "body": "本次 topic:llm 搜尋命中的 18 個候選中,有 17 個呈現高度一致的模板特徵:repo 名稱多為「<知名工具>-fp8」或「<知名工具>-portable」,描述欄位重複堆疊關鍵字(例如「Oobabooga Webui, Oobabooga Webui Windows, Oobabooga Webui, Oobabooga」),README 幾乎逐字相同,僅替換工具名稱(Oobabooga、Applio、FaceFusion、LDSR、SwarmUI、Fooocus、GPT4All、Upscayl、GPT-2、Uncensored、Pinokio、Qwen、ChatTTS、Flowframes、Langflow 等),並導向一個「Setup & Download Portal」頁面誘導下載執行檔。這是典型的 GitHub SEO 垂钓/惡意軟體散布手法,假冒熱門 AI 工具吸引搜尋流量,強烈建議使用者不要下載這些 repo 提供的任何安裝檔。其餘 4 個 topic(artificial-intelligence、machine-learning、ai-agent、generative-ai)在近 2 天、star>=20 的篩選條件下完全沒有命中,顯示近期新建且快速獲星的專案很少,今日唯一收錄的是 mhmdsalahsebai/byrgi,一個自架 LLM 基礎設施控制平面。"
+  },
+  "candidates": [
+    {
+      "full_name": "mays69426/oobabooga-webui",
+      "html_url": "https://github.com/mays69426/oobabooga-webui",
+      "stars": 502,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "lrahimi24/applio-fp8",
+      "html_url": "https://github.com/lrahimi24/applio-fp8",
+      "stars": 331,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "closure5573/facefusion-fp8",
+      "html_url": "https://github.com/closure5573/facefusion-fp8",
+      "stars": 326,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "samlheath/ldsr-portable-x64",
+      "html_url": "https://github.com/samlheath/ldsr-portable-x64",
+      "stars": 285,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "seleniumartifact/t2i-fp8",
+      "html_url": "https://github.com/seleniumartifact/t2i-fp8",
+      "stars": 285,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "lacquerflaky83/swarmui-cuda",
+      "html_url": "https://github.com/lacquerflaky83/swarmui-cuda",
+      "stars": 274,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "protobufrafters13/fooocus-fp8",
+      "html_url": "https://github.com/protobufrafters13/fooocus-fp8",
+      "stars": 249,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "kiln-port/gpt4all-portable",
+      "html_url": "https://github.com/kiln-port/gpt4all-portable",
+      "stars": 239,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "rebecca36334/upscayl-local-ai",
+      "html_url": "https://github.com/rebecca36334/upscayl-local-ai",
+      "stars": 217,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "gaborhood/ldsr-portable",
+      "html_url": "https://github.com/gaborhood/ldsr-portable",
+      "stars": 215,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "Jeffereyn163/gpt2-webui",
+      "html_url": "https://github.com/Jeffereyn163/gpt2-webui",
+      "stars": 209,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "reeves403/uncensored-fp8",
+      "html_url": "https://github.com/reeves403/uncensored-fp8",
+      "stars": 197,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "pebblelumen31/pinokio-local-ai",
+      "html_url": "https://github.com/pebblelumen31/pinokio-local-ai",
+      "stars": 194,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "erikbhat76/qwen-fp8",
+      "html_url": "https://github.com/erikbhat76/qwen-fp8",
+      "stars": 188,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "changelogopenid463/chattts-fp8",
+      "html_url": "https://github.com/changelogopenid463/chattts-fp8",
+      "stars": 180,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "gilding-chunk/flowframes-fp8",
+      "html_url": "https://github.com/gilding-chunk/flowframes-fp8",
+      "stars": 174,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "shepherdcypress/langflow-local-ai",
+      "html_url": "https://github.com/shepherdcypress/langflow-local-ai",
+      "stars": 161,
+      "selected": false,
+      "reason": "疑似假冒知名開源 AI 工具(名稱/描述模板化為「X Fp8 / X Portable / X Windows x64 Portal」)的釣魚或惡意安裝包範本,非真實新專案,具高度風險,不收錄(推測)。"
+    },
+    {
+      "full_name": "mhmdsalahsebai/byrgi",
+      "html_url": "https://github.com/mhmdsalahsebai/byrgi",
+      "stars": 21,
+      "selected": true,
+      "summary": "自架 AI 基礎設施控制平面:在自己的伺服器上用 vLLM 部署開源模型,前面接一個相容 OpenAI API 的 Gateway(LiteLLM,含每專案 API Key、用量/預算管控),並能透過 Docker MCP Gateway 執行受白名單限制的 agent 工具,整合 Dashboard/CLI/REST API 三種操作介面(類似「Coolify + Vercel AI Gateway」給 AI 基建用)。",
+      "tech": "Go API 伺服器 + Next.js Dashboard + PostgreSQL(狀態/任務/加密密鈴/用量/稽查),模型服務用 vLLM,Gateway 用 LiteLLM,節點以 mTLS gRPC 主動撥出連回控制平面(無需開放 inbound SSH),agent 執行透過 Docker Agent(cagent)+ Docker MCP Gateway。",
+      "feasibility": "需要自備可跑 Docker 的伺服器(含至少一台有 GPU 的節點來跑 vLLM),部署複雜度偏企業/自架維運取向,非單機一鍵安裝;文件與 compose 範例齊全,對已有自架經驗者可行性中高。",
+      "limits": "剛發布(21 stars、2026-11-29 建立),尚缺大規模使用驗證;節點放置目前為手動指派,安全模型依賴內部 CA/mTLS 與 AES-256-GCM 密鈴管理的正確實作,需自行承擔維運與安全稽核責任。",
+      "reason": "本輪唯一具備完整架構說明、真實文件站與合理技術棧的新專案,填補自架 LLM Gateway + Agent 工具治理的實際需求,故收錄。"
+    }
+  ]
+}
