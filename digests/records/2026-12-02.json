@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-02",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-11-30 stars:>=20 | topic:machine-learning created:>=2026-11-30 stars:>=20 | topic:llm created:>=2026-11-30 stars:>=20 | topic:ai-agent created:>=2026-11-30 stars:>=20 | topic:generative-ai created:>=2026-11-30 stars:>=20",
+  "notice": {
+    "lede": "今日候選榜被一波冒充知名 AI 工具的 SEO/惡意安裝檔垂釣帳號大量佔據。",
+    "body": "在 topic:llm 的搜尋結果中，有 18 個新建帳號（約佔候選榜 78%）各自發佈了一個以「<知名工具名> Standalone Windows Portable Studio」為題的 repo，分別冒充 Oobabooga、FaceFusion、Applio、SwarmUI、Fooocus、GPT4All、Upscayl、LDSR、GPT-2、Cherry Studio、Pinokio、ChatTTS、Flowframes、Langflow 等真實且知名的 AI/ML 專案。這些 repo 的 README 結構幾乎逐字相同（同樣的技術規格表、同樣的 config/settings.json 片段、同樣指向 ./docs/SETUP.md 或 ./guides/install.md 的「下載入口」連結），並在文末堆疊大量多語言 SEO 關鍵字（「portable」「installer」「免安裝」「скачать」「télécharger」等），明顯是批量腳本化操作，用以在 GitHub 搜尋/SEO 上引誘尋找這些熱門工具安裝檔的使用者點擊下載連結，具高度惡意安裝檔/釣魚風險，本次全部排除，未點擊任何下載連結。今天真正值得留意的 5 個專案規模都不大（22–100 星），但方向明確：LLM 存取控制（Schemagate）、agent 版本升級風險評估（Shadow Agent）、AI agent 周邊通知基建（WeCom Notify）、低成本影片合成（guizang-audio-drama-skill）、把 Gemini 網頁版接成本機 coding agent（GemLatch）。"
+  },
+  "candidates": [
+    {
+      "full_name": "mays69426/oobabooga-webui",
+      "html_url": "https://github.com/mays69426/oobabooga-webui",
+      "stars": 497,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "closure5573/facefusion-fp8",
+      "html_url": "https://github.com/closure5573/facefusion-fp8",
+      "stars": 325,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "lrahimi24/applio-fp8",
+      "html_url": "https://github.com/lrahimi24/applio-fp8",
+      "stars": 325,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "seleniumartifact/t2i-fp8",
+      "html_url": "https://github.com/seleniumartifact/t2i-fp8",
+      "stars": 283,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "samlheath/ldsr-portable-x64",
+      "html_url": "https://github.com/samlheath/ldsr-portable-x64",
+      "stars": 281,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "lacquerflaky83/swarmui-cuda",
+      "html_url": "https://github.com/lacquerflaky83/swarmui-cuda",
+      "stars": 272,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "protobufrafters13/fooocus-fp8",
+      "html_url": "https://github.com/protobufrafters13/fooocus-fp8",
+      "stars": 248,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "kiln-port/gpt4all-portable",
+      "html_url": "https://github.com/kiln-port/gpt4all-portable",
+      "stars": 234,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "rebecca36334/upscayl-local-ai",
+      "html_url": "https://github.com/rebecca36334/upscayl-local-ai",
+      "stars": 215,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "gaborhood/ldsr-portable",
+      "html_url": "https://github.com/gaborhood/ldsr-portable",
+      "stars": 215,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "Jeffereyn163/gpt2-webui",
+      "html_url": "https://github.com/Jeffereyn163/gpt2-webui",
+      "stars": 208,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "vistagrove86/cherry-studio-llm-local-ai",
+      "html_url": "https://github.com/vistagrove86/cherry-studio-llm-local-ai",
+      "stars": 197,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "reeves403/uncensored-fp8",
+      "html_url": "https://github.com/reeves403/uncensored-fp8",
+      "stars": 196,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "pebblelumen31/pinokio-local-ai",
+      "html_url": "https://github.com/pebblelumen31/pinokio-local-ai",
+      "stars": 193,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "erikbhat76/qwen-fp8",
+      "html_url": "https://github.com/erikbhat76/qwen-fp8",
+      "stars": 186,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "changelogopenid463/chattts-fp8",
+      "html_url": "https://github.com/changelogopenid463/chattts-fp8",
+      "stars": 176,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "gilding-chunk/flowframes-fp8",
+      "html_url": "https://github.com/gilding-chunk/flowframes-fp8",
+      "stars": 171,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "shepherdcypress/langflow-local-ai",
+      "html_url": "https://github.com/shepherdcypress/langflow-local-ai",
+      "stars": 160,
+      "selected": false,
+      "reason": "README 採用與其他約 18 個同批候選完全相同的樣板（「<工具名> Standalone Windows Portable Studio」+ config/settings.json + 大量多語言 SEO 關鍵字堆疊，連結指向 ./docs/SETUP.md 等「下載入口」），疑似冒充 Oobabooga/FaceFusion/Applio/Fooocus/GPT4All/Upscayl/LDSR/GPT-2/Cherry Studio/Pinokio/ChatTTS/Flowframes/Langflow 等知名工具的 SEO 誘導或惡意安裝檔分發批量帳號，非真實新專案，淘汰。"
+    },
+    {
+      "full_name": "xuliang2024/wechat-notify-agent",
+      "html_url": "https://github.com/xuliang2024/wechat-notify-agent",
+      "stars": 100,
+      "selected": true,
+      "summary": "開源自架的企業微信/個人微信通知閘道,讓 Claude Code、Cursor、Codex 等 AI agent 或 CI/CD 腳本用一條 HTTP 請求把結果推到個人微信,作為 Server 酱/PushPlus 的自架替代。",
+      "tech": "Python + PostgreSQL（用 SKIP LOCKED 當佇列,不需 Redis）;支援企業微信自建應用與群機器人 Webhook;AES-256-GCM 加密金鑰、Idempotency-Key 防重。",
+      "feasibility": "`docker compose up -d` 一鍵自架,也提供免部署的公益體驗站 botcall.me;僅微信生態可用,中文使用者較易受益。",
+      "limits": "功能是『通知閘道』而非 AI 模型/推理本身,屬 AI agent 周邊工具;100 顆星集中在單一語系社群,海外適用性有限（推測）。",
+      "reason": "雖非核心 AI 技術,但解決 AI agent 長任務完成後『如何可靠通知到個人微信』的常見剛需,工程細節（防重、限流、錯誤契約）扎實,且與 ai-agent topic 高度相關,選入。"
+    },
+    {
+      "full_name": "Spemakqy10k/Schemagate",
+      "html_url": "https://github.com/Spemakqy10k/Schemagate",
+      "stars": 38,
+      "selected": true,
+      "summary": "在 LLM 做 text-to-SQL 前先做資料表級存取控制：依呼叫者權限（RLS-aware）裁剪 schema,只把呼叫者能讀的表丟給模型,宣稱可減少約 75% prompt token。",
+      "tech": "Python;支援 LangChain、MCP 與一般 SQL agent 整合;支援 Postgres、Oracle、MySQL、SQL Server;README 宣稱 BIRD 隱藏測試集 74.34 EX、已上架 PyPI、具 OpenSSF Best Practices/Scorecard 徽章、提出中專利（US 64/183,987）。",
+      "feasibility": "已發行 PyPI 套件,本地 `pip install schemagate` 應可直接試用;多資料庫後端但需自備資料庫連線測試。",
+      "limits": "repo 擁有者帳號（Spemakqy10k）與 README 內各徽章連結所指向的帳號（ashishsinha1602）不一致,無法排除是分身/鏡像帳號重新發布的可能,專利與測試分數等宣稱未經第三方驗證（推測：可信度存疑但內容本身詳實可信）。",
+      "reason": "解決 LLM text-to-SQL 常見的資料外洩風險,有具體技術文件與基準數據,主題與 AI/資料安全高度相關,選入;惟作者帳號與徽章歸屬不一致需留意（推測）。"
+    },
+    {
+      "full_name": "vladduucckk/shadow-agent",
+      "html_url": "https://github.com/vladduucckk/shadow-agent",
+      "stars": 36,
+      "selected": true,
+      "summary": "在把新版 agent preset（prompt/skills/tools/model）推上生產前,讓新舊版本在同一任務上跑,新版的『有副作用工具』全部改為 dry-run,再用 diff engine 比較兩者的工具選擇、風險等級與成本差異,給出 PROMOTE/CANARY/HOLD/BLOCK 的 CI 判定。",
+      "tech": "Python ≥3.10;CLI 工具 `shadow`;內建 scripted/mock preset 可離線跑 demo,亦可接真實 LLM API。",
+      "feasibility": "`pip install -e \".[dev]\"` 後即可離線跑內建 demo,不需 API key;要接真實模型才需要設定對應金鑰。",
+      "limits": "目前 bundled presets 沒有現成的 live-OpenAI 設定,需自行撰寫 preset YAML;只有 36 顆星,屬早期專案,穩定性待觀察（推測）。",
+      "reason": "解決『agent 版本升級前如何量化行為風險』這個實務痛點,有清楚的架構圖與離線 demo 可直接驗證,選入。"
+    },
+    {
+      "full_name": "op7418/guizang-audio-drama-skill",
+      "html_url": "https://github.com/op7418/guizang-audio-drama-skill",
+      "stars": 32,
+      "selected": true,
+      "summary": "Claude Code / Codex / Devin 可用的 agent skill:把小說文字轉成多人廣播劇的提示詞,搭配即夢生成的音訊,再用程式驅動運動特效（不呼叫影片模型）合成帶字幕、帶插畫的 1080p 影片。",
+      "tech": "Node.js + FFmpeg + Python(Pillow) + whisper + 自製 HyperFrames 動態引擎 + 即夢 CLI;透過 `npx skills add` 安裝為 agent skill。",
+      "feasibility": "需先裝 Node.js/FFmpeg/Python/whisper/即夢 CLI,首次使用會互動式檢查並經同意後安裝,本地執行可行但依賴鏈較長。",
+      "limits": "深度綁定即夢（Jimeng/Dreamina）平台與其點數制,非即夢用戶無法直接使用;風格與動態效果仍是鋪在靜態圖上,非真正影片生成。",
+      "reason": "用程式取代影片模型合成動態效果,成本僅為直接用 Seedance 等影片模型的數十分之一（324 積分 vs 6,000–19,200 積分）,是具體且可驗證的成本優化案例,選入。"
+    },
+    {
+      "full_name": "DicSeek/gemlatch",
+      "html_url": "https://github.com/DicSeek/gemlatch",
+      "stars": 22,
+      "selected": true,
+      "summary": "單執行檔 Rust 寫成的 MCP 閘道,透過官方 Streamable HTTP 協議把 Gemini 網頁版的 Developer Mode/Custom Apps 接到本機程式碼工作區,提供 9 個高資訊密度工具（讀寫、AST 大綱、原子補丁+編譯驗證+一鍵回滾等）,預設不開放任意 Shell 執行。",
+      "tech": "Rust（官方 rmcp SDK）;需搭配 ngrok/Cloudflare Tunnel 做內網穿透,因 Gemini 官方只接受公網 HTTPS 端點;256-bit 私密路徑金鑰 + 恒定時間比對防止 URL 猜測。",
+      "feasibility": "需要美國地區 Google 個人帳號、英文介面、18 歲以上、開啟 Gemini Apps Activity,門檻較高;本機執行單一二進位檔,搭配 ngrok 固定網域後設定簡單。",
+      "limits": "shell_exec 工具預設隱藏需顯式開啟,開啟後即為無沙箱的任意命令執行,需謹慎;功能高度依賴 Google 官方介面與地區限制政策是否持續支援（推測有變動風險）。",
+      "reason": "把 Gemini 網頁版變成本機 coding agent 的做法新穎,採用官方協議而非爬蟲/瀏覽器擴充,安全設計（預設關閉 shell、路徑沙箱、原子補丁)具體且可驗證,選入。"
+    }
+  ]
+}
