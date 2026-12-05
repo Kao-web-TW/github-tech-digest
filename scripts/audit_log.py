@@ -61,11 +61,22 @@ def write_record_json(record: dict, repo_root: Path) -> Path:
 
 
 def commit_and_push(paths: list[Path], repo_root: Path, message: str) -> None:
-    """Stage, commit, and push the given files from within repo_root."""
+    """Stage, commit, and push the given files from within repo_root.
+
+    Each cloud routine run starts from a fresh clone on a newly named branch
+    with no upstream tracking configured, so a bare ``git push`` reliably
+    fails with "has no upstream branch" and the commit is silently lost when
+    the container is reclaimed. Always pass ``-u origin <branch>`` so the
+    push succeeds whether or not the branch has been pushed before.
+    """
     relatives = [str(path.relative_to(repo_root)) for path in paths]
+    branch = subprocess.run(
+        ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+        cwd=repo_root, check=True, capture_output=True, text=True,
+    ).stdout.strip()
     subprocess.run(["git", "add", *relatives], cwd=repo_root, check=True)
     subprocess.run(["git", "commit", "-m", message], cwd=repo_root, check=True)
-    subprocess.run(["git", "push"], cwd=repo_root, check=True)
+    subprocess.run(["git", "push", "-u", "origin", branch], cwd=repo_root, check=True)
 
 
 if __name__ == "__main__":
