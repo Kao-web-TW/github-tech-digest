@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-07",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-05 stars:>=20 | topic:machine-learning created:>=2026-12-05 stars:>=20 | topic:llm created:>=2026-12-05 stars:>=20 | topic:ai-agent created:>=2026-12-05 stars:>=20 | topic:generative-ai created:>=2026-12-05 stars:>=20",
+  "notice": {
+    "lede": "本次候選榜中出現 3 個帳號複製同一份「Flux Local Ai」範本 README、引導下載外部密碼保護壓縮檔的疑似惡意軟體散布帳號群,刻意規避審查的模式值得留意。",
+    "body": "search 到的 14 個候選中,TileAreaNurture/Flux-Local-Ai、Toothulcompact/Flux-Local-Ai-Portable、TopDeliverer/Flux-Local-Ai-Windows 三個不同帳號的 repo 內容幾乎一致,皆引導使用者到外部網站(gitapp.best)下載密碼為「123」的壓縮檔,且完全沒有附上可檢視的原始碼或建置流程,符合近期 GitHub 上常見的惡意軟體/資訊竊取程式偽裝成「本地 AI 工具」的散布手法,已全數排除並於 reason 中註明;同時 Oiltheexemplify/ai-crypto-signals 的 release 徽章連結指向另一帳號 nordbyte,疑似同一類範本化行銷/抄襲 repo。今天入選的 7 個項目則多為具體解決痛點、文件誠實列出限制的自架/本地 agent 工具與研究專案(HKUDS 的互動學習遊戲生成器、極小參數的西洋棋 transformer、AnywhereAI/Titan/HiDesign 等自架 agent 工作台,以及嚴謹的 agent 評測平台)。"
+  },
+  "candidates": [
+    {
+      "full_name": "HKUDS/Game-Anything",
+      "html_url": "https://github.com/HKUDS/Game-Anything",
+      "stars": 665,
+      "selected": true,
+      "summary": "把任何學習主題變成瀏覽器小遊戲：描述想學的概念給 AI coding assistant，它生成規則化知識點的互動遊戲(如用排序演算法玩倉庫理貨、用和聲理論玩樂隊配樂),並提供線上 AGX 平台讓 AI agent 在同規則下互相對戰訓練。",
+      "tech": "AI coding assistant 驅動的程式碼生成(游戏逻辑/前端)+ 線上 AGX 平台涉及 expectimax 搜尋、GTO、貝氏推論、強化學習等 agent 訓練方法。",
+      "feasibility": "本地可執行,需 Node.js 20.10+ 與 Python 3.10+;生成遊戲需接上 AI coding assistant(如 Claude Code);GameHub/AGX 線上平台則是託管服務。",
+      "limits": "遊戲品質依賴生成時使用的 coding assistant 能力;目前僅 16 款官方示例遊戲,社群擴充需透過 PR 審核。",
+      "reason": "來自 HKUDS(知名開源研究團隊,如 RAG-Anything/LightRAG)的新專案,665 星且持續活躍,把 AI agent 訓練與互動學習結合的角度新穎,文件完整。"
+    },
+    {
+      "full_name": "Oiltheexemplify/ai-crypto-signals",
+      "html_url": "https://github.com/Oiltheexemplify/ai-crypto-signals",
+      "stars": 177,
+      "selected": false,
+      "reason": "Windows 封閉安裝檔的加密貨幣交易訊號工具,無公開原始碼可檢視本地模型實作;README 中的 release 徽章連結指向另一個帳號 nordbyte/ai-crypto-signals,與本 repo 擁有者不一致,疑似範本化/抄襲的行銷型 repo,真實性與可信度存疑(推測)。"
+    },
+    {
+      "full_name": "d3xvn/pawn",
+      "html_url": "https://github.com/d3xvn/pawn",
+      "stars": 110,
+      "selected": true,
+      "summary": "僅 0.94M 參數、不需樹搜尋的西洋棋 transformer,單次前向傳播就下棋,DeepMind 10,000 題測試解出 74.6%,對戰 Stockfish 19(限制強度)約 2109 Elo。",
+      "tech": "Encoder-only transformer,8 層、寬度 96,搭配 Chessformer 的 Geometric Attention Bias(GAB),以 from/to 方格雙線性分數預測落子;用 Lichess 評估資料庫訓練,Muon + AdamW 優化器。",
+      "feasibility": "作者在單台 MacBook M4 Pro 上約 10 小時訓練完成,模型極小,本地推論與重現訓練門檻都很低。",
+      "limits": "無棋局歷史記憶,無法偵測重複局面或五十步規則;永遠升後為皇后;對戰 Stockfish 的 Elo 因限制強度對手的和局偏差而被高估,作者已在文件中說明。",
+      "reason": "小模型、高品質、可重現的 ML 研究專案,文件詳盡並誠實列出侵蝕性評測的侵限與注意事項,對本地可行性與教育價值都高。"
+    },
+    {
+      "full_name": "TileAreaNurture/Flux-Local-Ai",
+      "html_url": "https://github.com/TileAreaNurture/Flux-Local-Ai",
+      "stars": 105,
+      "selected": false,
+      "reason": "疑似惡意軟體散布型 repo:README 要求從外部網站(gitapp.best)下載密碼保護的壓縮檔(密碼\"123\"疑為規避防毒掃描的常見手法),且與另外兩個帳號(Toothulcompact、TopDeliverer)的同名專案內容幾乎一致,屬於範本化垂直複製的可疑帳號群(推測為釣魚/惡意軟體活動,非真實 AI 工具)。"
+    },
+    {
+      "full_name": "Toothulcompact/Flux-Local-Ai-Portable",
+      "html_url": "https://github.com/Toothulcompact/Flux-Local-Ai-Portable",
+      "stars": 105,
+      "selected": false,
+      "reason": "與 TileAreaNurture/Flux-Local-Ai、TopDeliverer/Flux-Local-Ai-Windows 內容幾乎相同的複製版本,同樣引導下載外部密碼保護壓縮檔,疑似惡意軟體散布活動的其中一個帳號(推測)。"
+    },
+    {
+      "full_name": "TopDeliverer/Flux-Local-Ai-Windows",
+      "html_url": "https://github.com/TopDeliverer/Flux-Local-Ai-Windows",
+      "stars": 104,
+      "selected": false,
+      "reason": "與另外兩個同名專案(TileAreaNurture、Toothulcompact)內容幾乎相同的複製版本,同樣引導下載外部密碼保護壓縮檔,疑似惡意軟體散布活動的其中一個帳號(推測)。"
+    },
+    {
+      "full_name": "Eas00000n/persona-loop",
+      "html_url": "https://github.com/Eas00000n/persona-loop",
+      "stars": 85,
+      "selected": true,
+      "summary": "一個給 Claude Code / Codex 等 agent 使用的 skill,用正式上線的模型跑幾百條對話,讓看不到人設的 reviewer agent 盲審,找出人設文字中讓回覆「不像真人」的具體問題句子並反覆迭代修正。",
+      "tech": "基於 agent skill 機制,呼叫任何 OpenAI 相容 API(DeepSeek/OpenAI/OpenRouter/本地 Ollama)生成樣本,再用獨立 reviewer agent(如 Claude Sonnet)盲審評分。",
+      "feasibility": "作為 skill 安裝到 Claude Code/Codex 即可使用,需自行提供 API 金鑰;官方測試過 Claude Code 與 Codex,其他工具(Gemini CLI、Cursor 等)按文件寫但未實測。",
+      "limits": "評分完全由模型 reviewer 給出,非真人評審;每輪標準模式約 240 條場景、270 次模型呼叫,成本隨模型與思考模式增加。",
+      "reason": "解決真實且具體的痛點(AI 人設「太 AI 腔」難以用讀稿方式發現),方法論嚴謹(盲審+新場景驗證避免過擬合),文件含完整實測案例與資料,新穎且可直接用於 Claude Code。"
+    },
+    {
+      "full_name": "Richard5087/taste-atlas",
+      "html_url": "https://github.com/Richard5087/taste-atlas",
+      "stars": 51,
+      "selected": false,
+      "reason": "本質是跨領域美學知識策展網站(81 個精選母題的靜態互動星圖),雖標了 ai-agent 相關 topic 且提及可交給 AI agent 做長週期訂閱,但核心內容屬知識內容而非 AI 工程/整合工具(推測與本精選「新興 AI 整合工具」主旨關聯度較低)。"
+    },
+    {
+      "full_name": "yanstd888/9routerx-vscode",
+      "html_url": "https://github.com/yanstd888/9routerx-vscode",
+      "stars": 44,
+      "selected": false,
+      "reason": "僅是另一個獨立專案(9RouterX 自架 LLM 閘道)的 VS Code 配件擴充套件,本身只負責在模型選擇器顯示閘道模型與狀態列,功能單一且依賴外部主體專案,獨立價值有限。"
+    },
+    {
+      "full_name": "borealisalastor-byte/ai-vision-lab",
+      "html_url": "https://github.com/borealisalastor-byte/ai-vision-lab",
+      "stars": 31,
+      "selected": false,
+      "reason": "Fashion-MNIST 上比較傳統機器學習基線與簡單 CNN 的教學型重現專案,工程品質不錯(固定隨機種子、完整評估報告),但屬於基礎教材式練習而非新興/創新的 AI 整合工具。"
+    },
+    {
+      "full_name": "YujxZJCN/HiDesign",
+      "html_url": "https://github.com/YujxZJCN/HiDesign",
+      "stars": 27,
+      "selected": true,
+      "summary": "開源自架的產品原型設計工作空間,整合 Excalidraw 畫板、35 套內建設計系統與 AI 生成,把想法經由草圖直接產出可互動的 HTML/React 原型,支援直接在畫面上點擊編輯元素。",
+      "tech": "Node.js 應用,內建自動偵測本機已登入的 codex/claude CLI 或可設定雲端 API 金鑰;前端整合 Excalidraw 即時協作畫布,匯出 React 18 + Vite + Tailwind CSS v4 專案。",
+      "feasibility": "本地可直接 `npm install && npm run dev` 執行,無需 Docker 或外部資料庫,單人模式零設定即可試用。",
+      "limits": "生成品質依賴所接的 AI 模型/CLI;多人即時協作與帳號系統等功能需自行評估架設複雜度。",
+      "reason": "功能完整、文件與截圖清楚,Apache-2.0 授權,把 AI 生成與設計系統/協作畫布結合的角度對產品團隊有實際應用價值。"
+    },
+    {
+      "full_name": "Fanzy27/AnywhereAI",
+      "html_url": "https://github.com/Fanzy27/AnywhereAI",
+      "stars": 25,
+      "selected": true,
+      "summary": "開源自架的個人 AI 總管平台,監看信件/聊天等來源、將任務分派給對應專案的 Claude Code/Codex 等工作 agent,完成後統一彙整到 Inbox 卡片供審核,並以同步 Markdown vault 保存專案與待辦。",
+      "tech": "跨平台(macOS/Windows/Linux 桌面 + iOS/Android),24/7 伺服器搭配多裝置客戶端,整合多個 Claude Code/Codex 工作 agent 會話與來源連接器。",
+      "feasibility": "提供各平台安裝檔,亦可直接把 repo URL 貼給 agent 依 AGENT_INSTALL.md 安裝;需自行配置來源連接器與工作 agent。",
+      "limits": "功能依賴所連接的外部服務(信件/聊天來源)與本機/伺服器上的 Claude Code、Codex 等工作 agent 是否已配置妥當。",
+      "reason": "把多個 coding agent 會話與個人事務(信件、待辦、行程)用一個「總管+審核收件箱」模式整合,解決多工作 agent 情境下的上下文管理痛點,功能完整且 Apache-2.0 開源。"
+    },
+    {
+      "full_name": "dark-ps/Titan",
+      "html_url": "https://github.com/dark-ps/Titan",
+      "stars": 22,
+      "selected": true,
+      "summary": "瀏覽器介面的自主 AI agent 與專案工作空間,是終端機版 Ps Agent(v1-v4)的網頁化延續,整合聊天、工具呼叫、MCP 伺服器管理、專案檔案面板與多種模型/供應商設定於同一介面。",
+      "tech": "Python 應用搭配本機 web server 與已編譯前端;支援 OpenAI 相容/Anthropic Messages API/Ollama/LM Studio 等供應商,內建檔案工具、MCP 整合、Playwright 瀏覽器操作、GGUF 本地模型目錄。",
+      "feasibility": "前端已編譯於 webui/static/,跑起來不需 Node.js(除非要重新編譯前端或 MCP 伺服器需要 npx);需自行配置模型供應商或本地模型執行環境。",
+      "limits": "README 明確說明示範影片中的 API 回應、工具結果等為示範資料而非即時連線證明;實際可用功能視所選模型的工具呼叫支援度、已安裝的執行環境(如 FFmpeg、Playwright)與使用者設定而定。",
+      "reason": "功能涵蓋面廣(專案工作區、Time Machine 快照、Secret Sweep 等專案安全機制、多供應商/本地模型支援),文件誠實標註示範限制,是具備一定成熟度的自架 agent 工作台。"
+    },
+    {
+      "full_name": "KaelLee335/agent-evaluation-platform",
+      "html_url": "https://github.com/KaelLee335/agent-evaluation-platform",
+      "stars": 21,
+      "selected": true,
+      "summary": "獨立的 agent 黑箱評測平台,用可重現的案例集檢驗 agent 是否呼叫正確工具、陳述正確事實、結論有無越界,並能逐列重播比對分數是否一致,還包含反事實測試與選用的 LLM 評審第二意見。",
+      "tech": "Python + SQLite 儲存每次 trace 與其可觀測性契約;確定性規則評估器(工具選擇/參數/執行/軌跡/任務成功/安全性)搭配選用的 LLM judge,CI 以離線三步驟(pytest、18/18 determinstic harness、regression verify)把關。",
+      "feasibility": "`pip install -e \".[dev]\"` 後即可跑完整測試與離線 harness,全部案例為虛構資料,不需 API 金鑰或付費模型即可通過 CI;LLM judge 與線上服務為選用進階層。",
+      "limits": "Planning Error 與 State Error 仍需人工標記;recovery_success_rate 只計同工具重試,跨工具降級不在量測範圍內(文件已明確說明是量測範圍限制而非缺陷)。",
+      "reason": "解決「agent 聲稱能做某事卻無法驗證」的真實痛點,方法論嚴謹(反事實測試證明評分鏈非冗餘、確定性規則與 LLM judge 職責分離),工程品質高且文件誠實列出已知限制。"
+    }
+  ]
+}
