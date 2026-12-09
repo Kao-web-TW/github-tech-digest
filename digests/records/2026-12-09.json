@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-09",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-07 stars:>=20 | topic:machine-learning created:>=2026-12-07 stars:>=20 | topic:llm created:>=2026-12-07 stars:>=20 | topic:ai-agent created:>=2026-12-07 stars:>=20 | topic:generative-ai created:>=2026-12-07 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜中出現兩組疑似推廣性灌星的 Blender AI 插件倉庫,原始碼不透明且星數與帳號新舊程度明顯不成比例,需格外留意來源可信度。",
+    "body": "本次合併 5 個 topic 搜尋後僅得到 9 個去重候選,數量偏少;其中 liebridunin1973/meshmuse 與 onuncapca1973/patchmind-free-api-for-blender 兩個帳號均在近 2 天內新建,倉庫內容高度相似(Blender AI 編輯插件、Windows ZIP 封閉發行、宣稱免金鑰的「免費」雲端服務),卻各有 781 與 643 顆星,明顯偏離一般新倉庫的自然成長曲線,也無法在倉庫內檢視實際原始碼。本次判斷將兩者排除收錄,保留的 4 個精選項目(sleepytoken、Luban、xpixel-flux2、mirabase)則都具備公開原始碼、可重現的安裝步驟與具體技術細節。"
+  },
+  "candidates": [
+    {
+      "full_name": "liebridunin1973/meshmuse",
+      "html_url": "https://github.com/liebridunin1973/meshmuse",
+      "stars": 781,
+      "selected": false,
+      "reason": "功能描述完整(Blender 內嵌 AI 助手 + MCP server,可操控本地/雲端模型編輯場景),但 repo 只含文件與截圖,實際插件以 Release ZIP(Windows x64 限定)封閉發行,無法檢視原始碼;且帳號與倉庫均為近 2 天內新建卻已有 781 顆星,星數與帳號活躍度明顯不成比例。推測:可能涉及推廣性灌星或行銷帳號,可行性與安全性無法核實,暫不收錄。"
+    },
+    {
+      "full_name": "onuncapca1973/patchmind-free-api-for-blender",
+      "html_url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+      "stars": 643,
+      "selected": false,
+      "reason": "與 meshmuse 同屬「全新帳號 + 全新倉庫 + 異常高星數(2 天 643 顆)+ Windows ZIP 封閉發行 + 免金鑰的不明「免費雲端服務」」模式,原始碼不可見、後端服務不透明。推測:疑似同一批推廣行銷倉庫,無法驗證資料隱私與安全性,暫不收錄。"
+    },
+    {
+      "full_name": "erkamyaman/sleepytoken",
+      "html_url": "https://github.com/erkamyaman/sleepytoken",
+      "stars": 199,
+      "selected": true,
+      "summary": "CLI 工具,利用使用者既有的 Claude Code、Codex、Gemini CLI 等多個 AI coding agent 訂閱方案中「每日/每週重置但常用不完」的剩餘額度,在夜間自動從筆記、TODO、GitHub issues 等來源挖掘待辦點子,排序後交給 agent 自主規劃(SPEC.md)並接力執行到隔天早上產出報告,額度用盡時可換下一個 agent 接手或等待額度重置。",
+      "tech": "Rust 實作的 CLI(可透過 cargo/npm 安裝,提供 macOS/Linux/Windows 預編譯二進位),本身不呼叫 LLM API,而是 orchestrate 本機已安裝的多種 AI coding agent CLI(claude -p、codex exec、gemini、cursor-agent 等)的無人值守模式。",
+      "feasibility": "本地可行性高:只要電腦上已安裝並登入至少一個受支援的 agent CLI,`npm install -g sleepytoken` 或 `cargo install sleepytoken` 即可使用;敏感資訊(金鑰、密碼、email)在送入挑選用 agent 前會先做 redact。",
+      "limits": "依賴各 agent 自身額度訊息的格式來判斷剩餘量,若該 agent 不回報額度則只能跑到被拒;對 repo 的修改侷限在本地 git worktree 分支,預設不會自動 push/發布;macOS 需保持機器開蓋插電整夜執行。",
+      "reason": "概念新穎且實作具體(真實發佈於 crates.io/npm,有完整文件與可重現流程),直接解決「訂閱額度浪費」這個開發者普遍痛點,值得收錄。"
+    },
+    {
+      "full_name": "Luban-Agents/Luban",
+      "html_url": "https://github.com/Luban-Agents/Luban",
+      "stars": 95,
+      "selected": true,
+      "summary": "具身智能(embodied agent)框架,將任務規劃、64 個原子技能執行、獨立驗證、多尺度記憶與經驗演化整合進一張任務圖(task graph),支援廚房、桌面、雙臂、實驗室與導航等多種任務場景與多種機器人本體,並可接 RoboCasa365、RoboTwin、LIBERO 等模擬評測環境。",
+      "tech": "Python,具 Planner/Policy/Verifier/Memory 四模組架構;規劃可用 LLM 或確定性規劃器(範例中以確定性 planner + 自研 XR-1 策略執行,未必需要 LLM),模擬環境串接 MuJoCo/Isaac Sim 等。",
+      "feasibility": "提供純 CPU 的離線示範安裝路徑(`uv sync` + mock counter 範例),可在一般機器上驗證安裝與軟體流程;完整 GPU 模擬與機器人策略推論則需另外準備授權模擬資產與獨立策略服務,門檻較高。",
+      "limits": "是研究型框架而非即插即用產品,真實機器人/模擬環境整合需要自備硬體或授權資源與額外設定;專案仍在早期(README 標示對應論文與多個模擬基準,屬學術研究導向)。",
+      "reason": "架構完整、文件與示範(含實體機器人影片)豐富,代表具身智能/機器人 agent 框架的一個紮實新嘗試,對關注 AI agent 落地到實體世界的開發者有參考價值。"
+    },
+    {
+      "full_name": "felipebossolani/roadmap-engenharia-ia",
+      "html_url": "https://github.com/felipebossolani/roadmap-engenharia-ia",
+      "stars": 84,
+      "selected": false,
+      "reason": "是葡萄牙語的 AI 工程學習路徑/資源清單(文件型內容),並非可執行的工具、函式庫或整合方案,不符合本精選以「可用工具」為主的收錄範疇。"
+    },
+    {
+      "full_name": "rhinoc/xpixel-flux2",
+      "html_url": "https://github.com/rhinoc/xpixel-flux2",
+      "stars": 84,
+      "selected": true,
+      "summary": "基於 FLUX.2-klein-4B 搭配約 92MB 輕量 LoRA,把任意圖片(照片、3D 渲染、插畫)轉換成「真 1x 原生像素風」圖像,並支援硬邊透明 RGBA(乾淨去背精靈圖),可控制描邊樣式與輸出尺寸。",
+      "tech": "基於 Apache-2.0 授權的 FLUX.2-klein-4B 擴散模型 + 自製 LoRA,權重公開於 Hugging Face(CC BY-SA 4.0);提供 PyTorch(CUDA/CPU)與 Apple Silicon MLX 4-bit 兩種後端,並附 CLI、Python API 與本機 HTTP server。",
+      "feasibility": "本地執行門檻低且效能實測明確:RTX 3090 上 64px 圖僅需約 1 秒,Apple Silicon 16GB Mac mini 上以 MLX 4-bit 量化可在約 3.4 秒內完成 32px 生成,權重與程式碼皆可自行下載自架。",
+      "limits": "目前針對像素藝術/透明貼圖這類特化生成任務,非通用圖像生成工具;效能數據基於特定硬體(RTX 3090 / Apple M 系列),其他硬體表現未知。",
+      "reason": "技術細節公開透明(開源程式碼 + 公開權重 + 具體效能數據),解決遊戲美術/像素藝術生成的實際痛點,且可驗證、可自架,品質紮實。"
+    },
+    {
+      "full_name": "mehmoodmughal0019-gif/pinokio-local-ai",
+      "html_url": "https://github.com/mehmoodmughal0019-gif/pinokio-local-ai",
+      "stars": 80,
+      "selected": false,
+      "reason": "內容與既有知名專案 Pinokio 高度相似但無從判斷關聯性,README 內嵌加密貨幣捐款地址、徽章多為靜態圖非真實 CI 狀態,帳號名稱風格像隨機產生,內容單薄且缺乏可驗證的原始碼與技術細節。推測:疑似低品質仿冒/行銷性質倉庫,不建議收錄。"
+    },
+    {
+      "full_name": "superstresser/claude-jailbreak",
+      "html_url": "https://github.com/superstresser/claude-jailbreak",
+      "stars": 38,
+      "selected": false,
+      "reason": "內容包裝為「負責任的 AI 安全教育」,但本質是導流到外部網站 claude-jailbreak.online 的內容行銷頁面,並非可用的開發工具、函式庫或整合方案,且主題直接以 Claude 的 jailbreak 為行銷賣點,編輯判斷不予收錄。"
+    },
+    {
+      "full_name": "mirabase/mirabase",
+      "html_url": "https://github.com/mirabase/mirabase",
+      "stars": 34,
+      "selected": true,
+      "summary": "開源「agentic Dropbox」:把檔案系統、知識庫與長期記憶整合成一個引擎,agent 透過 REST 或 MCP 寫入檔案與對話,每次修改都產生版本,並自動抽取出會標註來源檔案版本與句子的記憶;內建 context compiler,可在 token 預算內組出附引用來源的上下文包。",
+      "tech": "Apache-2.0,引擎本身用 Docker Compose 部署,向量檢索可用 Qdrant 或 PostgreSQL,檔案存儲走 S3 相容服務或本機磁碟,模型/embedding/reranker/OCR 皆為可替換的 typed port,可接 OpenAI 相容端點或 Ollama;另提供 Claude Code/Codex 的 skills 整合。",
+      "feasibility": "本地自架以 Docker Compose 一鍵啟動,首次需自行建置引擎映像(約 6–15 分鐘),檔案寫入與全文/向量搜尋可在無任何模型金鑰的情況下運作(內建小型本地 embedding 模型);若要做記憶抽取與問答則需自行接上一個語言模型端點。也提供 Mirabase Cloud 託管版本。",
+      "limits": "0.11.0 尚未正式發布,仍需從原始碼建置且 API 可能變動;Space 在自架與雲端版本間的資料搬遷(尤其記憶與版本歷史)尚未完整打通;Windows 原生支援仍需透過 WSL2。",
+      "reason": "定位清晰(把記憶服務、檔案儲存、RAG 三者合一),文件與架構說明完整,並附上量化的 benchmark(LoCoMo 測試省 82% token、保留 96% 準確率),對需要 agent 具備跨會話記憶的開發者有實用價值。"
+    }
+  ]
+}
