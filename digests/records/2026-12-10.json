@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-10",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-08 stars:>=20 | topic:machine-learning created:>=2026-12-08 stars:>=20 | topic:llm created:>=2026-12-08 stars:>=20 | topic:ai-agent created:>=2026-12-08 stars:>=20 | topic:generative-ai created:>=2026-12-08 stars:>=20",
+  "notice": {
+    "lede": "今天的候選榜被一波冒充熱門開源專案的惡意軟體散布帳號大量佔據。",
+    "body": "本次搜尋到的 20 個候選中,有 8 個(AI-SDK-App-Toolkit、AI-SDK-TypeScript-Toolkit、TanStack-AI-Toolkit、TanStack-AI-SDK、GPT-Crawler-Knowledge、GPT-Crawler-Site-Knowledge、AI-Engineering-Lab、AI-Engineering-Workshop)共用幾乎一字不差的 README 樣板,冒充 Vercel AI SDK、TanStack AI、BuilderIO/gpt-crawler 等知名專案,並以「Download」徽章導向第三方網域 gitapp.shop、搭配「解壓密碼 123」的提示——這是常見於規避防毒軟體掃描、誘導使用者下載執行檔的惡意軟體散布手法,並非真正的開源工具。另外還有 2 個帳號以近乎相同的樣板包裝「Claude/Gemini Jailbreak」SEO 內容頁導流到外部網站。這些帳號多以隨機拼接的英文單字命名,repo 建立僅 1-2 天內就衝上三位數星數,高度符合近期 GitHub 上常見的灌星/詐騙帳號農場模式,提醒讀者對這類「爆紅新 repo」保持警覺,不要下載來源不明的安裝檔或壓縮密碼檔。"
+  },
+  "candidates": [
+    {
+      "full_name": "fiendpelicanmarch/OllamaDesktop",
+      "html_url": "https://github.com/fiendpelicanmarch/OllamaDesktop",
+      "stars": 592,
+      "selected": false,
+      "reason": "README 內容高度樣板化(大量空泛的「Future Plans」「Known Limitations」等章節無實質內容),帳號為隨機拼接英文單字命名,repo 建立僅 2 天內已有 592 星,高度疑似灌星/模板量產帳號,原創性與可信度存疑(推測)。"
+    },
+    {
+      "full_name": "swarmbaserecord93/FreqtradeEnhanced",
+      "html_url": "https://github.com/swarmbaserecord93/FreqtradeEnhanced",
+      "stars": 587,
+      "selected": false,
+      "reason": "README 樣板與上述 OllamaDesktop 幾乎一字不差(同一句式結構),帳號命名方式雷同,且屬加密貨幣交易機器人的「非官方」安裝包,牽涉真實資金風險,來源可信度低,不予收錄(推測為同一帳號農場)。"
+    },
+    {
+      "full_name": "erkamyaman/sleepytoken",
+      "html_url": "https://github.com/erkamyaman/sleepytoken",
+      "stars": 538,
+      "selected": true,
+      "summary": "讀取使用者的 Claude/Codex/Gemini 等 agent session、筆記與 TODO,挑出反覆被提到卻沒動手的點子,在訂閱額度重置的空檔讓多個 coding agent 接力在背景把它做出來,早上產出一份完成報告。",
+      "tech": "協調多個既有 CLI coding agent(Claude Code、Codex、Gemini CLI 等),自行用 Rust 實作排程/續跑邏輯,產物有 crates.io 與 npm 套件;不依賴額外雲端服務,使用的是使用者原本就付費的帳號額度。",
+      "feasibility": "可透過 brew/npm/cargo 安裝,直接讀本機的 agent session 紀錄與筆記,原生支援 macOS/Linux/Windows,文件完整、有作者本人背書與可重播的 demo,本地執行可行性高。",
+      "limits": "仰賴使用者已安裝並登入對應的 coding agent CLI,行為上會在無人看管的情況下自動修改/提交程式碼到分支,需要信任其挑選與執行邏輯;目前版本號偏早期(v1.0.4),穩定性需自行評估。",
+      "reason": "創意且有實際落地(crates.io/npm 均已發布)的「用光訂閱額度排程多 agent 接力工作」工具,文件與作者資訊真實可信。"
+    },
+    {
+      "full_name": "Misakago/langcore-live2d-studio",
+      "html_url": "https://github.com/Misakago/langcore-live2d-studio",
+      "stars": 332,
+      "selected": true,
+      "summary": "瀏覽器端(WebGL2、Zero-SDK)把單張角色設定圖透過 Nano Banana 3 影像模型拆解成 47 層可動的 Live2D 零件,搭配本地端 MediaPipe ARKit 52 臉部追蹤與物理引擎,即時驅動 2D 虛擬角色動起來。",
+      "tech": "Nano Banana 3(Gemini 影像模型)用於圖層拆解,前端為 TypeScript + WebGL2 自製 FFD/物理模擬,臉部追蹤用本地端 MediaPipe,另附一份 Agent Skill 供 coding agent 呼叫。",
+      "feasibility": "有公開線上 Demo(桌面/行動裝置皆可玩),臉部追蹤在本機瀏覽器執行不用上傳鏡頭畫面,背後有實際公司(LangCore Tech/noumi.ai)與社群展示(X 貼文),可信度較高。",
+      "limits": "圖層拆解步驟仰賴 Nano Banana 3 這類商用影像模型 API,非完全離線;47 層角色組裝與物理調校對一般使用者仍有一定學習曲線。",
+      "reason": "結合 Nano Banana 3 影像模型與本地臉部追蹤的 Live2D 製作工具,有線上 Demo 與真實公司背書,呈現方式具體。"
+    },
+    {
+      "full_name": "QuarkLocksmithDetect/AI-Engineering-Lab",
+      "html_url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+      "stars": 117,
+      "selected": false,
+      "reason": "確認為惡意軟體散布樣板:README 使用「Download」徽章導向第三方網域 gitapp.shop,並標示解壓縮密碼為「123」(典型用來規避防毒軟體掃描的手法),冒充知名的 AI Engineering Hub 教學合輯,非真實工具。"
+    },
+    {
+      "full_name": "PatrolNinjaVelocity/AI-SDK-App-Toolkit",
+      "html_url": "https://github.com/PatrolNinjaVelocity/AI-SDK-App-Toolkit",
+      "stars": 116,
+      "selected": false,
+      "reason": "冒充 Vercel 官方 AI SDK 專案的 README 文案,下載連結指向 gitapp.shop 並要求解壓密碼 123,與多個同批候選共用同一份惡意軟體散布樣板,確認非官方/非真實工具。"
+    },
+    {
+      "full_name": "NavyAccountant/AI-SDK-TypeScript-Toolkit",
+      "html_url": "https://github.com/NavyAccountant/AI-SDK-TypeScript-Toolkit",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 PatrolNinjaVelocity/AI-SDK-App-Toolkit 幾乎完全相同的惡意軟體散布樣板(同樣冒充 Vercel AI SDK、導向 gitapp.shop、密碼 123),屬同一帳號農場重複鋪量,不予收錄。"
+    },
+    {
+      "full_name": "raingracklegive/AI-Engineering-Workshop",
+      "html_url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 QuarkLocksmithDetect/AI-Engineering-Lab 共用同一份惡意軟體散布樣板(gitapp.shop + 解壓密碼 123),屬重複帳號鋪量,不予收錄。"
+    },
+    {
+      "full_name": "MayorBurst81/TanStack-AI-Toolkit",
+      "html_url": "https://github.com/MayorBurst81/TanStack-AI-Toolkit",
+      "stars": 116,
+      "selected": false,
+      "reason": "冒充 TanStack AI 官方專案文案,下載連結導向 gitapp.shop 並要求解壓密碼 123,確認為惡意軟體散布樣板而非真實的 TanStack AI 套件。"
+    },
+    {
+      "full_name": "PentagonHunterSpike/GPT-Crawler-Knowledge",
+      "html_url": "https://github.com/PentagonHunterSpike/GPT-Crawler-Knowledge",
+      "stars": 116,
+      "selected": false,
+      "reason": "冒充知名專案 BuilderIO/gpt-crawler 的 README,下載連結導向 gitapp.shop 並要求解壓密碼 123,確認為惡意軟體散布樣板。"
+    },
+    {
+      "full_name": "Manevoappraise/TanStack-AI-SDK",
+      "html_url": "https://github.com/Manevoappraise/TanStack-AI-SDK",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 MayorBurst81/TanStack-AI-Toolkit 共用同一份冒充 TanStack AI 的惡意軟體散布樣板(gitapp.shop + 密碼 123),屬重複帳號鋪量,不予收錄。"
+    },
+    {
+      "full_name": "PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge",
+      "html_url": "https://github.com/PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 PentagonHunterSpike/GPT-Crawler-Knowledge 共用同一份冒充 gpt-crawler 的惡意軟體散布樣板,屬重複帳號鋪量,不予收錄。"
+    },
+    {
+      "full_name": "ThinkOffApp/tensorfold-iphone",
+      "html_url": "https://github.com/ThinkOffApp/tensorfold-iphone",
+      "stars": 104,
+      "selected": true,
+      "summary": "在 iPhone(目前僅驗證過 16 Pro Max)上完全離線執行 Qwen4-35B-A3B(NVFP4 量化)混合專家模型,支援語音與文字對話,飛航模式下也能跑。",
+      "tech": "TensorFold 推論引擎(Apache 2.0,獨立 repo)+ App 層(AGPL-3.0),NVFP4 量化的 Qwen4-35B-A3B MoE 模型,iOS/Metal 加速。",
+      "feasibility": "提供可下載的 demo 影片與實測數據(約 5.7 tok/s、尖峰記憶體 4.33 GiB),雙授權條款清楚,文件標註為 preview 版並誠實列出僅在單一機型測試過,技術細節具體可信。",
+      "limits": "官方聲明僅在 iPhone 16 Pro Max(8GB RAM)測試過,其他機型未知;屬 preview 階段,推論速度與記憶體用量仍偏緊繃,大型 35B 模型對手機硬體是極限操作。",
+      "reason": "在手機上離線跑 35B 參數 MoE 模型屬技術亮點,文件誠實標註測試範圍與限制,可信度高。"
+    },
+    {
+      "full_name": "mehmoodmughal0019-gif/pinokio-local-ai",
+      "html_url": "https://github.com/mehmoodmughal0019-gif/pinokio-local-ai",
+      "stars": 80,
+      "selected": false,
+      "reason": "非官方的 Pinokio 包裝頁面,README 含加密貨幣捐款地址,且用語含糊(例如「需要網路連線以抓取 app」卻未說明抓取來源與完整性驗證方式),可信度偏低,不予收錄(推測為低信任度的第三方包裝,非惡意證據但風險訊號明顯)。"
+    },
+    {
+      "full_name": "superstresser/claude-jailbreak",
+      "html_url": "https://github.com/superstresser/claude-jailbreak",
+      "stars": 44,
+      "selected": false,
+      "reason": "內容為導流到外部網站(claude-jailbreak.online)的 SEO/內容農場頁面,並非實際可用的工具或程式碼,且主題涉及規避 AI 安全防護的敏感內容,不適合在本精選中收錄推廣。"
+    },
+    {
+      "full_name": "blackurd/gemini-jailbreak",
+      "html_url": "https://github.com/blackurd/gemini-jailbreak",
+      "stars": 41,
+      "selected": false,
+      "reason": "與 superstresser/claude-jailbreak 使用幾乎相同的樣板與主題標籤組合,同屬 SEO 內容農場性質、導流到外部網站,非實際工具,且主題敏感,不予收錄。"
+    },
+    {
+      "full_name": "GasYt/GasChronoDAG",
+      "html_url": "https://github.com/GasYt/GasChronoDAG",
+      "stars": 28,
+      "selected": true,
+      "summary": "針對 AI/MCP agent 執行過程的「時間旅行除錯器」:把 LLM 呼叫、MCP 流量與工作區變更記錄成可重播、可分叉的確定性 trace,並能診斷 KV-Cache 失效、用二分搜尋法定位造成錯誤回應的 prompt 片段。",
+      "tech": "純 Go(zero-CGO)引擎,同時編譯成原生 CLI 與瀏覽器端 WebAssembly 模組,提供 JS/TS 與 Python SDK,並有 8 個工具的 MCP Server,可攔截 OpenAI/Anthropic/Gemini 等多家 API 流量。",
+      "feasibility": "有通過的 CI 徽章與線上 WASM 互動 Demo,核心邏輯為單一二進位檔,不需额外後端即可本機執行;適合熟悉多步驟 agent 除錯痛點的開發者使用。",
+      "limits": "概念與術語(KV-Cache 避雪崩、Causal Bisect 等)對一般開發者門檻較高,屬相當 niche 的除錯工具;專案新且社群規模尚小,長期維護狀況待觀察(推測)。",
+      "reason": "針對多步驟 AI/MCP agent 的確定性重播與 KV-Cache 診斷工具,技術深度足夠、有 CI 與可互動 Demo,填補現有除錯工具的空白。"
+    },
+    {
+      "full_name": "daugf2527/maiyulao-cad",
+      "html_url": "https://github.com/daugf2527/maiyulao-cad",
+      "stars": 27,
+      "selected": true,
+      "summary": "純 Rust 實作的 DWG/DXF 引擎,免 AutoCAD、免 ODA File Converter 即可讀取工程圖紙,做算量 BOM、審圖、版本紅線對比、匯出向量 PDF/SVG 與 GIS 瓦片,並以 MCP Server 形式讓 Claude Code/Cursor 等 AI 工具直接操作圖紙資料。",
+      "tech": "純 Rust(~19MB 單一執行檔,僅依賴 libc/libm),支援 AC1009–AC1032(R12–R2018+)版本的 DWG 與 DXF 格式,提供 MCP 介面。",
+      "feasibility": "有 GitHub Release 與 CI 徽章,跨平台(Windows/macOS/Linux/Android),安裝即為單一二進位檔,文件以實際工程痛點(商用 SDK 年費 $7000+、VLM 讀圖幻覺)切入,技術論述具體。",
+      "limits": "README 內建議使用者直接貼一段提示詞請 AI 工具去下載並設定此專案,屬於較激進的成長手法(非惡意程式碼,但建議使用者仍先自行檢視來源);工程圖格式解析正確性需實際圖紙驗證。",
+      "reason": "純 Rust 免商用 SDK 的 CAD 引擎加上 MCP Server,解決 AI 讀圖幻覺與商用授權成本的實際痛點,工程論述具體。"
+    },
+    {
+      "full_name": "CallMeDiegoJr/xrad-agent",
+      "html_url": "https://github.com/CallMeDiegoJr/xrad-agent",
+      "stars": 26,
+      "selected": true,
+      "summary": "以 Agent Skill 形式,幫使用者把手上已有的多個 LLM(便宜/強力模型)分派到最適合的角色上,用便宜模型做日常工作、留強模型做真正需要判斷力的決策,藉此大幅降低多模型互相審查造成的重複 token 成本。",
+      "tech": "零相依的 Python 套件,相容 OpenCode/Claude Code/Codex 等 Agent Skills 執行環境,不自建 orchestration runtime,而是產出設定檔讓現有環境讀取。",
+      "feasibility": "94 個測試通過、零相依、安裝簡單(符合 Agent Skills 標準格式),定位明確(只回答「哪個模型做哪件事」,不取代 CrewAI/LangGraph 等既有編排框架),可直接套用在現有的多模型工作流。",
+      "limits": "效益高度取決於使用者原本的多模型審查/編排流程是否存在這類浪費;節省成本的量化數字(如「省 86%」)來自作者個人情境,實際成效因人而異(推測)。",
+      "reason": "零相依、94 測試通過的多模型角色分派 Agent Skill,定位明確且可直接套用在現有多模型工作流,節省成本訴求具體可驗證。"
+    },
+    {
+      "full_name": "TerminusJaySun/scribble-multiplayer-drawing-game",
+      "html_url": "https://github.com/TerminusJaySun/scribble-multiplayer-drawing-game",
+      "stars": 25,
+      "selected": false,
+      "reason": "README 無法取得(raw.githubusercontent.com 回傳 404),無法判讀其功能與可行性,依規則跳過此候選。"
+    }
+  ]
+}
