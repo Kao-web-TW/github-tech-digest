@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-11",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-09 stars:>=20 | topic:machine-learning created:>=2026-12-09 stars:>=20 | topic:llm created:>=2026-12-09 stars:>=20 | topic:ai-agent created:>=2026-12-09 stars:>=20 | topic:generative-ai created:>=2026-12-09 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜中出現明顯的「樣板農場」群集：8 個帳號各自複製同一份 README 樣板（相同的打字機 SVG 與 GIF 頭圖），star 數集中在 116 左右，疑似透過刷星手法製造熱度假象。",
+    "body": "本次合併 5 個 topic 後僅得 17 個不重複候選，其中過半（8 個）屬於這個群集——「AI SDK」「TanStack AI」「GPT Crawler」「AI Engineering Hub」四種名稱各被複製兩次，帳號名稱皆為隨機英文片語組合（例如 PatrolNinjaVelocity、NavyAccountant、PentagonHunterSpike），且全部在近 2 天的同一時間窗內建立、星數高度一致。這類模式常見於刷星/SEO 農場操作，因此全數列為淘汰，未納入精選名單。扣除這個群集後，真正有實質內容與差異化的候選數量偏少，今天精選 4 個（而非常見的 5-10 個）屬刻意保守判斷，非資料蒐集失誤。"
+  },
+  "candidates": [
+    {
+      "full_name": "Misakago/langcore-live2d-studio",
+      "html_url": "https://github.com/Misakago/langcore-live2d-studio",
+      "stars": 1641,
+      "selected": true,
+      "reason": "結合最新圖像模型與即時臉部追蹤技術含量高，star 數高（1641）且有可用 Demo，予以精選。",
+      "summary": "從一張人物設定圖（character sheet）自動產生 47 個分件的 Live2D 模型骨架（rig），並提供 WebGL2 即時渲染與本機 ARKit 52 點臉部追蹤，可驅動 VTuber 直播。",
+      "tech": "使用 Google Nano Banana 3（Gemini 圖像模型）做分件拆圖，前端以 TypeScript + WebGL2 實作，標榜不需額外商業 Live2D SDK（Zero-SDK），已部署 Cloudflare Workers 線上 Demo。",
+      "feasibility": "有可直接試用的線上 Demo；原始碼為 TypeScript，本地部署需要 Node 環境並呼叫 Nano Banana 3 API（需 Google AI API Key/額度），純前端渲染部分可在本機執行。",
+      "limits": "依賴雲端圖像模型產生素材，非完全離線運作；repo 建立僅數日，長期維護與穩定性待觀察（推測）。"
+    },
+    {
+      "full_name": "51bodila/all-uncensored-ai",
+      "html_url": "https://github.com/51bodila/all-uncensored-ai",
+      "stars": 1009,
+      "selected": true,
+      "reason": "star 數高（1009）、滿足本機隱私運算需求，但因無審查特性具爭議，精選並於 notice 中提醒風險。",
+      "summary": "一條指令在本機或手機上安裝並調校目前排名最佳的「無審查」開源 LLM，強調離線、免帳號、無次數限制。",
+      "tech": "整合多個開源無審查／abliterated GGUF 模型，透過 Ollama 等本機推理引擎運行，支援 Windows/macOS/Linux 與手機。",
+      "feasibility": "主打一鍵安裝，對一般開發者本機可行性高；但「無審查」模型輸出品質與安全性因模型而異。",
+      "limits": "無審查模型存在被濫用於產生有害內容的風險；模型清單由外部網站（0xcodila.com）維護，透明度與長期可信度待觀察（推測）。"
+    },
+    {
+      "full_name": "QuarkLocksmithDetect/AI-Engineering-Lab",
+      "html_url": "https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab",
+      "stars": 121,
+      "selected": false,
+      "reason": "README 與 raingracklegive/AI-Engineering-Workshop 幾乎完全相同的樣板（同一組 typing-SVG/GIF 頭圖），帳號名稱為隨機英文片語組合、star 數集中在 116 左右，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge",
+      "html_url": "https://github.com/PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge",
+      "stars": 117,
+      "selected": false,
+      "reason": "README 與 PentagonHunterSpike/GPT-Crawler-Knowledge 幾乎完全相同的樣板，帳號名稱為隨機英文片語組合、star 數集中在 116-117，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "PatrolNinjaVelocity/AI-SDK-App-Toolkit",
+      "html_url": "https://github.com/PatrolNinjaVelocity/AI-SDK-App-Toolkit",
+      "stars": 116,
+      "selected": false,
+      "reason": "README 與 NavyAccountant/AI-SDK-TypeScript-Toolkit 幾乎完全相同的樣板，帳號名稱為隨機英文片語組合、star 數為 116，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "NavyAccountant/AI-SDK-TypeScript-Toolkit",
+      "html_url": "https://github.com/NavyAccountant/AI-SDK-TypeScript-Toolkit",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 PatrolNinjaVelocity/AI-SDK-App-Toolkit 內容重複的樣板 repo，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "raingracklegive/AI-Engineering-Workshop",
+      "html_url": "https://github.com/raingracklegive/AI-Engineering-Workshop",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 QuarkLocksmithDetect/AI-Engineering-Lab 內容重複的樣板 repo，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "MayorBurst81/TanStack-AI-Toolkit",
+      "html_url": "https://github.com/MayorBurst81/TanStack-AI-Toolkit",
+      "stars": 116,
+      "selected": false,
+      "reason": "README 與 Manevoappraise/TanStack-AI-SDK 幾乎完全相同的樣板，帳號名稱為隨機英文片語組合、star 數為 116，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "PentagonHunterSpike/GPT-Crawler-Knowledge",
+      "html_url": "https://github.com/PentagonHunterSpike/GPT-Crawler-Knowledge",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge 內容重複的樣板 repo，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "Manevoappraise/TanStack-AI-SDK",
+      "html_url": "https://github.com/Manevoappraise/TanStack-AI-SDK",
+      "stars": 116,
+      "selected": false,
+      "reason": "與 MayorBurst81/TanStack-AI-Toolkit 內容重複的樣板 repo，疑似樣板農場/刷星帳號，淘汰（推測）。"
+    },
+    {
+      "full_name": "blackurd/gemini-jailbreak",
+      "html_url": "https://github.com/blackurd/gemini-jailbreak",
+      "stars": 41,
+      "selected": false,
+      "reason": "雖包裝為「負責任的教育指南」，核心內容為 Gemini 越獄/prompt injection 操作方法，爭議性高且非典型開發工具；star 數偏低（41），淘汰。"
+    },
+    {
+      "full_name": "daugf2527/maiyulao-cad",
+      "html_url": "https://github.com/daugf2527/maiyulao-cad",
+      "stars": 37,
+      "selected": true,
+      "reason": "少見的「AI Agent + 工程圖檔」整合應用，透過 MCP 串接明確符合新興 AI 整合工具主題，予以精選。",
+      "summary": "純 Rust 實作的 CAD 檔案（.dwg/.dxf）解析引擎，免安裝 AutoCAD/ODA，並提供 MCP Server 讓 AI Agent 直接讀圖、算量（BOM）、審圖、匯出向量 PDF/SVG。",
+      "tech": "Rust 原生解析 DWG/DXF 格式，透過 Model Context Protocol（MCP）暴露給 Claude Code/Cursor 等 AI coding agent 使用，標榜 zero-dependency。",
+      "feasibility": "有 CI 與 Release，屬於 headless 函式庫 + MCP server，可直接整合進 AI coding agent 工作流本機或 CI 執行。",
+      "limits": "工程/CAD 領域較小眾，star 數不高（37）；DWG 格式屬逆向工程解析，相容性與穩定性需長期驗證（推測）。"
+    },
+    {
+      "full_name": "Jonnyhlkw/muse-xkit",
+      "html_url": "https://github.com/Jonnyhlkw/muse-xkit",
+      "stars": 34,
+      "selected": true,
+      "reason": "解決 AI agent 存取社群媒體內容的實際痛點且實作輕量，予以精選。",
+      "summary": "讓 AI Agent 在不使用 X（Twitter）官方 API 金鑰或帳號 cookie 的情況下，讀取貼文全文、留言、時間線與關鍵字搜尋，內建多通道回退（FxEmbed、Nitter、SearXNG、RSSHub 等）。",
+      "tech": "純 Python 標準庫實作（無第三方依賴），CLI 形式，專為 AI agent 工具調用設計。",
+      "feasibility": "安裝輕量（僅需 Python），對需要讓 agent 存取 X 內容但無 API 權限的場景可行性高。",
+      "limits": "依賴多個第三方公開鏡像/服務（如 Nitter 公開實例）常不穩定或遭封鎖，可用性受外部服務狀態影響；star 數低（34），新專案穩定性待觀察（推測）。"
+    },
+    {
+      "full_name": "TerminusJaySun/scribble-multiplayer-drawing-game",
+      "html_url": "https://github.com/TerminusJaySun/scribble-multiplayer-drawing-game",
+      "stars": 25,
+      "selected": false,
+      "reason": "README 無法取得（raw.githubusercontent.com 回傳 404，推測 repo 預設分支無 README.md 或已被移除/改名），無法進行內容判讀，淘汰。"
+    },
+    {
+      "full_name": "ChenZhu50/dungeon-design-patterns",
+      "html_url": "https://github.com/ChenZhu50/dungeon-design-patterns",
+      "stars": 24,
+      "selected": false,
+      "reason": "本質為 Kotlin 設計模式教學課程與 3D 地城遊戲範例，雖提及「AI 導師宪法自驱动」，但與 AI/ML 技術本身關聯度低、較偏遊戲開發教育內容，淘汰。"
+    },
+    {
+      "full_name": "Silk-Compute/silkcompute-cli",
+      "html_url": "https://github.com/Silk-Compute/silkcompute-cli",
+      "stars": 23,
+      "selected": false,
+      "reason": "功能是將商業「無審查模型」服務（需付費 API Key）接入 Claude Code/Codex 等既有 coding agent，star 數低（23）且本質為商業服務導流工具，技術差異化有限，淘汰。"
+    },
+    {
+      "full_name": "ohshinobad/HACKSEEK-DSH",
+      "html_url": "https://github.com/ohshinobad/HACKSEEK-DSH",
+      "stars": 20,
+      "selected": false,
+      "reason": "宣稱內建大量安全技能/漏洞知識庫，但僅提供 Windows 一鍵安裝的編譯版本、非開源核心實作，技術細節透明度不足，star 數剛達門檻（20），淘汰（推測）。"
+    }
+  ]
+}
