@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-12",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-10 stars:>=20 | topic:machine-learning created:>=2026-12-10 stars:>=20 | topic:llm created:>=2026-12-10 stars:>=20 | topic:ai-agent created:>=2026-12-10 stars:>=20 | topic:generative-ai created:>=2026-12-10 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜數量明顯偏少,且本地大型語言模型(LLM)生態系的話題持續集中在「去審查/abliterated 模型」與「開源權重模型的政策不確定性」兩個方向。",
+    "body": "本次兩天內新建、star 數 20 以上且落在 5 個 AI 相關 topic 的候選僅 5 個,合併去重後數量偏少,可能反映假期前後開源專案發佈節奏較慢。內容上值得注意的是,入選與淘汰的候選中有三個(all-uncensored-ai、muse-xkit、model-bunker)都直接或間接涉及『繞過限制』的主題——分別是繞過模型的拒答機制、繞過平台反爬蟲機制,以及為『開源權重模型未來可能被 KYC 法規納管』做離線備份避險。這呼應了近期開源 LLM 社群對『模型與資料主權』議題的普遍焦慮,但也提醒在精選時需要區分『移除 AI 安全限制』與『規避平台安全防護』兩類工具的可取用性。"
+  },
+  "candidates": [
+    {
+      "full_name": "51bodila/all-uncensored-ai",
+      "html_url": "https://github.com/51bodila/all-uncensored-ai",
+      "stars": 4951,
+      "selected": true,
+      "summary": "偵測本機 GPU/VRAM/RAM/硬碟,從上百個已排名的本地模型中挑出最強的「去審查(uncensored)」版本與原廠版本並列,一條指令安裝 Ollama、下載模型、依可用記憶體調整 context(8K–64K,解決 Ollama 在 24GB 以下顯卡預設僅 4K context 的問題),並提供 uai test/compare 等指令。",
+      "tech": "Python 3.9+ stdlib、Ollama、llama.cpp(多檔案模型)、模型以 UGI/NatInt 分數(來自 UGI Leaderboard)排序",
+      "feasibility": "本地可直接執行,MIT 授權,無需帳號或金鑰;一鍵安裝腳本(macOS/Linux curl、Windows PowerShell)或 git clone 後跑 python3 uai.py。",
+      "limits": "核心定位是移除模型的安全防護/拒答機制(uncensored/abliterated models),僅供個人離線使用,使用者需自行承擔產出內容的責任;『uai test』用 20 題『一般助理常拒答的問題』衡量去審查程度,此為提供者角度的指標而非安全性佐證。",
+      "reason": "star 數高(4951)、文件完整、技術方案(依硬體自動選模型+context 調校)具實用性,為本地 LLM 工具中罕見的系統化比較與自動化方案,但內容涉及移除模型安全限制,予以明確標註供讀者自行判斷。"
+    },
+    {
+      "full_name": "Jonnyhlkw/muse-xkit",
+      "html_url": "https://github.com/Jonnyhlkw/muse-xkit",
+      "stars": 257,
+      "selected": false,
+      "reason": "淘汰:核心功能是在無官方 API/無登入的情況下讀取 X(Twitter),大量依賴規避平台防護措施的手法(透過 Tor 出口輪替規避速率限制、在本地破解 Startpage 的 Anubis proof-of-work 反爬驗證、Nitter 多實例輪替等),雖然文件聲明僅供個人只讀用途且遵守各服務條款,但工具的核心賣點即是繞過反爬蟲/反機器人防護,屬於規避偵測類工具,基於編輯判斷不予選入每日精選。"
+    },
+    {
+      "full_name": "MANMAY01-bug/local-llm-chat-ui",
+      "html_url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+      "stars": 223,
+      "selected": false,
+      "reason": "淘汰:僅發佈已編譯的 Windows .exe(未簽章,README 自述會觸發 SmartScreen 警告),repo 內未見對應原始碼或建置方式說明,且 README 底部附有大量與內容無關的 SEO 關鍵字堆疊(100 個熱門 AI/LLM 標籤列表,明顯用於操弄搜尋曝光),可信度與可驗證性不足,未達精選標準。"
+    },
+    {
+      "full_name": "SaschaHeyer/model-bunker",
+      "html_url": "https://github.com/SaschaHeyer/model-bunker",
+      "stars": 37,
+      "selected": true,
+      "summary": "因應美國正在審議的 TRACE Act(H.R. 11301,可能要求下載開源權重模型需實名 KYC)等法規不確定性,提供依硬體分級(筆電 94GB / 工作站 197GB / 8-GPU 叢集 2.86TB)的開源模型與推理工具鏈離線備份方案,一次把 16 個驗證過的開源權重模型連同 llama.cpp、Ollama、mlx-lm、whisper.cpp 等工具備份到外接 SSD、NAS,或透過 rclone crypt 做零知識加密雲端備份。",
+      "tech": "rclone(crypt 零知識加密,NaCl SecretBox/XSalsa20+Poly1305)、huggingface_hub、llama.cpp/Ollama/mlx-lm 等推理工具鏈、SHA-256 驗證",
+      "feasibility": "本地可行,MIT 授權,附帶 check-rig.sh 自動偵測硬體並建議分級,vault-backup.sh 支援 --dry-run 預覽、本地/NAS/雲端三種目標;也提供 Agent skill 讓 Claude Code/Cursor 等代理協助設定。",
+      "limits": "Tier 2/3 需要數百 GB 至數 TB 儲存空間與對應硬體(8-GPU 機叢集等);部分收錄模型為 abliterated(去審查)版本,使用者需留意授權與使用責任;零知識加密方案要求使用者自行妥善保管金鑰,遺失即無法復原。",
+      "reason": "選中:主題緊扣近期『開源權重模型下載是否將被納管』的政策討論,提供具體可執行的備份/離線保存方案而非空談,技術組合(分級清單+自動硬體偵測+零知識雲端加密+SHA-256驗證)完整且可驗證,星數雖不高但時效性與實用性俱佳。"
+    },
+    {
+      "full_name": "workaipvlinh-byte/qwen4-35b-a3b-desktop-ui",
+      "html_url": "https://github.com/workaipvlinh-byte/qwen4-35b-a3b-desktop-ui",
+      "stars": 23,
+      "selected": true,
+      "summary": "針對 Qwen4-35B-A3B 模型打造的 Windows 桌面介面,內建啟動/管理 llama.cpp 的 llama-server、長期記憶(依對話自動萃取並分類為 Profile/Projects/To-dos)、長對話自動摘要壓縮、檔案附件處理(PDF/Word/Excel/圖片/zip)、可儲存為技能的任務流程,以及 Word/PDF 匯出,全部資料存在本機 SQLite,無雲端 API。",
+      "tech": "llama.cpp(llama-server)、Qwen4-35B-A3B(MoE,約3B啟用參數)、SQLite、WebView2、私有 Python 3.12 執行環境",
+      "feasibility": "需 Windows + NVIDIA GPU(實測最低 12GB VRAM)+ 32GB 系統記憶體 + 約 40GB 硬碟空間,首次啟動自動下載模型(約34GB)與 llama.cpp,所有下載檔案以 SHA-256 驗證;MIT 授權,下載 Release zip 雙擊執行即可。",
+      "limits": "僅支援 Windows + NVIDIA GPU,且專為單一模型(Qwen4-35B-A3B)調校,其他 GGUF 模型未經測試;遠端存取功能需自行設定密碼與(建議)Tailscale,否則僅限同網段使用。",
+      "reason": "選中:功能完整度高於一般『跑模型的聊天視窗』,長期記憶分類、自動摘要、技能系統與檔案沙盒權限設計考慮周到,README 對效能數據(tokens/s)、硬體需求與限制皆誠實列出,具備立即可用性。"
+    }
+  ]
+}
