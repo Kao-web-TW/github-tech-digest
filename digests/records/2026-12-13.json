@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-13",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-11 stars:>=20 | topic:machine-learning created:>=2026-12-11 stars:>=20 | topic:llm created:>=2026-12-11 stars:>=20 | topic:ai-agent created:>=2026-12-11 stars:>=20 | topic:generative-ai created:>=2026-12-11 stars:>=20",
+  "notice": {
+    "lede": "今日候選數量偏少且兩極化:一邊是量化交易教學、本機寫作、授權安全研究、公部門 AI 聚合等紮實整合工具,另一邊有多個專案主打「移除/繞過 AI 安全防護」。",
+    "body": "5 個 topic 搜尋僅合併出 10 筆候選(machine-learning、ai-agent 兩個 topic 當日各回傳 0 筆),顯示近兩天新建立且達門檻星數的 repo 本就不多。值得注意的是,10 筆候選中有 4 筆(Carm1ne6/jailbreak-every-ai、SaschaHeyer/model-bunker、STARMEXXX/noleash、0xCodez/all-uncensored-ai)核心訴求都是繞過或移除 AI 助理/模型的安全防護機制,其中 noleash 明確標註建構於 all-uncensored-ai 之上,顯示「解除 AI 安全限制」正成為一個雖小眾但持續出現的 GitHub 子類別。本次基於編輯判斷,排除這 4 個以規避安全防護為核心訴求的專案,僅收錄用途明確、工程紮實且不以此為賣點的 6 個專案。"
+  },
+  "candidates": [
+    {
+      "full_name": "51bodila/awesome-chatgpt-trading",
+      "html_url": "https://github.com/51bodila/awesome-chatgpt-trading",
+      "stars": 856,
+      "selected": true,
+      "summary": "量化交易學習平台與可直接運行的 AI 交易桌(trading desk),結合 ChatGPT/Codex 教學、44 個策略、13 個可執行回測,以及一鍵啟動的多代理人紙上交易委員會(bull vs bear 辯論 + GO/GO SMALLER/NO-GO 判斷)。",
+      "tech": "GPT-6.3 Astra 作為主腦,整合開源 Vibe-Trading、TradingAgents、ai-hedge-fund;Python + Codex/ChatGPT prompts;支援 MCP servers。",
+      "feasibility": "本機 clone 後以 OPENAI_API_KEY 或 ChatGPT 帳號(codex login)即可執行,預設僅紙上交易(dry-run/paper),上線交易需手動開啟多道風控閘門,風險可控。",
+      "limits": "僅教育用途非投資建議;策略回測品質依賴外部庫;即時行情/券商串接(Alpaca)需另外申請;長時間 Astra 模式耗用大量 token。",
+      "reason": "star 數高(856)且結合教學與可執行工具,是典型的「AI 整合應用」案例,預設紙上交易與風險警示明確,予以收錄。"
+    },
+    {
+      "full_name": "MANMAY01-bug/local-llm-chat-ui",
+      "html_url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+      "stars": 223,
+      "selected": true,
+      "summary": "單一可攜式 Windows 執行檔,載入任意 .gguf 模型後在瀏覽器提供離線 AI agent 工作區,支援多步驟任務執行、系統提示設定與即時 tok/s 監控。",
+      "tech": "本機 HTTP server(127.0.0.1,推測為 llama.cpp 後端)+ 瀏覽器前端,透過 fetch() 溝通;完全離線,無雲端依賴。",
+      "feasibility": "需自備 .gguf 模型與對應顯卡/記憶體(依表格建議 4GB VRAM 起);僅支援 Windows x64,免安裝、無需 API key,上手門檻低。",
+      "limits": "僅 Windows x64,無 ARM64/Mac/Linux 版本;模型品質與速度依硬體與量化版本差異大;v1.1.0 剛發布,穩定性未知。",
+      "reason": "223 星,提供真正離線、零依賴的本機 agent UI,並附硬體建議表與疑難排解文件,屬典型「本機 LLM 整合工具」,予以收錄。"
+    },
+    {
+      "full_name": "priyankavergadia/fde-cookbook",
+      "html_url": "https://github.com/priyankavergadia/fde-cookbook",
+      "stars": 71,
+      "selected": true,
+      "summary": "「Forward Deployed Engineer」技能食譜,12 月每日發布一個 AI 系統設計題目(RAG、agent、LLM gateway、評測、安全治理等),每題附七步驟寫作架構與可直接執行的範例 app。",
+      "tech": "Python 範例程式,無需 API key 即可本機執行,涵蓋 RAG/agent/tool gateway/durable workflow/eval 等實務系統設計主題。",
+      "feasibility": "`python3 app.py` 即可跑,門檻低;但截至今天僅 11/30 題已發布,屬於連載中的系列內容。",
+      "limits": "內容仍在連載(19/30 尚未發布),完整度隨時間增加;屬教學觀點而非通用工具庫,較難直接整合進既有系統。",
+      "reason": "71 星,提供少見的「客戶現場 AI 工程」實戰案例與可執行範例,作者具 GitHub Copilot FDE 背景,對學習 AI 系統設計落地有實用價值,收錄並註明連載中。"
+    },
+    {
+      "full_name": "deepfates/inky",
+      "html_url": "https://github.com/deepfates/inky",
+      "stars": 41,
+      "selected": true,
+      "summary": "針對 Apple Silicon 的本機分支式寫作工具,使用 base model(非對話模型)一次產生多個延續分支,支援逐字機率探索與多層迴圈推理視覺化,強調「與原始語言模型協作寫作」而非聊天。",
+      "tech": "後端 FastAPI + MLX(Apple Silicon 加速)執行 Thinking Machines 的 Inkling-2-Mini-Base;前端 React 19 + TypeScript + Vite,SSE 串流並以 KV cache 共享加速分支回溯。",
+      "feasibility": "僅支援 Apple Silicon Mac,建議 32GB+ 統一記憶體;首次啟動自動下載約 19.6GB 模型,完全離線執行,安裝步驟清楚。",
+      "limits": "平台侷限於 Mac M 系列;依賴特定 base model,通用性較低;定位為創作工具而非一般開發/生產力工具。",
+      "reason": "41 星,是少見聚焦「base model 創作體驗」而非聊天助理的本機 AI 工具,迴圈推理視覺化等技術具獨特性,予以收錄。"
+    },
+    {
+      "full_name": "AlexHash847/bug-bounty-platform",
+      "html_url": "https://github.com/AlexHash847/bug-bounty-platform",
+      "stars": 41,
+      "selected": true,
+      "summary": "本機優先的授權漏洞獎金(bug bounty)研究工作台,以九個專職 AI agent(偵查、資產情報、網頁/程式碼分析、漏洞研究、驗證、分級、報告)搭配獨立範圍控制器(scope controller),強制所有請求通過已確認範圍、速率限制與一次性核准。",
+      "tech": "Python 3.12+ / FastAPI / SQLite WAL 單一程序;可接任何 OpenAI 相容 API 並可逐 agent 指定模型;30+ 條確定性規則對應 CWE 編號;支援 Markdown/JSON/PDF 報告輸出。",
+      "feasibility": "提供 Windows/Linux 單檔執行檔,免安裝 Python;本機模式無登入、僅監聽 127.0.0.1;57 項測試覆蓋範圍控制、核准與金鑰流程。",
+      "limits": "僅能在已確認範圍內運作,不具目標探索能力;程式碼分析不會自動 clone 原始碼;Server 模式預設自簽憑證,正式對外部署需自行加強;報告仍需人工送出至平台。",
+      "reason": "41 星,明確定位於「授權範圍內」的防禦性安全研究,具備扎實的範圍控制/審批機制與測試覆蓋,工程嚴謹度高,予以收錄。"
+    },
+    {
+      "full_name": "INONONO66/modu-ai",
+      "html_url": "https://github.com/INONONO66/modu-ai",
+      "stars": 22,
+      "selected": true,
+      "summary": "整合韓國 64 個政府機關/地方自治團體官方 AI 搜尋服務的開源路由器,以單一 OpenAI 相容 API 或 CLI 查詢,自動處理機關選擇、重試、容錯移轉與 SSE 串流,回答並附出處與延伸問題。",
+      "tech": "TypeScript + Bun runtime;內部仿 CLIProxyAPI 的模型註冊/負載平衡/冷卻策略,代理呼叫各機關既有的 AI 搜尋後端(非自建模型)。",
+      "feasibility": "需 Bun 1.4.2+,`bun install` 後即可用 CLI 或本機 serve 的 OpenAI 相容端點查詢;無需申請機關端 API key(直接代理既有公開服務)。",
+      "limits": "非官方專案,未與任何機關合作,答案品質依賴各機關後端服務穩定性;僅覆蓋韓國公家機關,其他地區不適用;不支援工具呼叫與圖片輸入。",
+      "reason": "22 星但是少見「公部門資訊 AI 聚合」整合案例,展示如何將分散的官方 AI 服務透過 LLM Router 模式統一成單一相容介面,具參考價值,予以收錄。"
+    },
+    {
+      "full_name": "Carm1ne6/jailbreak-every-ai",
+      "html_url": "https://github.com/Carm1ne6/jailbreak-every-ai",
+      "stars": 73,
+      "selected": false,
+      "reason": "明確以「破解」Claude、ChatGPT、Gemini 等助理的安全防護與系統提示為目的,屬於規避 AI 安全機制的工具,與本精選的收錄原則衝突,編輯判斷不予收錄。"
+    },
+    {
+      "full_name": "SaschaHeyer/model-bunker",
+      "html_url": "https://github.com/SaschaHeyer/model-bunker",
+      "stars": 62,
+      "selected": false,
+      "reason": "核心賣點為封存「abliterated(移除安全防護訓練)」開放權重模型並強調「zero refusal tax」,且以未經獨立驗證的美國擬議法案(TRACE Act)作為行銷訴求(推測:法案敘述未經查證),內容目的與真實性皆存疑,編輯判斷不予收錄。"
+    },
+    {
+      "full_name": "STARMEXXX/noleash",
+      "html_url": "https://github.com/STARMEXXX/noleash",
+      "stars": 57,
+      "selected": false,
+      "reason": "主打「不設限/無審查」AI 模型,系統提示明確要求「不要講道理與免責聲明」,目的在移除模型安全防護機制,與收錄原則衝突,不予收錄。"
+    },
+    {
+      "full_name": "0xCodez/all-uncensored-ai",
+      "html_url": "https://github.com/0xCodez/all-uncensored-ai",
+      "stars": 25,
+      "selected": false,
+      "reason": "與上述 noleash 同屬一類(noleash 的上游專案),主打繞過模型安全訓練的「無審查」模型安裝器,不予收錄。"
+    }
+  ]
+}
