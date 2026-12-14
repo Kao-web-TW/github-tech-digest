@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-12 stars:>=20 | topic:machine-learning created:>=2026-12-12 stars:>=20 | topic:llm created:>=2026-12-12 stars:>=20 | topic:ai-agent created:>=2026-12-12 stars:>=20 | topic:generative-ai created:>=2026-12-12 stars:>=20",
+  "notice": {
+    "lede": "今天候選池很小（5 個 topic 合計只有 4 個新 repo 達到 20 star 門檻），其中 2 個因安全/品質考量被排除。",
+    "body": "本次 5 個 topic 查詢合併去重後只找到 4 個符合「2 天內新建且 star≥20」條件的 repo，是近期較冷清的一天。候選中有兩個值得特別提一下：一個是明確以「繞過模型安全防護/無審查」為賣點的本地 LLM 安裝工具（甚至提供讓其他聊天機器人透過它的本地模型回答原本會被拒答的內容），另一個是鎖定單一平台（Meta Muse）、且搭配可選技能包涉及規避免費額度限制與固定住宅網路出口的方法論倉庫；兩者都因不符合精選標準而未選入，最終只選出 2 個高品質候選。"
+  },
+  "candidates": [
+    {
+      "full_name": "deepfates/inky",
+      "html_url": "https://github.com/deepfates/inky",
+      "stars": 54,
+      "selected": true,
+      "summary": "本地分支寫作工具，讓使用者與 base model（非對話式 chatbot）互動：一次產生多個並行續寫分支，可點擊任一詞彙分岔出新分支探索「模型差點選了什麼」，並內建 loop-pass（模型內部多輪精煉）視覺化。",
+      "tech": "Apple Silicon 上用 MLX 原生跑（預設模型 thinkingmachines/Inkling-2-Mini-Base），其他平台透過標準 OpenAI 相容 /v1/completions 介面連接 llama-server、vLLM、SGLang、LM Studio 等任意後端；後端 FastAPI + SSE，前端 React 19 + TypeScript + Vite。",
+      "feasibility": "本地可行性高且文件完整：Apple Silicon 建議 32GB+ 統一記憶體（模型約 18-19GB），NVIDIA/Windows/Linux 只要先啟動任一 OpenAI 相容的本地推理伺服器即可接上，另支援透過區域網路/Tailscale 從平板手機存取，文件也附上單元測試與 Playwright e2e 測試指引。",
+      "limits": "完整的 loop-pass 視覺化（Probability Tree、多輪比較）僅在搭配支援該機制的 MLX 原生模型時可用；連接一般標準後端時，Inky 會自動隱藏這些 loop 專屬控制項，只保留並行分支/回溯等通用功能。",
+      "reason": "以「寫作用 base model 而非聊天助理」為核心概念的獨特 UX，搭配少見的模型內部多輪推理視覺化，且完整支援 Apple Silicon 與任意 OpenAI 相容後端，本地可行性高、文件與測試齊全，故選入。"
+    },
+    {
+      "full_name": "AlexHash847/bug-bounty-platform",
+      "html_url": "https://github.com/AlexHash847/bug-bounty-platform",
+      "stars": 45,
+      "selected": true,
+      "summary": "九個專職 agent（偵察、資產情報、網頁分析、程式碼分析、漏洞研究、驗證、分級、報告）加一個主管 agent 組成的漏洞賞金研究工作台；僅在使用者確認已獲授權的資產範圍內運作，所有請求都先經過範圍控制器把關，發現的問題在被驗證前一律視為「假設」。",
+      "tech": "單一 Python 行程（FastAPI + SQLite WAL，無 Docker/Queue），LLM 層可接任意 OpenAI 相容 API 並可逐 agent 指定模型；另有 30 多條對應常見 CWE 類別（如 CWE-79/89/22 等）的確定性規則檢查，需要證據才會觸發，不是光靠缺少某個 header 就判定。",
+      "feasibility": "本地可行性高：提供 Windows 單檔 exe、Linux 單檔二進位，或用 start.sh 從原始碼跑；資源需求小（約 50-150MB RAM，3 vCPU/8GB 的 VPS 即可跑 1-2 個並行任務），有 57 個測試覆蓋範圍控制器、核准流程與 kill switch 等安全機制（測試不連網路，provider 以 mock 取代）。",
+      "limits": "不會主動探索/發現目標，只能針對使用者自行加入並確認範圍的資產運作；報告只會匯出成 Markdown/JSON/PDF，不會自動送交平台；程式碼分析不會去 clone repo，只檢視範圍內的 JS 與使用者自行提供的程式碼資產；README 明確要求僅限於已公開且獲授權的漏洞賞金計畫範圍內使用。",
+      "reason": "把 multi-agent 自動化跟授權邊界控制（範圍雜湊比對、速率限制、一次性核准、kill switch、完整請求紀錄）結合得相對完整的安全研究工具，且明確聲明僅限合法授權的漏洞賞金場景使用，故選入。"
+    },
+    {
+      "full_name": "erick-hj010/muse-self-guide",
+      "html_url": "https://github.com/erick-hj010/muse-self-guide",
+      "stars": 26,
+      "selected": false,
+      "reason": "純方法論/Markdown 技能包（零可執行程式碼），且明確鎖定單一平台（Meta 的 Muse 個人智能體），其他智能體「未實測」；搭配的可選技能包（固定住宅網路出口、薅免費模型額度等）用途偏向規避服務限制，與每日精選鎖定的「新興 AI 整合工具」主題關聯度與品質疑慮較高，不予選入。"
+    },
+    {
+      "full_name": "STARMEXXX/rip-gpt-6.3-astra",
+      "html_url": "https://github.com/STARMEXXX/rip-gpt-6.3-astra",
+      "stars": 23,
+      "selected": false,
+      "reason": "README 明確以「無審查」「不會拒絕回答」為主要賣點，甚至提供讓其他聊天機器人（grokbot）透過其本地模型回答原本會被拒答內容的功能，屬於明確以規避 AI 安全防護為訴求的工具，不符合本精選的收錄標準，予以排除。"
+    }
+  ]
+}
