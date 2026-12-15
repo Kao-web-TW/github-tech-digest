@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-15",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-13 stars:>=20 | topic:machine-learning created:>=2026-12-13 stars:>=20 | topic:llm created:>=2026-12-13 stars:>=20 | topic:ai-agent created:>=2026-12-13 stars:>=20 | topic:generative-ai created:>=2026-12-13 stars:>=20",
+  "notice": {
+    "lede": "今日候選數量明顯偏少(僅 8 筆去重候選),且橫跨小說下載器、資安側通道研究、ML 教學、手機端 LLM 部署、量化交易、agent 成本分析與人臉搜尋等極分散的領域,未見單一生態系或主題集中現象",
+    "body": "今天 5 個 topic 搜尋合計僅找到 8 個不重複候選(generative-ai 甚至掛零),規模遠小於以往,可能反映近期新建立且同時符合『2 天內建立、star 數 ≥20』門檻的倉庫本就稀少。入選的 5 個項目橫跨資安研究(keytremor 的動作感測器側通道攻擊)、ML 教育工具(Rust 重寫 scikit-learn)、本地 LLM 部署(手機跑 350 億參數模型)、量化交易 ML 工程,以及 AI agent 的 token 成本分析工具,顯示出的是分析方法與工程紮實度,而非規模化的新興平台或框架。"
+  },
+  "candidates": [
+    {
+      "full_name": "crispens/fanqiecli",
+      "html_url": "https://github.com/crispens/fanqiecli",
+      "stars": 175,
+      "selected": false,
+      "reason": "本質是番茄小說的爬蟲/下載器與線上閱讀器,只是附帶一個給 AI Agent 用的 SKILL.md,並非 AI/ML 技術本體;README 大量行銷 CTA 與推廣連結,與每日精選聚焦的新興 AI 工具關聯薄弱"
+    },
+    {
+      "full_name": "ds-kimi/keytremor",
+      "html_url": "https://github.com/ds-kimi/keytremor",
+      "stars": 121,
+      "selected": true,
+      "reason": "以側通道攻擊角度揭露 macOS 26 無需授權即可讀取動作感測器的資安風險,並完整公開評測方法與洩漏稽核(gyro_audit),屬於有紮實方法論的資安/ML 研究專案,適合收錄作為防禦性資安意識案例",
+      "summary": "在 Apple Silicon MacBook 上,利用內建加速度計/陀螺儀(無需任何權限提示)讀取打字時機身的細微震動,訓練一個小型殘差神經網路從震動還原使用者輸入的按鍵,搭配語言模型把猜測的按鍵拼回文字",
+      "tech": "PyTorch 殘差 CNN(訓練/推論皆在本機 Mac GPU 上執行),前端用瀏覽器頁面做資料蒐集與遊戲化展示,結合語言模型做後處理糾錯",
+      "feasibility": "可直接本地執行,但需要 Apple Silicon MacBook(M1 以上,作者僅實測 M5)、Python 3.11+ 與 Xcode command line tools;`make venv helpers` 一鍵啟動,3 分鐘打字資料即可試玩,15 分鐘後效果較佳",
+      "limits": "目前僅在單一使用者、單台 MacBook Air M5 上驗證(17,458 次按鍵、12 個 session),跨日穩定性未測試;準確率嚴重依賴打字姿勢與是否放在桌面/腿上/毛巾等表面(53.5%~70.8%);純感測器模式(無鍵盤時間戳協助)僅 39% 字元還原率,距離可實戰的 keylogger 仍有差距"
+    },
+    {
+      "full_name": "dmoliveira/scikit-learn-in-rust",
+      "html_url": "https://github.com/dmoliveira/scikit-learn-in-rust",
+      "stars": 87,
+      "selected": true,
+      "reason": "機器學習教育類專案中少見地結合 Rust 實作、3D 互動視覺化與形式化證明三種呈現方式,工程質量高(有 CI/Pages 自動化),對想理解 ML 演算法數學原理的開發者有明確價值",
+      "summary": "用 Rust 重新實作 scikit-learn 常見演算法(K-means、KNN、Ridge、Logistic Regression、PCA/SVD、DBSCAN、FastICA、SGD 系列等),並搭配 GitHub Pages 上的互動式 3D 視覺化、Jupyter 筆記本與 Lean 4 形式化證明,目的是教學與理解機器學習背後的數學",
+      "tech": "Rust 2024 edition 實作核心演算法,Three.js 做 3D 模型互動展示,Jupyter notebook(Rust/Python 雙語言範例),Lean 4 做串流演算法的形式化證明",
+      "feasibility": "線上互動式教材免安裝即可在瀏覽器體驗;本地開發需要 Rust 工具鏈,專案有 CI 測試與 GitHub Pages 自動化部署,屬於可直接上手的教學型開源專案",
+      "limits": "作者明確標示為 Experimental/實驗性質,API 與數值行為仍在演進,非生產環境用途;目前涵蓋的演算法雖多但仍是 scikit-learn 的子集"
+    },
+    {
+      "full_name": "erick-hj010/muse-self-guide",
+      "html_url": "https://github.com/erick-hj010/muse-self-guide",
+      "stars": 53,
+      "selected": false,
+      "reason": "本倉庫為零可執行程式碼的純 Markdown 提示工程指南(作者自述),用來指導 Meta Muse 個人智能體逐步自我配置,屬於單一助理的使用手冊/提示包而非可獨立運作的技術工具,新穎性與可驗證的技術內容有限(推測)"
+    },
+    {
+      "full_name": "off-grid-ai/qwen4-phone",
+      "html_url": "https://github.com/off-grid-ai/qwen4-phone",
+      "stars": 42,
+      "selected": true,
+      "reason": "展示了消費級舊手機在無雲端、無訂閱費用下運行百億參數級 LLM 的具體可行路徑,附有嚴謹的量化品質基準測試與自動化部署腳本,技術新穎性與可驗證性都高,是本輪候選中完成度最高的本地 LLM 部署專案",
+      "summary": "把一支舊 Android 手機改造成本機私有 AI 伺服器:在手機自身晶片上(無需 GPU、無需雲端)運行 2-bit 量化的 Qwen4-35B-A3B(350 億參數)MoE 模型,並透過 Tailscale 對外提供 OpenAI 相容的聊天與視覺 API",
+      "tech": "手機端以 C 撰寫的推論引擎(含推測解碼),2-bit 量化的 MoE 模型(8 專家預設/4 專家快速模式),視覺塔支援圖片輸入,OpenAI 相容 API 層,並用 AGENTS.md 讓 Claude Code/Codex 等 coding agent 自動完成整個部署流程(含 root 手機、下載模型、調校、測試)",
+      "feasibility": "需要 2019 年後、10GB 以上 RAM、30GB 可用空間的 Android 手機並完成 root(解鎖 bootloader 會清除手機資料),流程由 AI coding agent 自動引導執行,官方在 2020 年 OnePlus Nord 上實測 7.7-11.3 tokens/s,並提供完整 benchmark 數據(GSM8K/MMLU/HumanEval 等)佐證量化後品質損失有限",
+      "limits": "需要 root 權限與解鎖 bootloader,有清除手機資料與保固風險;僅驗證少數機型(OnePlus Nord),8 專家模式下速度仍偏慢(約 8 tokens/s),4 專家快速模式品質明顯下降(重複迴圈從 7 次增至 87 次/1462 題)"
+    },
+    {
+      "full_name": "Linus-Ma/CryptoPerpML",
+      "html_url": "https://github.com/Linus-Ma/CryptoPerpML",
+      "stars": 41,
+      "selected": true,
+      "reason": "在點時正確的訓練管線、資料洩漏檢查與走勢前瞻驗證方法論上展現紮實的量化工程水準,但核心交易績效數據為合成範例、非真實回測結果,屬於有一定參考價值但效果無法獨立驗證的工程展示(推測其實盤表現需自行驗證)",
+      "summary": "針對 USDT 保證金永續合約的深度學習 CTA(系統化交易)研究專案,訓練神經網路分類器並以時間點正確(point-in-time)的方式評估樣本外表現,公開版本提供離線回放管線,可重現訓練與部分成交撮合模擬",
+      "tech": "PyTorch 2.15 訓練分類模型,walk-forward 樣本外驗證方法論,搭配資料稽核(校驗 4,600 萬筆分鐘級合約資料)與訂單執行/對帳模組",
+      "feasibility": "README 明確提供 Quick Start 可在本地跑離線回放,訓練模型並重現部分成交的撮合邏輯;有 18 項本地測試通過,Python 3.12 環境",
+      "limits": "作者明確聲明公開版本的模型與投資組合績效數據為「synthetic(合成)」,真正用於實盤的私有系統(連接 Binance Demo 實盤模擬)並未開源;無法驗證實際交易績效是否可重現"
+    },
+    {
+      "full_name": "jian935/wb-token-attributor",
+      "html_url": "https://github.com/jian935/wb-token-attributor",
+      "stars": 30,
+      "selected": true,
+      "reason": "直接切入當前 AI agent 開發者普遍關心的 token 成本結構問題,用實測數據拆解並反駁常見的省錢迷思(如關閉工具定義即可省錢),方法論清晰且可重算驗證,對使用 AI coding agent 的開發者有實用價值",
+      "summary": "分析 AI coding agent 本地對話紀錄,把每輪呼叫的 token 花費拆成「固定注入稅」「上下文攜帶」「輸出」三層並用實測數據量化,找出真正造成成本暴增的結構性原因(例如上下文水位爬升),並給出按效益排序的整改建議",
+      "tech": "以技能(skill)形式封裝的分析方法論與校驗公式,讀取本地 agent 的會話紀錄做歸因計算,不依賴特定模型 API",
+      "feasibility": "以 `npx skills add` 安裝,直接讀取本機既有的會話記錄做離線分析,不需要額外的雲端資源或金鑰,本地可行性高",
+      "limits": "目前展示的實測數據來自作者自己單次 2,176 輪對話的案例,歸因方法是否能泛化到不同 agent 工具/不同使用模式未經廣泛驗證(推測);工具本身無法直接降低成本,僅提供診斷與建議"
+    },
+    {
+      "full_name": "pretty021/FaceLookup.online",
+      "html_url": "https://github.com/pretty021/FaceLookup.online",
+      "stars": 28,
+      "selected": false,
+      "reason": "README 僅為商用服務(facelookup.online)的行銷頁面,未附任何可檢視的原始碼或技術實作細節,且反向人臉搜尋/尋人功能涉及明顯的隱私與濫用疑慮,不適合收錄為開源技術精選(推測其核心技術為閉源後端服務)"
+    }
+  ]
+}
