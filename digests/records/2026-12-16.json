@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-16",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-14 stars:>=20 | topic:machine-learning created:>=2026-12-14 stars:>=20 | topic:llm created:>=2026-12-14 stars:>=20 | topic:ai-agent created:>=2026-12-14 stars:>=20 | topic:generative-ai created:>=2026-12-14 stars:>=20",
+  "notice": {
+    "lede": "今天同時出現至少 4 個獨立的 OpenAI Skydive 開源替代品，顯示『語音＋螢幕操作代理』已成為一股明顯的開源複製潮流。",
+    "body": "walidboulanouar/freefall、EschatiaLabs/localdive、Valen-Team/open-skydive 與 kendrekaran/freefall 四個專案不約而同打出『Skydive 替代品』旗號，各自在模型彈性、完全本地化、跨平台與免金鑰視覺定位上做出差異化，反映 OpenAI Skydive 發布後，開源社群迅速跟進同類電腦操作代理的風潮；其中 walidboulanouar/freefall 以近 6500 顆星數遙遙領先。"
+  },
+  "candidates": [
+    {
+      "full_name": "walidboulanouar/freefall",
+      "html_url": "https://github.com/walidboulanouar/freefall",
+      "stars": 6491,
+      "selected": true,
+      "reason": "6491 顆星且今天剛建立即爆紅，功能完整（多模型、MCP、安全閘門、延遲量測），是今天最具代表性的新興電腦操作代理。",
+      "summary": "macOS 選單列的語音＋螢幕 AI 代理：邊聽語音邊看螢幕串流，一行一行輸出並立即執行滑鼠/鍵盤指令，支援 dry-run、背景模式與 MCP server 讓 Claude Code/Codex/Cursor 也能操控螢幕。",
+      "tech": "任意模型供應商（OpenAI、Anthropic、Gemini、OpenRouter、Ollama、LM Studio、vLLM 或相容 server），規劃模型與快速決策模型分離，本地 Whisper 可選語音辨識全留在本機。",
+      "feasibility": "macOS 14+ 有 Homebrew/DMG/一行安裝腳本與原始碼建置，demo 模式不需金鑰即可試用；Windows/Linux 為預覽版、未簽署。",
+      "limits": "尚未經 Apple 開發者簽署公證，首次開啟需手動放行；Windows/Linux 為未簽署的預覽版。"
+    },
+    {
+      "full_name": "ds-kimi/keytremor",
+      "html_url": "https://github.com/ds-kimi/keytremor",
+      "stars": 502,
+      "selected": false,
+      "reason": "屬於側通道安全研究 PoC（用加速度計/陀螺儀推斷鍵盤輸入），雖然用了神經網路與語言模型，但本質是隱私攻擊示範而非 AI 整合工具，與本精選主軸不符。"
+    },
+    {
+      "full_name": "EschatiaLabs/localdive",
+      "html_url": "https://github.com/EschatiaLabs/localdive",
+      "stars": 184,
+      "selected": true,
+      "reason": "與同類競品相比在『完全本地、免金鑰』與跨平台支援上最徹底，技術文件完整，值得追蹤的本地 AI 代理方案。",
+      "summary": "完全本地、開源的 OpenAI Skydive 替代品：語音對話＋螢幕操作代理，支援 macOS/Windows/Linux，決策模型挑選動作、本地語音辨識與合成，也可只用其中的點擊器功能。",
+      "tech": "搭配 Ollama 跑本地模型、VoxCPM 本地語音合成，具 vision-language-model 判讀畫面，並提供 MCP server。",
+      "feasibility": "npm/Homebrew/Scoop/uv/pipx 多種安裝管道，跨三大作業系統，需先裝好 Ollama；文件含 i18n 多語 README，上手門檻低。",
+      "limits": "預設模型設定檔需要先安裝並啟動 Ollama 0.12.11+；npm 正式版尚未發布，暫須改用其他安裝管道。"
+    },
+    {
+      "full_name": "openwaka/openwaka",
+      "html_url": "https://github.com/openwaka/openwaka",
+      "stars": 104,
+      "selected": true,
+      "reason": "把『AI 代理』包裝成可自架的團隊協作產品，整合面向廣、核准機制考慮周到，是可落地使用的開源商業替代方案。",
+      "summary": "開源「AI 員工」平台，作為商業產品 Viktor 的開源替代，可在 Slack/WhatsApp/Telegram/Web 聊天，透過 1700+ 個應用整合（OpenConnector）與任意遠端 MCP server 完成任務，重要動作需人工核准。",
+      "tech": "Next.js/TypeScript 全端，整合 OpenConnector 開源連接器生態與 MCP，可接多種聊天管道的 bot token/Webhook。",
+      "feasibility": "提供 Docker Compose 自架與一鍵部署到 Vercel，需自備模型金鑰與各聊天平台憑證；多團隊共用需商業授權。",
+      "limits": "多團隊共用同一部署需商業授權；啟用 WhatsApp 前需自行確認各地區是否符合 Meta 的 AI 助理條款。"
+    },
+    {
+      "full_name": "Linus-Ma/CryptoPerpML",
+      "html_url": "https://github.com/Linus-Ma/CryptoPerpML",
+      "stars": 95,
+      "selected": false,
+      "reason": "個人加密貨幣永續合約量化交易系統，公開版本的模型與投資組合結果為合成資料、僅供展示，屬小眾且不易驗證真實成效的利基專案，泛用性低。"
+    },
+    {
+      "full_name": "Valen-Team/open-skydive",
+      "html_url": "https://github.com/Valen-Team/open-skydive",
+      "stars": 45,
+      "selected": true,
+      "reason": "在同日湧現的多個 Skydive 替代品中，以『免金鑰視覺定位模型＋跨平台程度最完整』做出差異化，且提供線上試用降低體驗門檻。",
+      "summary": "跨平台（macOS/Windows/Linux）開源 Skydive 替代品，內建免金鑰的視覺定位決策模型 Valen-Decision 判斷畫面元素與動作風險，支援離線中英雙語語音與 MCP，供 Claude Code/Codex/Cursor 連線操作桌面。",
+      "tech": "自研 valen-2b 視覺定位/風險評分模型（免費預設 API、不需金鑰），可替換成 DeepSeek、Gemini Live、OpenAI 或相容 API；離線語音用 Sherpa-ONNX，本地 OCR 用 Tesseract。",
+      "feasibility": "有 Hugging Face Space 與瀏覽器 Demo 可免安裝試用；桌面版 macOS/Linux(X11) 已測試，Windows 控制功能仍屬實驗性且未簽署。",
+      "limits": "Windows 的桌面控制功能尚未實測，Linux 需 X11（Wayland 僅能用練習畫布）；安裝檔未經系統簽署。"
+    },
+    {
+      "full_name": "itsthecsguy/loopy",
+      "html_url": "https://github.com/itsthecsguy/loopy",
+      "stars": 37,
+      "selected": true,
+      "reason": "以嚴謹的實測基準數據證明效能優勢，且 API 相容 OpenAI/Anthropic 便於直接替換既有整合，是今天技術含量最紮實的本地推論引擎候選。",
+      "summary": "用 Rust 寫的自架 LLM 推論引擎，支援 CUDA 與 Apple Silicon Metal，跑 GGUF 模型並提供與 OpenAI/Anthropic 相容的 HTTP API 及內建 Web UI。",
+      "tech": "零拷貝 mmap 權重載入、推測解碼（speculative decoding）、連續批次處理（continuous batching），在多款模型上以實測數據對比 llama.cpp 呈現 1.1x–3.6x 的吞吐量提升。",
+      "feasibility": "提供 macOS Apple Silicon 與 Linux CUDA 的預建執行檔，也可用 Cargo 原始碼建置或 Docker Compose 一鍵啟動；預設只綁定本機，對外開放需自行設定 API 金鑰。",
+      "limits": "部分型號比較基準（如 llama.cpp 未啟用 drafter）條件不完全對等，需對照文件中的註腳自行判讀；預設僅綁定本機，對外開放須自行加金鑰與 CORS 設定。"
+    },
+    {
+      "full_name": "pretty021/FaceLookup.online",
+      "html_url": "https://github.com/pretty021/FaceLookup.online",
+      "stars": 32,
+      "selected": false,
+      "reason": "README 僅為行銷頁面、無原始碼安裝或技術細節可供檢視，且屬人臉反向搜尋的隱私敏感應用，不符合可驗證、可本地執行的篩選標準。"
+    },
+    {
+      "full_name": "kendrekaran/freefall",
+      "html_url": "https://github.com/kendrekaran/freefall",
+      "stars": 28,
+      "selected": false,
+      "reason": "與今天高星的 walidboulanouar/freefall 概念高度重疊（同為 macOS AI 操作選單列 App、同樣受 Skydive 啟發），但星數（28）與完整度明顯較低，屬於較小眾的重複實作，予以割愛。"
+    },
+    {
+      "full_name": "DaxingVFX/UE-VFX-Skill",
+      "html_url": "https://github.com/DaxingVFX/UE-VFX-Skill",
+      "stars": 21,
+      "selected": true,
+      "reason": "把 agent skill 概念落地到遊戲特效這個高度專業的創作流程，是『AI 整合工具』類別中少見的垂直領域應用，具體示範影片可信度高。",
+      "summary": "面向 Unreal Engine Niagara 特效製作的 AI agent skill 套件：可從參考影片拆解節奏動作，或從設計稿規劃特效形態/材質/消散，再回到工程中實際製作與複查，附多部實機操作影片佐證。",
+      "tech": "以 `$HOME/.agents/skills/` 標準安裝、搭配 SKILL.md 定義的 agent skill 格式（相容 Claude 等 agent），含 Unreal VFX、Handoff（設計稿轉 Niagara 動作）等多個子 skill。",
+      "feasibility": "需先備妥 Unreal Engine 5.9 專案環境，下載對應安裝包解壓至 skills 目錄即可在新對話中使用；核心原創部分採 MIT 授權，但引用第三方資料另有各自授權。",
+      "limits": "僅在 UE 5.9.0 (CL 61469031) 測試過相容性，其他版本需自行核對參數；ArtSkill 子功能目前暫時下架。"
+    }
+  ]
+}
