@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-17",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-15 stars:>=20 | topic:machine-learning created:>=2026-12-15 stars:>=20 | topic:llm created:>=2026-12-15 stars:>=20 | topic:ai-agent created:>=2026-12-15 stars:>=20 | topic:generative-ai created:>=2026-12-15 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜被一波「OpenAI Skydive 開源複製品」浪潮主導:15 個候選中有 9 個是桌面/手機語音操控代理,全都自稱是 2026-12-14 上線的 OpenAI Skydive 的開源替代方案。",
+    "body": "OpenAI 於 2026-12-14 在 ChatGPT Mac App 推出「Skydive」(語音+螢幕的電腦操作代理)後,兩天內 GitHub 上至少出現了 freefall、localdive、open-skydive、NanoSkydive、stardive、glide(前身為 freefall 專案改名)、openSkydive、opensky、altitude 共 9 個獨立的開源複製/替代專案,涵蓋 macOS、Windows、Linux 甚至 iPhone 平台,多數強調「任何模型皆可用」「本地執行免雲端」或「免 API 金鑰、複用既有 Claude Code/ChatGPT 訂閱」做為與官方版本的差異化賣點。這份精選選入其中星數最高、最成熟(freefall)、最強調本地與跨平台(localdive)、最精簡具教學價值(NanoSkydive)、唯一瞄準 iPhone(stardive)與複用 CLI 訂閱(altitude)五個代表性專案,其餘重疊方案則標記淘汰,避免同質項目灌水榜單。"
+  },
+  "candidates": [
+    {
+      "full_name": "walidboulanouar/freefall",
+      "html_url": "https://github.com/walidboulanouar/freefall",
+      "stars": 18217,
+      "selected": true,
+      "reason": "目前候選榜中星數最高(18k+)、文件與安全機制最完整的 OpenAI Skydive 開源替代方案,品質最佳。",
+      "summary": "macOS 選單列應用,用語音或文字下指令操控電腦:連續截圖+語音串流餵給規劃模型,逐行輸出指令並即時執行,快速判斷題交給獨立的決策模型。",
+      "tech": "支援任意模型(OpenAI、Anthropic、Gemini、OpenRouter、Ollama、LM Studio、vLLM 或 ChatGPT 訂閱經 Codex CLI),語音辨識可選本地 Whisper,內建 MCP server 供 Claude Code/Codex/Cursor 使用。",
+      "feasibility": "一行安裝腳本或 DMG,原始碼編譯僅需 Command Line Tools;有 CI、簽章與 SHA-256 檢查,README 詳列四種動作模式與安全閘門,工程成熟度高。",
+      "limits": "僅 macOS 14+ 正式支援(Apple Silicon),Intel Mac 需自行處理編譯问题;Windows/Linux 仍是未簽章的 preview 版本,不支援 Intel Mac 的 DMG。"
+    },
+    {
+      "full_name": "EschatiaLabs/localdive",
+      "html_url": "https://github.com/EschatiaLabs/localdive",
+      "stars": 314,
+      "selected": true,
+      "reason": "與 Freefall 同屬 Skydive 替代品,但主打完全本地執行與跨平台(macOS/Windows/Linux),架構(決策模型僅用一次前向傳遞機率決策)與生態整合(npm/Homebrew/Scoop、12 種語言 README)更完整,具差異化價值。",
+      "summary": "跨平台(Win/macOS/Linux)語音/文字桌面代理,常駐背景聆聽並用本地模型完成「决策-點擊」循環,另有語言模型負責回覆與文字輸出。",
+      "tech": "決策模型(Deem/Karar/Wähler 等 4B 模型或 Qwen)透過 Ollama 讀取首 token logprobs 做動作評分,語音用 VoxCPM/sherpa-onnx(Kokoro/Piper/Moonshine),可接 Hermes Agent 原生外掛與多種 MCP 客戶端。",
+      "feasibility": "npx/npm/pnpm/Bun 一行安裝,Homebrew/Scoop 有包,官方個人主頁與 Star History 齊全,Apache-2.0 授權,CI 綠燈,文件覆蓋安裝/模型/安全/隱私等面向,上手成本低。",
+      "limits": "預設需先安裝並啟動 Ollama 0.12.11+;Linux 僅完整支援 X11,Wayland 有輸入與截圖限制;語音對講需要耳機避免自我拾音。"
+    },
+    {
+      "full_name": "huizhi-ai/AI-IAM",
+      "html_url": "https://github.com/huizhi-ai/AI-IAM",
+      "stars": 229,
+      "selected": true,
+      "reason": "不同於這波 Skydive 複製熱潮,是少數聚焦「AI/MCP 代理身份與權限治理」的企業級基礎設施專案,填補候選榜在 ai-agent/mcp 主題上的多樣性,架構與工程完整度高(CI、CodeQL、多語 README)。",
+      "summary": "自架多租戶 IAM 平台,針對人類與 AI 代理分別做受眾隔離(aud=portal/ai/mcp)與最小權限控管,內建可稽核的 MCP Gateway,過濾 tools/list 並記錄每次 tool call。",
+      "tech": "Java 17 + Spring Boot 3.5 + PostgreSQL/Flyway + Vue 3 + Apache APISIX,RS256 JWT、JWKS 金鑰輪替、sk_live_ 單一受眾機器金鑰(SHA-256 雜湊儲存)。",
+      "feasibility": "`make dev-api`/`make seed`/`make poc` 可一鍵本地起完整 APISIX+LiteLLM+MCP 端到端 PoC,CI 含單元測試、整合測試(PostgreSQL 15 + Flyway)與前端建置,文件含 SKILL.md 供 AI 代理整合。",
+      "limits": "仍需自行部署 PostgreSQL、APISIX 等多個元件,正式環境需額外設定 RS256 金鑰與 X-Internal-API-Key 等安全前提,企業導入門檻高於單機工具。"
+    },
+    {
+      "full_name": "TianyuCodings/NanoSkydive",
+      "html_url": "https://github.com/TianyuCodings/NanoSkydive",
+      "stars": 115,
+      "selected": true,
+      "reason": "候選中最具教學/研究價值的 Skydive 複製品:核心僅約 900 行 Python(對比 Freefall 約 21000 行),刻意追求極簡與可讀性,並额外示範如何擴充到瀏覽器與機器人環境,與其他候選形成明顯差異化。",
+      "summary": "雙模型(決策模型+指示模型)串流迴圈,觀察一張螢幕截圖後逐行輸出 click/type/press 等指令並即時執行,同一套迴圈可驅動 macOS/Linux 桌面、無頭瀏覽器與 MuJoCo 機器手臂。",
+      "tech": "任何 OpenAI 相容串流端點(預設 OpenRouter,openai/gpt-6.1-terra),環境抽象為 observe()/act() 的小型 Python 類別,約 25 行即可新增一個環境。",
+      "feasibility": "`uv run nano.py` 即可跑,內建 208 個離線測試(約 3 秒,無需金鑰或螢幕),README 附精確實測數字(各環境成功率、延遲、成本),工程誠實且可驗證。",
+      "limits": "仍是研究/教學導向的最小實作,非完整產品(無 App、無安裝包);macOS 外的桌面環境仰賴 Xvfb 模拟,Wayland 無法直接驅動。"
+    },
+    {
+      "full_name": "DanielOu1208/stardive",
+      "html_url": "https://github.com/DanielOu1208/stardive",
+      "stars": 105,
+      "selected": true,
+      "reason": "候選榜中唯一針對 iPhone 平台的 Skydive 類語音代理,與其餘以 macOS/跨平台桌面為主的複製品形成明確區隔,具稀缺性。",
+      "summary": "在 iPhone 本機執行的語音代理,即時操控手機:說出指令後,代理透過螢幕截圖+視覺模型逐步 tap/type/swipe,並用 Dynamic Island 顯示目前動作與風險倒數。",
+      "tech": "語音辨識用 Soniox 串流,動作模型預設 DeepSeek V4.1 Flash(備援 GPT-6.1 Terra)經 OpenRouter,觸控與螢幕讀取透過第三方開源元件 iCTRL(Apache-2.0)在手機端執行。",
+      "feasibility": "需自行用 Xcode 簽署編譯並透過開發者模式安裝,另需在 Mac 上啟動 iCTRL runner 並以 iproxy 轉發連線配對,流程明顯比桌面版複雜;專案本身標示為 experimental。",
+      "limits": "仰賴外部 OpenRouter/Soniox 金鑰且有費用;runner 須由 Mac 啟動、手機重開機後需重新啟動;無聲音提示、鎖定畫面情境未處理,且掌握配對金鑰者可完全控制手機。"
+    },
+    {
+      "full_name": "carbongotfound/altitude",
+      "html_url": "https://github.com/carbongotfound/altitude",
+      "stars": 41,
+      "selected": true,
+      "reason": "同屬 Skydive 複製品,但差異化在於預設直接複用使用者既有的 Claude Code / Codex CLI 訂閱(免 API 金鑰),且是這批候選中少數原生 macOS App(非網頁/Electron)並提供詳盡的安全與權限說明,工程細節扎實。",
+      "summary": "macOS 原生選單列代理:語音或文字下指令後,代理在螢幕上移動自己的游標、點擊輸入,並能畫箭頭/打勾清單輔助說明,支援長時間/循環任務並會在結束前再三確認是否真的完成。",
+      "tech": "預設透過本機已登入的 Claude Code CLI(Haiku)或 Codex CLI 驅動,亦可接 Ollama/LM Studio/llama.cpp/MLX 等本地模型或多家雲端 API;語音辨識用本機 Whisper,語音回覆用本機 Kokoro。",
+      "feasibility": "提供 DMG 與 Homebrew cask 安裝,8GB MacBook Air 即可執行(閒置約 150MB RAM),README 附真實未剪輯的 3 分鐘示範影片與逐步推理/重試/確認機制說明,文件成熟。",
+      "limits": "僅支援 macOS 14+;未經 Apple 公證,首次啟動需手動在系統設定解除封鎖;語音與動作仍依賴所選模型的回應品質與速度。"
+    },
+    {
+      "full_name": "Matieusz0/Commonplace",
+      "html_url": "https://github.com/Matieusz0/Commonplace",
+      "stars": 22,
+      "selected": true,
+      "reason": "少見聚焦「手機離線 AI 研究助理」且完全不需要網路權限的實作,附有相對嚴謹的量化評測(對照 Claude Opus 5.5 網路搜尋基準評分),工程與驗證證據齊全,與桌面代理類候選形成區隔。",
+      "summary": "Android 離線研究助理:從手機內建的 Wikipedia 等參考資料包檢索段落,再由裝置端小模型生成附引用來源的回答,APK 完全不要求 INTERNET 權限。",
+      "tech": "Pixel 10 用 Gemma 4 E2B 跑在 Tensor NPU 上,其他手機以 llama.cpp 執行 Ling-3.0-tiny 或 MiniCPM5-2B;檢索與資料包離線预先于桌機建置,APK 不含 Google Play 服務。",
+      "feasibility": "有公開 APK 下載、SHA-256 校驗匯入流程與完整文件(MODELS/DATASETS/PACKS/BENCHMARKS/EVAL),用 Claude Opus 5.5 + 網路搜尋作基準以盲評方式量化比較(Ling 版本達基準 64% 分數),量測方法公開透明。",
+      "limits": "需要 64-bit ARM、Android 12+ 且至少 8GB RAM 的手機,首次下載資料包達 8–11GB 且在普通 Wi-Fi 下可能需時數小時;整體答題品質(尤其稀有主題、多步驟問題)明顯低於有網路搜尋的前沿模型基準。"
+    },
+    {
+      "full_name": "ming1091/Flint",
+      "html_url": "https://github.com/ming1091/Flint",
+      "stars": 30,
+      "selected": true,
+      "reason": "解決一個具體且常見的真實痛點:多個 AI coding agent(Claude Code、Cursor 等)之間的 skills 重複安裝與資料主權問題,定位小眾但明確,且已發布 npm 套件可直接使用。",
+      "summary": "本地優先的個人 AI skills 資產管理器,統一管理、標記、去重多個 agent 共用的 SKILL.md 技能,並可用 symlink 或複製方式部署進各 agent/專案目錄。",
+      "tech": "技能以純文字 SKILL.md 目錄存在本機磁碟,標籤寫入 frontmatter(相容 Claude Code、agentskills.io 等 40+ 工具生態),无云端帳號或私有資料庫。",
+      "feasibility": "已發布於 npm(`flint-skills-hub`),README 說明安裝與兩大模組(Library/Agents)功能,並附 PRD/TECH/RELEASE 等開發文件,工程結構清晰。",
+      "limits": "星數與社群規模目前很小(30★),文件未展示實際操作截圖或影片佐證使用體驗,去重/遷移等進階功能的穩定性缺乏第三方驗證。"
+    },
+    {
+      "full_name": "Valen-Team/open-skydive",
+      "html_url": "https://github.com/Valen-Team/open-skydive",
+      "stars": 176,
+      "selected": false,
+      "reason": "與已選入的 Skydive 替代方案(freefall、localdive)功能高度重疊,且官方展示影片明確標註「Edited desktop footage」與「Synthetic Mandarin commands」等後製/腳本化內容,可信度低於已選方案。"
+    },
+    {
+      "full_name": "kendrekaran/glide",
+      "html_url": "https://github.com/kendrekaran/glide",
+      "stars": 69,
+      "selected": false,
+      "reason": "與已選入的 macOS Skydive 替代方案(freefall、altitude)功能高度重疊,主要差異僅在於多支援幾個免費/低價模型供應商,未提供足夠差異化價值。"
+    },
+    {
+      "full_name": "ThinkFlowLab/openSkydive",
+      "html_url": "https://github.com/ThinkFlowLab/openSkydive",
+      "stars": 46,
+      "selected": false,
+      "reason": "仍處於 alpha 0.1.0 階段,且 README 展示的示範影片明確說明是依腳本播放的模擬畫面(非真實代理執行結果),與已選入的更成熟方案重疊。"
+    },
+    {
+      "full_name": "Abhishek764/opensky",
+      "html_url": "https://github.com/Abhishek764/opensky",
+      "stars": 44,
+      "selected": false,
+      "reason": "與已選入的 Skydive 替代方案功能重疊(語音常駐聆聽、螢幕代理操作),雖然 Windows UI Automation 的元素清單方案有一定工程亮點,但整體差異化不足以再多佔一個名額。"
+    },
+    {
+      "full_name": "yanstd888/awesome-free-ai",
+      "html_url": "https://github.com/yanstd888/awesome-free-ai",
+      "stars": 29,
+      "selected": false,
+      "reason": "本質上是免費 AI 服務的策展清單(awesome list)而非新技術/工具本身;雖附帶 CLI 與 MCP 查詢伺服器,但核心價值是內容彙整而非技術創新,與本精選的定位不符。"
+    },
+    {
+      "full_name": "youcan-huang/brainos",
+      "html_url": "https://github.com/youcan-huang/brainos",
+      "stars": 26,
+      "selected": false,
+      "reason": "(推測)目前公開內容主要是 Markdown 提示詞模板與方法論框架(「第二大腦」協議與清洗規則),配套的自動化程式客戶端仍在獨立研發、尚未發布,工程實作程度偏低,實際可行性與效果有待驗證。"
+    },
+    {
+      "full_name": "UniteDolphinDart/ai-youtube-shorts-generator",
+      "html_url": "https://github.com/UniteDolphinDart/ai-youtube-shorts-generator",
+      "stars": 52,
+      "selected": false,
+      "reason": "README 無法取得(raw.githubusercontent.com 回傳 404,嘗試多種常見檔名皆失敗),無法判讀其功能、技術與可行性。"
+    }
+  ]
+}
