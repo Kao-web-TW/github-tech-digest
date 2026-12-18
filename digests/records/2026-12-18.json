@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-18",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-16 stars:>=20 | topic:machine-learning created:>=2026-12-16 stars:>=20 | topic:llm created:>=2026-12-16 stars:>=20 | topic:ai-agent created:>=2026-12-16 stars:>=20 | topic:generative-ai created:>=2026-12-16 stars:>=20",
+  "notice": {
+    "lede": "OpenAI 於 12/14 發表 Skydive 後,48 小時內候選榜被大量開源替代品洗版。",
+    "body": "今天 5 個 topic 合併去重後僅 14 筆候選,其中半數(7 筆)直接回應 OpenAI 12/14 發表的 Skydive——ChatGPT macOS 即時螢幕語音操作功能。開源社群在極短時間內做出跨平台、可接本地模型、注重隱私的替代品,甚至出現專門索引整個生態系的 awesome list。為避免精選榜被同類重複佔據,本次只挑出其中完整度最高的實作(web-casa/divemakeup)與最有參考價值的生態系索引(manuelpaulo/awesome-skydive-alternatives)兩項代表,其餘同類候選皆標記為功能重複而淘汰。"
+  },
+  "candidates": [
+    {
+      "full_name": "huizhi-ai/AI-IAM",
+      "html_url": "https://github.com/huizhi-ai/AI-IAM",
+      "stars": 449,
+      "selected": true,
+      "reason": "Agent/MCP 身份治理是企業導入 AI agent 時的真實痛點,此專案把審計、權限隔離做得扎實,文件與 PoC 完整度高,入選。",
+      "summary": "面向 AI agent 與 MCP 的企業級身份治理平台,提供 OAuth2.0 PKCE 登入、多租戶 RBAC、aud 受眾隔離(portal/ai/mcp)、token exchange,以及可稽核的 MCP Gateway(支援 Streamable HTTP 2025-03-26 與 SSE 2024-11-05),防止 AI agent 共用人類 session 或長期萬用 API key。",
+      "tech": "Java 17 + Spring Boot 3.5 + PostgreSQL/Flyway 後端,Vue3 管理介面,Apache APISIX 作為 zero-trust edge,RS256 JWKS 金鑰輪替,sk_live_ 單一受眾機器憑證(SHA-256 雜湊儲存)。",
+      "feasibility": "本機可行性高——`make dev-api`/`make seed`/`make dev-web`/`make dev-mcp` 一鍵啟動,`make poc` 可跑完整 APISIX+LiteLLM+MCP 端到端驗證,CI/CodeQL 齊備,雖為 v0.2.0 但測試覆蓋完整。",
+      "limits": "僅 v0.2.0,OIDC 社交登入、policy-as-code、Python/TS SDK 均列在 roadmap 尚未完成;企業 SSO 連接器(DingTalk/Fxiaoke)主要針對中國市場。"
+    },
+    {
+      "full_name": "DanielOu1208/stardive",
+      "html_url": "https://github.com/DanielOu1208/stardive",
+      "stars": 240,
+      "selected": true,
+      "reason": "雖然安裝門檻高,但「邊聽邊猜測意圖以降低延遲」與「風險動作倒數」的設計對語音驅動 agent 的延遲/安全取捨提供很好範例,入選作為技術案例參考。",
+      "summary": "在 iPhone 本機執行的語音驅動裝置代理,邊聽邊猜測意圖、提前觸發安全步驟(開 App),風險動作(送出/刪除/付款)倒數 3 秒可取消,搭配 Dynamic Island 顯示狀態與停止鍵。",
+      "tech": "Swift 編寫,語音辨識用 Soniox 串流,視覺理解/規劃用 DeepSeek V4.1 Flash(預設)+ GPT-6.1 Terra(fallback)透過 OpenRouter,觸控執行層借用開源 iCTRL runner。",
+      "feasibility": "門檻高——需要 Mac + Xcode 27 + 實體 iPhone(iOS27、開發者模式、USB 配對)、自備 OpenRouter/Soniox 金鑰並自行簽署安裝,非一般使用者能快速上手,但工程手法(提前觸發、串流解析、三秒風險倒數)值得參考。",
+      "limits": "僅支援 iPhone,無鎖屏處理,旁人說話會被當成指令觸發誤動作,倒數機制只檢查控制項名稱並非真正安全保證,作者標註為 experimental。"
+    },
+    {
+      "full_name": "xuliang2024/lowb",
+      "html_url": "https://github.com/xuliang2024/lowb",
+      "stars": 191,
+      "selected": false,
+      "reason": "核心是 AI 訂閱帳號/API 中轉站的灰色市場比價與轉售平台,雖然外掛了 AI Agent CLI,但本質是商業比價網站而非 AI 技術/工具本身,與主題關聯薄弱,淘汰。"
+    },
+    {
+      "full_name": "web-casa/divemakeup",
+      "html_url": "https://github.com/web-casa/divemakeup",
+      "stars": 170,
+      "selected": true,
+      "reason": "本次候選榜中出現大量回應 OpenAI Skydive 發表的開源替代品(詳見 notice),此專案在同類中星數與工程完整度最高、安全預設最嚴謹,挑選作代表。",
+      "summary": "回應 OpenAI 2026/12/14 發表的 Skydive(ChatGPT 桌面即時螢幕操作功能)的開源跨平台替代品,100% Go 撰寫、MyGo 原生 GPU 渲染,支援 macOS/Windows/Linux,預設 M1 唯讀模式,內建 MCP 2.0(stdio + loopback HTTP/SSE)與 <15ms 可中斷停止、LIFO 動作復原記錄。",
+      "tech": "Go 1.27(CGO=0),4 層 BYOK 模型策略(即時層可選 Qwen Omni/Gemini Live/OpenAI Realtime/自訂;決策層可選本地規則/雲端模型;視覺定位混合 AX/UIA + SoM + VLM)。",
+      "feasibility": "提供各平台編譯釋出版本,~30MB RSS、零 Electron,屬於本次候選榜中同類「Skydive 替代品」裡完整度與安全設計(預設唯讀、明確分級寫入權限)最成熟的一個。",
+      "limits": "v0.4.0 仍屬早期版本,跨平台原生 GPU 渲染與多套視覺定位/決策引擎組合增加除錯複雜度。"
+    },
+    {
+      "full_name": "Jingran96/jr-agent",
+      "html_url": "https://github.com/Jingran96/jr-agent",
+      "stars": 70,
+      "selected": true,
+      "reason": "真正把「本機優先 + coding agent 協作」落地成可直接安裝使用的工具,對獨立開發者/多專案維運有實用價值,且技術門檻與可行性在候選中最佳,入選。",
+      "summary": "給「一人多站點」開發者用的本機工作台:隨手記錄文字/截圖後由 AI 整理成待辦卡片,Codex/Claude Code 等 coding agent 可從命令列認領任務、完成後寫回紀錄與「經驗」給其他 agent 參考,並有日曆、每週復盤與唯讀程式碼問答。",
+      "tech": "Node.js(≥22)+ 零額外依賴,資料全存在本機 data/ 資料夾,可選接 Codex CLI / Claude Code / Gemini CLI 或任何 OpenAI 相容 API。",
+      "feasibility": "可行性最高——`npm link && jot open` 即可啟動,支援桌面安裝(PWA)、開機自動啟動,內建 demo 資料可立即試用,本機、零外部服務依賴。",
+      "limits": "UI 目前僅中文,站點營運相關頁面(流量/訂單等)需自行接資料源才有內容,AGPL-3.0 授權對商業整合有限制。"
+    },
+    {
+      "full_name": "elreco/opendive",
+      "html_url": "https://github.com/elreco/opendive",
+      "stars": 50,
+      "selected": false,
+      "reason": "與 web-casa/divemakeup 同屬回應 OpenAI Skydive 發表的開源桌面操作 agent,為避免候選榜被同類重複佔據,已選出該分類中完整度最高的代表,此項淘汰(功能重複)。"
+    },
+    {
+      "full_name": "yanstd888/awesome-free-ai",
+      "html_url": "https://github.com/yanstd888/awesome-free-ai",
+      "stars": 47,
+      "selected": true,
+      "reason": "不是另一個 agent 本體,而是把「免費 AI 資源」做成可被 agent 直接查詢的結構化資料+MCP server,對預算有限的開發者與 agent 工作流都有直接實用價值,入選。",
+      "summary": "蒐錄 166 個免費 AI 服務(LLM API、聊天應用、coding agent、圖像/影片/音訊生成、免費 GPU、額度方案等)的 awesome list,每筆資料附上限制條件、來源與最後查核日期,並有每日健康檢查自動化與網站搜尋介面。",
+      "tech": "由 `scripts/build.mjs` 從 YAML 資料產生 README/網站/JSON,GitHub Actions 每日跑 health-check workflow 驗證連結與條款是否仍然免費;提供 `awesome-free-ai` CLI 與 MCP server(`npx awesome-free-ai mcp`)供 Claude Desktop/Cursor 等 client 直接查詢。",
+      "feasibility": "可行性高——純查詢型資源,CLI/MCP 可直接整合進任何 agent 工作流,無需自架服務。",
+      "limits": "內容正確性依賴社群查核與自動化檢查的及時性,免費方案條款變動快,仍有查核落差風險。"
+    },
+    {
+      "full_name": "priyanshusaini105/paraglide",
+      "html_url": "https://github.com/priyanshusaini105/paraglide",
+      "stars": 35,
+      "selected": false,
+      "reason": "同屬 Skydive 替代品分類,且 README 自述狀態為 proof of concept,成熟度低於已入選代表,淘汰(功能重複+成熟度較低)。"
+    },
+    {
+      "full_name": "AryaBandhu/jiwa",
+      "html_url": "https://github.com/AryaBandhu/jiwa",
+      "stars": 30,
+      "selected": false,
+      "reason": "僅提供未簽署的封閉二進位釋出、無原始碼建置流程可驗證,且 hands-free 模式下會在無需人工核准的情況下直接操作滑鼠鍵盤,安全疑慮較高,加上與其他 Skydive 替代品功能重複,淘汰。"
+    },
+    {
+      "full_name": "DaniyalMughal1/moonlid",
+      "html_url": "https://github.com/DaniyalMughal1/moonlid",
+      "stars": 28,
+      "selected": false,
+      "reason": "是官方 Skydive 的 iPhone 遠端控制伴侶,而非 Skydive 替代品本身;為 source-only alpha,需要 Mac+iPhone+Xcode 且憑證 7 天就需續簽,本機可行性過低,淘汰。"
+    },
+    {
+      "full_name": "StablEdge/StablEdge",
+      "html_url": "https://github.com/StablEdge/StablEdge",
+      "stars": 24,
+      "selected": true,
+      "reason": "作為「桌面版多 agent 協作編碼工具」的開源嘗試,功能範疇與 Claude Code/Cursor 類產品高度對標,是觀察 agentic coding 工具競爭格局的重要樣本,入選。",
+      "summary": "類似 Claude Code 的桌面編碼 agent 應用,可連接多家模型供應商或本機模型(Ollama/vLLM/LM Studio),讀取整個 repo、跑建置/測試並修到通過,支援 Git worktree、CI 失敗自動修復、多個 sub-agent 平行在各自分支工作後合併,並能操作檔案、瀏覽器與 Office 文件。",
+      "tech": "金鑰存於系統憑證庫,模型核心以本機行程執行,支援 skills/plugins/MCP 自我擴充,本地知識庫索引文件、長期記憶與排程對話。",
+      "feasibility": "跨平台(Windows/Linux/macOS)桌面應用,提供下載即用的 release,15 種介面語言,FSL-1.1-ALv2 授權(2 年後轉 Apache-2.0)。",
+      "limits": "功能聲稱廣泛(sub-agent 編排、Office 編輯、IM 遠端控制等),v0.x 階段實際穩定度與各功能完成度需要實測驗證;近期版本要等 2 年後才真正轉為 Apache 開源。"
+    },
+    {
+      "full_name": "OpenSkyDrive/openskydrive",
+      "html_url": "https://github.com/OpenSkyDrive/openskydrive",
+      "stars": 22,
+      "selected": false,
+      "reason": "同屬 Skydive 替代品分類,僅 macOS 支援且作者自述 early/experimental,成熟度與功能完整度低於已選代表,淘汰(功能重複)。"
+    },
+    {
+      "full_name": "manuelpaulo/awesome-skydive-alternatives",
+      "html_url": "https://github.com/manuelpaulo/awesome-skydive-alternatives",
+      "stars": 21,
+      "selected": true,
+      "reason": "本次搜尋候選中有近半數都是直接回應 Skydive 發表的開源替代品,這份索引解釋了現象成因並指出生態系中真正領先的專案(多數不在本次 50 筆候選榜內,因為它們是在 Skydive 發表當天或稍早建立),對理解當天候選榜組成有高度參考價值,入選。",
+      "summary": "針對 OpenAI 於 2026/12/14 發表的 Skydive(ChatGPT macOS 即時螢幕語音操作功能)在 48 小時內湧現的開源替代品做索引與比較(120+ 專案),列出平台支援、可用模型、本地/離線能力、安裝方式與安全控制的對照表。",
+      "tech": "純 Markdown 資料整理頁面,無程式碼本體,但條列各替代品的技術差異(如 Freefall 15,735 star 為目前最多人用的參考實作、Opensky 跨三平台、DeskDive 16MB Rust 二進位等)。",
+      "feasibility": "只是閱讀型資源,無安裝需求,可直接作為選型參考。",
+      "limits": "星數與延遲數字為開發者自報,非獨立量測;內容會隨生態系快速變動而過時。"
+    },
+    {
+      "full_name": "Ray-zuo/DeepDive",
+      "html_url": "https://github.com/Ray-zuo/DeepDive",
+      "stars": 21,
+      "selected": false,
+      "reason": "基於 Freefall fork 改寫給 Windows 用,同屬 Skydive 替代品分類的衍生版本,功能重複,淘汰。"
+    }
+  ]
+}
