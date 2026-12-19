@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-19",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-17 stars:>=20 | topic:machine-learning created:>=2026-12-17 stars:>=20 | topic:llm created:>=2026-12-17 stars:>=20 | topic:ai-agent created:>=2026-12-17 stars:>=20 | topic:generative-ai created:>=2026-12-17 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜被「語音／螢幕驅動的桌面與手機操作型 AI agent」大量佔據，像是在複刻 OpenAI Skydive 的開源生態正在快速成形。",
+    "body": "10 個候選中有 4 個（web-casa/divemakeup、AryaBandhu/jiwa、aindong/miniskye、gvbytes/BlueSki）都是「AI 看螢幕、聽語音、操作裝置」的 Computer Use 類助手，分別鎖定 macOS/Windows/Linux 桌面、Hinglish 語音使用者、手機跨 App 操作與原生 macOS 輕量助手等不同切角，顯示開發者正密集對 OpenAI Skydive 這類閉源產品做開源對標與在地化延伸。另外也出現兩個值得留意但本次未選入的案例：一個是因 README 抓取失敗（404）而無法判讀的 LLM 引擎專案，另一個則是明顯蹭「generative-ai」標籤的加密貨幣 SEO 垃圾 repo，顯示熱門 AI topic 標籤也持續被行銷/垃圾內容濫用，篩選時需特別留意。"
+  },
+  "candidates": [
+    {
+      "full_name": "web-casa/divemakeup",
+      "html_url": "https://github.com/web-casa/divemakeup",
+      "stars": 753,
+      "selected": true,
+      "summary": "開源跨平台桌面 AI Computer Use 助手，定位為 OpenAI Skydive 的開源替代方案：即時螢幕標註、語音導引教學，支援 macOS/Windows/Linux。",
+      "tech": "100% Go + 自研 MyGo Native GPU 渲染層；支援 BYOK（自帶模型金鑰），可接 Ollama 本機模型或雲端模型；預設 M1 唯讀模式作為安全邊界。",
+      "feasibility": "有 CI 與正式 Release，跨三大桌面平台皆有打包，本地可直接下載執行；採用唯讀模式作為預設降低誤操作風險，可行性高。",
+      "limits": "新專案（建立於近 2 天內），長期維護與社群規模尚待觀察；多語言 README 顯示行銷包裝完整但核心穩定性仍需時間驗證。",
+      "reason": "stars 數顯著領先同批候選，功能完整度與文件品質高，且觸及熱門的 AI Computer Use／桌面代理題材，選入。"
+    },
+    {
+      "full_name": "AryaBandhu/jiwa",
+      "html_url": "https://github.com/AryaBandhu/jiwa",
+      "stars": 152,
+      "selected": true,
+      "summary": "以印地語/英語/Hinglish 語音控制桌面的助手，可開啟應用程式、打字、滾動頁面，鎖定印度語系使用者的語音桌面自動化情境。",
+      "tech": "Electron 桌面應用，整合 Gemini（含 Gemini Live 語音回覆），具螢幕視覺理解能力。",
+      "feasibility": "提供 Windows/Mac 安裝檔可直接下載執行；但 Windows 版未簽章、Mac 版未公證，需使用者自行確認來源信任度。",
+      "limits": "需要麥克風、螢幕錄製與輔助使用權限；目前只支援 Windows 與 Apple Silicon Mac，且依賴 Gemini API 金鑰。",
+      "reason": "在語音桌面控制的同類題材中，以 Hinglish 多語支援為差異化賣點，功能展示清楚，選入。"
+    },
+    {
+      "full_name": "Jingran96/jr-agent",
+      "html_url": "https://github.com/Jingran96/jr-agent",
+      "stars": 104,
+      "selected": true,
+      "summary": "給獨立開發者同時維運多個網站使用的本機工作台：隨手記錄想法與截圖，AI 整理成待辦，並讓 Codex／Claude Code 等 coding agent 從命令列認領待辦並回報結果。",
+      "tech": "Node.js 零依賴本機服務，可接 Codex CLI、Claude Code、Gemini CLI 或任意 OpenAI 相容 API；資料全存在本機 data/ 目錄。",
+      "feasibility": "只需 Node.js 22+ 即可 clone 後直接執行，本機可行性高，且刻意不開放區網存取以保護隱私。",
+      "limits": "目前 UI 僅有中文；屬於單機個人工具定位，未見多人協作或雲端同步設計。",
+      "reason": "直接示範「AI 代理人協作本機工作流」的實用場景，與每日摘要主旨高度相關，選入。"
+    },
+    {
+      "full_name": "ProtectorDevastate/gated-deltanet-llm-engine",
+      "html_url": "https://github.com/ProtectorDevastate/gated-deltanet-llm-engine",
+      "stars": 47,
+      "selected": false,
+      "reason": "README 無法取得（raw.githubusercontent.com 回傳 404），無法判讀功能與可行性，故不選入。"
+    },
+    {
+      "full_name": "DsokeyyV/web-vuln-skills",
+      "html_url": "https://github.com/DsokeyyV/web-vuln-skills",
+      "stars": 47,
+      "selected": false,
+      "reason": "內容偏向資安滲透測試教學文件與 payload 參考集（雖設計為可供 AI agent 讀取的 skill），本質是文件彙整而非可執行的 AI 整合工具，與每日摘要「新興 AI 整合工具」主旨關聯度較低，不選入（推測：定位更接近知識庫而非產品）。"
+    },
+    {
+      "full_name": "Newzil-git/3DWorldBuilding.skill",
+      "html_url": "https://github.com/Newzil-git/3DWorldBuilding.skill",
+      "stars": 42,
+      "selected": true,
+      "summary": "給 AI coding agent 使用的 Blender 3D 場景建構技能包，引導 agent 以漸進式算圖驗證（Workbench→EEVEE→Cycles）搭配模組化資產重用來建立可重複使用的高擬真 3D 場景，重度建模或付費算圖前需人工核准。",
+      "tech": "以 SKILL.md 規格封裝的 agent skill，可透過 `npx skills add` 安裝並註冊到 Codex、Claude Code、Cursor、Gemini CLI 等多種 agent；可選搭配 Blender MCP 做即時視窗控制。",
+      "feasibility": "需本機安裝 Blender 4.0+，安裝流程清楚（CLI 一行指令或手動放入 agent 技能目錄），本地可行性佳。",
+      "limits": "僅涵蓋 Blender 工作流，且重度渲染仍需 GPU 資源與人工核准節點，非全自動產線。",
+      "reason": "代表「AI agent skill」這類新興封裝型態用於垂直領域（3D 內容生成）的具體案例，選入。"
+    },
+    {
+      "full_name": "aindong/miniskye",
+      "html_url": "https://github.com/aindong/miniskye",
+      "stars": 32,
+      "selected": true,
+      "summary": "讓手機（Android／iOS）依語音或文字指令自主完成跨 App 操作的研究型專案：AI 看畫面、點擊、輸入、滑動直到任務完成。",
+      "tech": "以視覺理解模型驅動，可選用 Claude Code／Codex 登入、Claude／OpenAI API、Ollama/vLLM/LM Studio/OpenRouter 等開放模型，或手機端本機 Gemma 模型；危險操作（付款、刪除等）需使用者於程式層確認。",
+      "feasibility": "Android 13+ 或 iOS 18+（iPhone 需搭配常駐連線的 Mac）即可測試，亦可用模擬器/模擬機；對一般使用者而言仍偏研究性質，設定門檻中等。",
+      "limits": "明確標示為研究專案，會把螢幕畫面傳送給所選模型，官方建議避免用於銀行等敏感 App；目前僅驗證過少數模型組合。",
+      "reason": "手機端「視覺驅動代理」是電腦操作型 AI agent 題材的延伸方向，具新穎性且安全提示清楚，選入。"
+    },
+    {
+      "full_name": "actual-computer/actual-cpp",
+      "html_url": "https://github.com/actual-computer/actual-cpp",
+      "stars": 27,
+      "selected": true,
+      "summary": "Actual Computer 用戶端背後的本機推論引擎，為 llama.cpp 的 fork，持續同步上游 commit 歷史，支援 Metal／CUDA／ROCm／CPU。",
+      "tech": "C++ 推論引擎（llama.cpp 衍生），提供與 OpenAI 相容的本機 API（預設 127.0.0.1:8080），可搜尋、下載、載入模型。",
+      "feasibility": "提供一行安裝指令（macOS/Linux）與 Windows 安裝說明，`actual --offline` 可完全離線使用、不經過 relay／telemetry，本地可行性高。",
+      "limits": "主要設計為服務於 Actual 商業用戶端的底層引擎，獨立使用該 fork 的文件相對少；登入為完整功能前提，離線模式為選配。",
+      "reason": "延續 llama.cpp 生態並維持與上游同步，代表本機 LLM 推論引擎持續演進的動態，選入。"
+    },
+    {
+      "full_name": "ruletascasiteveo1-bot/coregold-usdt-vcc-adobe-turn-off-generative-ai-creator-card-isolation-guide",
+      "html_url": "https://github.com/ruletascasiteveo1-bot/coregold-usdt-vcc-adobe-turn-off-generative-ai-creator-card-isolation-guide",
+      "stars": 22,
+      "selected": false,
+      "reason": "README 內容為加密貨幣（USDT／虛擬卡）與 SEO 關鍵字堆疊文章，疑似以「generative-ai」標籤蹭熱度的行銷/垃圾 repo，非真實軟體專案，不選入。"
+    },
+    {
+      "full_name": "gvbytes/BlueSki",
+      "html_url": "https://github.com/gvbytes/BlueSki",
+      "stars": 21,
+      "selected": false,
+      "reason": "與本日已選入的 divemakeup、jiwa、miniskye 高度同質（語音／螢幕驅動的桌面操作型 AI agent），且 star 數為同類中最低，為避免同主題重複選取過多而割愛（推測：仍是同領域中具技術深度的專案，值得留意後續發展）。"
+    }
+  ]
+}
