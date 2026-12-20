@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-20",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-18 stars:>=20 | topic:machine-learning created:>=2026-12-18 stars:>=20 | topic:llm created:>=2026-12-18 stars:>=20 | topic:ai-agent created:>=2026-12-18 stars:>=20 | topic:generative-ai created:>=2026-12-18 stars:>=20",
+  "notice": {
+    "lede": "今天候選總數明顯偏少，且出現多個「讓 AI agent 操控本地系統/專業軟體」的 agent skill 類專案。",
+    "body": "過去 2 天內符合「star >= 20 的新建 repo」門檻的候選只有 7 個，遠低於常態。其中兩個（3DWorldBuilding.skill、better-ai-windows）都屬於 Agent Skill 形式，讓 Claude Code / Codex 等 coding agent 直接操作本地系統設定或專業創作軟體（Blender），顯示「agent skill 生態系（skills.sh）」與「讓 AI agent 取得本地系統控制權」正成為新興方向，但也伴隨對系統/隱私風險把關的需求。"
+  },
+  "candidates": [
+    {
+      "full_name": "51bodila/multi-model-cheat-codes",
+      "html_url": "https://github.com/51bodila/multi-model-cheat-codes",
+      "stars": 108,
+      "selected": true,
+      "reason": "針對「多模型協作」這個重要趨勢做了實用整理，兩天內即有破百星，對 Claude Code/Codex 使用者有立即可用價值。",
+      "summary": "提供官方文件整理出的「大腦模型 + 工人模型」多模型協作設定教學，讓使用者貼上一段提示文字即可讓 Claude Code / Codex / Antigravity 依官方建議自動設定多模型路由（例如用較強模型決策、較便宜模型執行瑣碎工作）。",
+      "tech": "非自建模型，而是彙整 Anthropic/OpenAI/Google 官方文件的設定範本（SETUP.md）與各 agent 的設定檔（.claude/.codex 等），搭配 shell script 與 CI 做檢查。",
+      "feasibility": "本地可行性高，只需貼上一段提示文字讓現有的 Claude Code/Codex/Antigravity 讀取並套用設定，無需額外安裝或執行推論環境。",
+      "limits": "僅適用於支援自訂系統/子代理設定的 coding agent（不支援純網頁版 claude.ai/ChatGPT/Gemini）；其價值主要是「設定範本」而非新技術，效果依賴各家官方文件是否更新。"
+    },
+    {
+      "full_name": "Newzil-git/3DWorldBuilding.skill",
+      "html_url": "https://github.com/Newzil-git/3DWorldBuilding.skill",
+      "stars": 76,
+      "selected": true,
+      "reason": "是「agent skill」生態系（skills.sh）下具體的垂直應用案例，展示 AI agent 操作專業創作軟體（Blender）的實作模式，具參考價值（推測其漸進驗證設計可降低誤操作風險）。",
+      "summary": "一個可透過 skills CLI 安裝的「Agent Skill」，引導 AI agent 在 Blender 中建構、檢查、優化並渲染可重複使用的擬真 3D 場景，內建從 Workbench 到 EEVEE 再到 Cycles 的漸進式渲染驗證流程，並要求在進行重度建模或付費渲染前取得人類核准。",
+      "tech": "以 SKILL.md 定義的 agent skill 格式撰寫，透過 npx skills CLI 安裝並掛接到支援 skill 的 agent（claude-code/codex/cursor/gemini-cli），核心邏輯是流程/提示工程而非自建模型。",
+      "feasibility": "本地需先安裝 Blender 與對應 CLI（skills CLI），並使用支援 agent skill 的工具；流程設計上有漸進式驗證與人類核可機制，適合有 Blender 基礎的使用者。",
+      "limits": "依賴 Blender 本身效能與渲染時間；僅支援已整合 skills CLI 的 agent；重度渲染仍需額外運算資源與人工把關。"
+    },
+    {
+      "full_name": "actual-computer/actual-cpp",
+      "html_url": "https://github.com/actual-computer/actual-cpp",
+      "stars": 71,
+      "selected": true,
+      "reason": "有商業公司背書且短時間內獲得可觀星數，代表「本地 LLM 推論引擎」持續有市場需求，工程品質（保留上游 commit 歷史）值得留意。",
+      "summary": "Actual Computer 公司維護、llama.cpp 的 fork，作為其 Actual client 的本地推論引擎，支援 Metal/CUDA/ROCm/CPU 多平台，並與上游 llama.cpp 保持逐筆 commit 同步以便雙向合併。",
+      "tech": "C++ 實作的 LLM 推論引擎（GGUF 格式模型），延伸自 llama.cpp，新增對 Actual 自家 client 的整合與多平台最佳化。",
+      "feasibility": "可直接下載 Actual client 使用（一行安裝指令即可在 Mac/Linux 跑本地 OpenAI 相容 API），或自行以原始碼建置；對一般使用者而言透過官方 client 使用最簡便。",
+      "limits": "多數使用者會透過 Actual 官方 client 使用，而非直接整合此 fork 原始碼；核心推論技術延續自 llama.cpp 本身，創新點主要在維運（與上游同步）與產品整合而非演算法突破。"
+    },
+    {
+      "full_name": "h4rcakedv/muse2gate",
+      "html_url": "https://github.com/h4rcakedv/muse2gate",
+      "stars": 26,
+      "selected": false,
+      "reason": "屬於非官方、反向工程橋接「Muse」帳號到 WhatsApp/Telegram 等管道的個人專案（README 明確聲明非 Meta/Muse 官方且可能隨協議變動而失效），有服務條款與穩定性風險，且核心功能與既有 gateway/bridge 類工具重疊，技術新穎性較低。"
+    },
+    {
+      "full_name": "ziqingziqing/better-ai-windows",
+      "html_url": "https://github.com/ziqingziqing/better-ai-windows",
+      "stars": 24,
+      "selected": false,
+      "reason": "主要是讓 AI coding agent 自動修改 Windows 系統設定（含 privacy-gate 等系統層變更）的「agent skill」，雖呼應 agent skill 趨勢，但核心價值在系統調校而非 AI/ML 技術本身，授予 agent 系統層變更權限的風險也較高，相對今天其他候選技術含金量較低（推測）。"
+    },
+    {
+      "full_name": "YellowDuckStudio/deferred-topk",
+      "html_url": "https://github.com/YellowDuckStudio/deferred-topk",
+      "stars": 20,
+      "selected": true,
+      "reason": "附帶論文與可重現的驗證腳本，是少見附有嚴謹量化比較的推論最佳化研究，技術含金量明顯高於多數工具型 repo。",
+      "summary": "針對 Gemma 3 270M 在 Apple M1 Ultra 上的「延遲 top-k 驗證」解碼器研究：先以索引提出候選 token，再由驗證器一次檢查多個位置並重用詞表矩陣，只有驗證結果與取樣不同時才重算後續序列，藉此在不犧牲正確性的前提下提升吞吐量。",
+      "tech": "針對 Apple Silicon（Metal）最佳化的批次解碼器，比較基準包含完整投影、最佳化立即選取器，以及 llama.cpp Q4_0 與 Apple MLX LM 4-bit。",
+      "feasibility": "附完整論文、原始測量數據（CSV）與獨立驗證腳本（compare.py），只需 Python 3.11 + NumPy 即可在本地重新驗證既有測量結果是否吻合（不需 GPU/Mac 硬體）；但若要重現「生成」本身仍需 Apple Silicon 環境。",
+      "limits": "目前僅針對 Gemma 3 270M 與 Apple M1 Ultra 驗證，能否推廣到更大模型或其他硬體平台待觀察；加速幅度（+37.25%／+9.36%）皆為單一硬體上的結果。"
+    },
+    {
+      "full_name": "imagine-art/CreativeWorkshop-for-Agents",
+      "html_url": "https://github.com/imagine-art/CreativeWorkshop-for-Agents",
+      "stars": 20,
+      "selected": true,
+      "reason": "針對「AI agent 呼叫創意工具鏈」這個明確需求做了清楚的整合與分類，屬於目前 AI agent 工具生態中少見、聚焦良好的基礎設施型專案。",
+      "summary": "提供影像、影片、音訊、3D、文件與字型處理的「創意工具箱」，讓人類與 AI agent 都能以同一套 CLI/recipe 介面呼叫最適合的開源工具，並可將小型 utility 組合（nest）成更大的生產流程（recipe）。",
+      "tech": "Python 3.12 實作的 CLI 工具集合/編排層，整合多個現有開源創意處理工具，並提供可供 agent 查詢的 utility 目錄。",
+      "feasibility": "以 pip/CLI 方式本地安裝使用，跨平台 Python 環境即可運行；可作為 AI agent 的工具呼叫後端。",
+      "limits": "本身多是整合現有開源工具而非原創演算法，實際效果與涵蓋範圍取決於底層被整合工具的品質與授權；尚屬早期（20 star），生態與文件完整度待觀察。"
+    }
+  ]
+}
