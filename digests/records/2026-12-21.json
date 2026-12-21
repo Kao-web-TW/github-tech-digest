@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-21",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-19 stars:>=20 | topic:machine-learning created:>=2026-12-19 stars:>=20 | topic:llm created:>=2026-12-19 stars:>=20 | topic:ai-agent created:>=2026-12-19 stars:>=20 | topic:generative-ai created:>=2026-12-19 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜中,帳號 zhu-j-faceonlive 同時以三個『unofficial community fork』形式包裝不同的既有 Hugging Face 模型/Space(TTS、瀏覽器端擴散模型、換臉/對嘴頭像),佔了 7 個候選中的 3 席。",
+    "body": "這類帳號的操作模式是在既有開源模型或官方 Space 外包一層『整合指南 + 多種語言範例 + 行銷風格徽章』的 README,快速在多個 AI topic(llm、generative-ai 等)下取得星數與能見度,但原創技術貢獻程度不一——Chotu-TTS 本身是獨立的小型模型,具備明確工程價值;diffusers.js 是對官方套件的功能性延伸,仍有實用落地價值;Vidu-S3 則主要是呼叫他人公開 Space 的 API 包裝,本地可行性與原創性最低。篩選時依個別可行性與原創貢獻分別判斷,而非整批放行或整批淘汰。"
+  },
+  "candidates": [
+    {
+      "full_name": "Sudhendra/pretrain-index",
+      "html_url": "https://github.com/Sudhendra/pretrain-index",
+      "stars": 800,
+      "selected": true,
+      "summary": "Markdown 優先、以 agent 為第一讀者設計的基礎模型預訓練技術知識庫與輕量知識圖譜:354 篇技術規格、1450 條關聯邊、24 個前沿實驗室機隊資料夾、1104 筆已驗證來源,並提供 REST/Scalar API 與遠端 MCP 端點。",
+      "tech": "純 Markdown 內容庫 + 輕量圖譜結構,搭配 Cloudflare Pages 部署的 REST API 與 MCP server,無需訓練或推論任何模型。",
+      "feasibility": "本地可行性高:整個專案是靜態文件庫,可直接 clone 瀏覽或透過公開的 MCP 端點讓其他 agent 查詢,沒有 GPU/算力門檻。",
+      "limits": "內容正確性仰賴維護者持續人工彙整與引用查核,屬於知識資源而非可執行工具;部分「2026 前沿實驗室」細節真實性需自行查證原始來源。",
+      "reason": "800 星、內容與結構完整(有引用來源、API、MCP),是少見針對『預訓練技術』做系統化整理且對 agent 友善的知識庫,選入。"
+    },
+    {
+      "full_name": "zhu-j-faceonlive/Chotu-TTS",
+      "html_url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+      "stars": 79,
+      "selected": true,
+      "summary": "僅 0.99MB 的串流式英文 TTS 模型,ONNX 格式,單一 CPU 核心即可跑到約 100 倍實時速度,首個音框約 5ms 延遲,可在瀏覽器(WebAssembly)、Python、C++、Rust 等環境離線運行,專為 LLM 語音 agent 與邊緣裝置設計。",
+      "tech": "ONNX Runtime 推論的小型神經網路 TTS + vocoder,支援文字與音訊雙向串流輸入輸出,8 種可混合的美式/英式男女聲音色。",
+      "feasibility": "本地可行性非常高:模型僅 1MB,無需 GPU,Apache-2.0 授權可商用,官方提供瀏覽器 Playground 與多語言整合範例,幾乎可零門檻嵌入既有產品。",
+      "limits": "目前僅支援英文;音質與聲音可控性相較大型雲端 TTS(如商用 API)仍有落差,v0.3 版本可能還在持續迭代。",
+      "reason": "真正小而美的技術突破(1MB 離線 TTS、串流、免 GPU),不同於同作者其他『unofficial fork』包裝型 repo,有明確原創工程價值,選入。"
+    },
+    {
+      "full_name": "Naton1/printer",
+      "html_url": "https://github.com/Naton1/printer",
+      "stars": 61,
+      "selected": true,
+      "summary": "讓 LLM agent 以長駐 session 方式透過 Alpaca(股票/選擇權/加密貨幣)與 Kalshi(預測市場)自主交易的執行環境,策略以自然語言撰寫,風控邏輯寫死在程式碼而非依賴模型自律,並記錄每個週期、工具呼叫與訂單供人工審查。",
+      "tech": "LLM agent 迴圈(研究市場 → 下單決策 → 自選下次喚醒時間)+ 獨立於 LLM 之外、以程式碼強制執行的風控層,並有次要『watcher』模型在 agent 休眠時輪詢監控;提供 Web dashboard 呈現每個 session。",
+      "feasibility": "可用 `uv run printer demo` 在沒有任何券商金鑰或模型登入的情況下本地跑示範 dashboard(純模擬、無法真實下單);要接上真實交易需自備 Alpaca/Kalshi 帳號與金鑰,且目前尚無正式版本號,內部架構仍常變動。",
+      "limits": "尚處早期階段、無穩定版號;作者明確聲明這是個人實驗專案而非產品,真實交易涉及資金風險,README 要求先讀 SECURITY.md;多數程式碼由 AI coding agent 在作者指導下撰寫。",
+      "reason": "AI agent 自主交易是今天候選中最具代表性的『agentic AI 實際落地金融場景』案例,文件誠實揭露風險與限制,具參考價值,選入。"
+    },
+    {
+      "full_name": "postory-io/postory",
+      "html_url": "https://github.com/postory-io/postory",
+      "stars": 44,
+      "selected": true,
+      "summary": "開源 AI 社群媒體排程與內容產生工具,可用 ChatGPT、Claude 或內建的 Postory Agent 產生貼文、短影音、圖片與輪播,統一排程發佈到 Instagram、YouTube、X、LinkedIn、Bluesky、Threads、Facebook、Pinterest、Telegram、Mastodon、Discord 等多個平台。",
+      "tech": "自架服務 + 多模型後端(OpenRouter/Gemini API 金鑰、Claude Code/Codex/Grok 等既有訂閱、或 Ollama 本地模型),搭配排程行事曆與多平台發佈整合,CI 與版本發佈流程完整。",
+      "feasibility": "本地可行性中高:可自行 host,README 提供 Self-hosting 文件,自備一組 OpenRouter 金鑰即可涵蓋文字/圖片/影片生成;也可選擇雲端版本只用於發佈與儲存。",
+      "limits": "README 明確警告:用訂閱帳號(而非官方 API)可能違反該服務條款,有被停權風險;AGPL-3.0 授權對衍生商用有一定限制;多平台整合的穩定性與各家 API 政策變動有關。",
+      "reason": "功能完整、文件清楚且誠實揭露法律/合規風險,是具體可用的生產力型 AI 應用而非單純模型 demo,選入。"
+    },
+    {
+      "full_name": "zhu-j-faceonlive/diffusers.js",
+      "html_url": "https://github.com/zhu-j-faceonlive/diffusers.js",
+      "stars": 58,
+      "selected": true,
+      "summary": "在瀏覽器內用 WebGPU 直接跑擴散模型做圖片、影片、音樂生成,不需伺服器、不需 API key、不收單張計費,模型權重直接從 Hugging Face Hub 下載並由瀏覽器快取,API 設計貼近 Python 版 diffusers。",
+      "tech": "WebGPU + ONNX/web 執行擴散模型推論,npm 套件 `@huggingface/diffusers`,支援文字生圖、圖片編輯、放大、文字生影片、文字生音樂等多種任務。",
+      "feasibility": "本地可行性高:單一 HTML 檔即可起步,使用者端只需支援 WebGPU 的瀏覽器與夠用的裝置 GPU,沒有後端或金鑰成本,但大型模型首次下載與裝置效能仍會影響體驗。",
+      "limits": "官方標示為『community fork / unofficial』,是對現有 @huggingface/diffusers 專案的延伸包裝而非全新研究;效能高度依賴使用者裝置 GPU,低階裝置可能無法流暢運行。",
+      "reason": "雖是對既有 HF diffusers.js 的社群延伸,但涵蓋圖片/影片/音樂多模態且完全瀏覽器端執行,屬於可直接落地使用的工具,選入;惟與同作者其他 fork 型 repo 的原創性問題一併在 notice 中註明。"
+    },
+    {
+      "full_name": "zhu-j-faceonlive/Vidu-S3",
+      "html_url": "https://github.com/zhu-j-faceonlive/Vidu-S3",
+      "stars": 42,
+      "selected": false,
+      "reason": "同作者第三個『unofficial community fork』型 repo,README 的 Quick Start 實際上是呼叫他人維護的公開 HuggingFace Space(gradio_client 遠端推論),並非真正本地執行或原創模型包裝;與同作者 Chotu-TTS、diffusers.js 高度同質化,本地可行性與原創貢獻皆較低,予以淘汰(推測此帳號近期密集發布多個同模式 repo 以搶佔多個 AI topic 曝光)。"
+    },
+    {
+      "full_name": "darkfibr/blackadder",
+      "html_url": "https://github.com/darkfibr/blackadder",
+      "stars": 31,
+      "selected": false,
+      "reason": "README 充斥大量未附驗證方法的效能數字與行銷式用語(如『0% CUDA』『XSS-safe』『74.5–83.3 tok/s』等),且是對他人專案(1picassoai/orochi)的窄用途硬體分支(僅限特定 AMD RDNA2/RDNA3 顯卡 + Mesa RADV),適用族群極小、可信度存疑,予以淘汰(推測部分效能宣稱缺乏可重現證據)。"
+    }
+  ]
+}
