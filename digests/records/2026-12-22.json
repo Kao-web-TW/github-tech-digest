@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-22",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-20 stars:>=20 | topic:machine-learning created:>=2026-12-20 stars:>=20 | topic:llm created:>=2026-12-20 stars:>=20 | topic:ai-agent created:>=2026-12-20 stars:>=20 | topic:generative-ai created:>=2026-12-20 stars:>=20",
+  "notice": {
+    "lede": "本次候選中有 3 個(diffusers.js、Vidu-S3、另含 Chotu-TTS 同帳號)皆來自同一個帳號 zhu-j-faceonlive,且多標註「非官方社群 fork」,屬於包裝既有熱門模型/demo 的衍生倉庫。",
+    "body": "zhu-j-faceonlive 這個帳號在本次窗口內一口氣產出多個圍繞不同熱門模型(TTS、diffusers 圖像生成、Vidu 數位人影片)的「非官方 fork」倉庫,手法類似:fork 一個現成模型或函式庫,包上瀏覽器/API 的易用介面與精美 README,導流到自己的 Hugging Face Space。其中 Chotu-TTS 本身技術含金量足夠(真正的小型模型,非純包裝)獨立入選,但 diffusers.js 與 Vidu-S3 原創性有限或需要依賴遠端服務,故未入選。這類「包裝型」倉庫在 GitHub Trending/topic 搜尋中聲量不小,後續每日精選可留意是否重複出現同類帳號大量產出的現象。"
+  },
+  "candidates": [
+    {
+      "full_name": "qybaihe/skyphone",
+      "html_url": "https://github.com/qybaihe/skyphone",
+      "stars": 358,
+      "selected": true,
+      "summary": "Rust 寫成的 CLI/桌面應用,讓 AI agent(Claude Code、Codex、Cursor)透過 MCP 與 OpenAI ChatGPT Skydive 直接操控 Android 手機與模擬器(也支援 iPhone),以零轉碼 H.264 WebRTC 串流畫面,CPU 占用僅約 2%。",
+      "tech": "Rust;scrcpy-server 擷取螢幕 + WebRTC/RTP 串流;MCP server 與 Agent Skill 一鍵安裝,供 LLM agent 下達 tap/swipe/launch_app 等操作指令。",
+      "feasibility": "有預編譯二進位(macOS/Windows/Linux)與原始碼安裝兩種方式,CLI 安裝門檻低;但「Skydive」語音/文字即時操控需要付費 ChatGPT Plus/Pro/ProMax 訂閱,純 MCP 裝置工具(screenshot/tap/swipe)則不需訂閱即可用。",
+      "limits": "需要 adb 與已開啟 USB 偵錯的 Android 裝置;完整體驗綁定 OpenAI 商業訂閱;v0.2.0 尚未做程式碼簽署/公證,macOS/Windows 需手動略過安全警告。",
+      "reason": "358 星、功能完整且有清楚的 Agent-Native MCP 整合路徑,是本次候選中少見把「AI agent 操控實體裝置」做到可直接安裝使用的專案,入選。"
+    },
+    {
+      "full_name": "yaojingang/AIChat",
+      "html_url": "https://github.com/yaojingang/AIChat",
+      "stars": 203,
+      "selected": true,
+      "summary": "開源自架的企業級 AI Agent 智慧客服系統,整合網頁懸浮挂件、獨立對話頁與多站點 FAQ 中心,以 pgvector 混合檢索(RAG)驅動雙模式(客服解答 + 行銷留資)回覆,並支援無縫轉人工與 AI Copilot 輔助。",
+      "tech": "NestJS 11 + Socket.IO 後端、FastAPI AI 引擎、PostgreSQL 16 + pgvector 向量檢索、Redis、MinIO(S3 相容),多供應商 LLM 閘道(OpenAI 相容/DeepSeek/Claude)。",
+      "feasibility": "完整開源自架方案,附官方 CI 與線上體驗站(liekan.com)可先行試用;本地部署需要自行架設 Postgres/Redis/MinIO 等多項基礎設施,屬中高複雜度。",
+      "limits": "系統偏重企業級多站點客服場景,個人或小型專案可能過度複雜;文件以簡體中文為主,國際化程度待觀察。",
+      "reason": "203 星,架構完整(Hybrid RAG + 人機協同 + 零停機熱發布)且有可驗證的上線 Demo,是本次候選中最成熟的「可自架 AI 客服中台」方案,入選。"
+    },
+    {
+      "full_name": "zhu-j-faceonlive/Chotu-TTS",
+      "html_url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+      "stars": 187,
+      "selected": true,
+      "summary": "僅 0.99 MB 的英文串流式文字轉語音(TTS)模型,含聲碼器在內整包為單一 ONNX 檔,無需 GPU,單核 CPU 速度約為即時語速的 100 倍,首段音訊約 5 毫秒內產出,適合 LLM 語音 agent、嵌入式裝置與離線瀏覽器場景。",
+      "tech": "ONNX Runtime(opset 17)+ WebAssembly,可用 Python/C++/Rust/Swift/Kotlin/Go 呼叫,提供 8 種可混合的美式/英式英語音色。",
+      "feasibility": "`pip install` 後單一指令即可產生語音,附完整整合指南(LLM 語音 agent、OpenAI 相容 server、瀏覽器端 WASM),Apache-2.0 授權可商用,本地可行性極高。",
+      "limits": "目前僅支援英文;模型體積雖小但語音自然度與大型 TTS 模型相比仍有落差(屬效率與體積優化取向)。",
+      "reason": "187 星,體積與速度的工程取捨非常突出(1MB 模型、100 倍即時速度),文件與範例完整可直接落地,入選。"
+    },
+    {
+      "full_name": "zhu-j-faceonlive/diffusers.js",
+      "html_url": "https://github.com/zhu-j-faceonlive/diffusers.js",
+      "stars": 138,
+      "selected": false,
+      "reason": "作者標註為 @huggingface/diffusers 的「非官方社群 fork」,本質是既有函式庫的瀏覽器 WebGPU 封裝與展示,技術上可行但原創性有限,且與同作者其他候選(Chotu-TTS、Vidu-S3)功能定位重疊,故不選入(保留觀察該帳號是否持續產出此類包裝型 repo)。"
+    },
+    {
+      "full_name": "zhu-j-faceonlive/Vidu-S3",
+      "html_url": "https://github.com/zhu-j-faceonlive/Vidu-S3",
+      "stars": 105,
+      "selected": false,
+      "reason": "標註為「非官方社群 fork」,核心功能(Avatar Mini 生成)實際是呼叫第三方 Hugging Face Space 的遠端 API,本地並未真正執行模型,完整版更需要「數顆 GPU」才能跑,本地可行性極低,故不選入。"
+    },
+    {
+      "full_name": "RNA4219/NemoSand",
+      "html_url": "https://github.com/RNA4219/NemoSand",
+      "stars": 101,
+      "selected": false,
+      "reason": "技術構想新穎(跨 tokenizer、跨架構的「Conditional Memory / Engram」零拷貝移植),但需下載 208.9 GB 的 donor 模型檔案且搭配 95B 參數的接收端模型,一般使用者的硬體與頻寬門檻過高,本地可行性極低(推測:屬研究性質的概念驗證,而非可直接落地的工具),故不選入。"
+    },
+    {
+      "full_name": "rogers-kain/cn-frontier",
+      "html_url": "https://github.com/rogers-kain/cn-frontier",
+      "stars": 55,
+      "selected": true,
+      "summary": "針對只能使用中國大陸模型(DeepSeek、千問、智譜、Kimi)的使用情境,提供多模型「交叉複核 + 鐵證門禁」機制,從多家模型中依專長挑選最多 3 家協作產出答案,可直接插入既有的 dsh / WorkBuddy / OpenCode / Cline / 任意 MCP 環境,不需更換既有工作流。",
+      "tech": "多 LLM 路由與跨家族盲審(cross-family blind review),QuickJS WASM 沙箱做精確數值計算,CLI + MCP Tools(11 個工具 + 5 個 Prompts)。",
+      "feasibility": "只需 1 組模型聚合網關 Key 即可使用基本模式,官方公布 648 組三平台實測數據(含成本與正確率對照),可行性與透明度都高。",
+      "limits": "設計上以中國大陸模型生態與在地法規合規情境為主要訴求,海外使用者效益相對有限;完整的跨家族盲審能力需要多組不同供應商 API Key。",
+      "reason": "55 星,解決真實且有數據佐證的痛點(單一國產模型的幻覺與未驗證問題),且可零改動地掛進多種現有 AI coding agent 環境,入選。"
+    },
+    {
+      "full_name": "kyronelabs/kyrone",
+      "html_url": "https://github.com/kyronelabs/kyrone",
+      "stars": 52,
+      "selected": false,
+      "reason": "核心構想(比對第三方 API 與原廠模型回應是否一致)具備 AI 驗證價值,但整個專案建立在自有區塊鏈代幣(質押/沒收/買回銷毀)之上,智能合約未經審計,且 README 明確聲明「不是投資」,偏向以 AI 驗證包裝的加密代幣專案,風險定位與本精選的「可用 AI 整合工具」不符,故不選入。"
+    },
+    {
+      "full_name": "GenesysBrainLLD/brain_core",
+      "html_url": "https://github.com/GenesysBrainLLD/brain_core",
+      "stars": 50,
+      "selected": true,
+      "summary": "為 AI agent 與人類提供共享記憶層,寫入文字時先由獨立的遮罩服務偵測並隱藏個資,再建立可供語意搜尋的段落、模型生成的答案與結構化紀錄;agent 間透過型別化寫入與變更事件流共享記憶,對話模型能記住先前發言者說過的內容。",
+      "tech": "CLI `gb`、TypeScript/Python SDK、兩個 MCP server;後端為 PostgreSQL + pgvector,身分驗證採 OpenID Connect。",
+      "feasibility": "Mac 上可做個人使用/評估安裝(無模型設定時以假模型回覆展示流程),正式環境建議 Linux + NVIDIA GPU;需自備 OpenAI 相容 API Key 才能取得真實回答。",
+      "limits": "僅 50 星,專案仍偏早期;Mac 版本在未設定模型金鑰時功能僅供展示(canned 回覆),並非完整可用狀態。",
+      "reason": "在「AI agent 記憶」這個常見題材中,額外做了個資自動遮罩與多 agent 共享記憶的型別化寫入,定位明確且文件架構完整,入選。"
+    },
+    {
+      "full_name": "Limbo0x01/osm",
+      "html_url": "https://github.com/Limbo0x01/osm",
+      "stars": 48,
+      "selected": false,
+      "reason": "README 無法取得(raw.githubusercontent.com 回傳 404),缺乏足夠資訊判斷功能與可行性,故不選入。"
+    },
+    {
+      "full_name": "darkfibr/blackadder",
+      "html_url": "https://github.com/darkfibr/blackadder",
+      "stars": 40,
+      "selected": true,
+      "summary": "針對 AMD RDNA2/RDNA3 顯示卡(含 Mesa RADV 開源驅動)最佳化的本地 LLM 推論引擎,完全不依賴 CUDA 或 ROCm,單一 5MB 的 C++17 + Vulkan 1.2 靜態執行檔即可跑文字生成、視覺理解、圖片生成與音樂生成等多模態任務。",
+      "tech": "純 C++17 + Vulkan 1.2(45 個自寫 SPIR-V shader),支援 Nemotron-H Mamba-2 混合架構、Qwen3/4、FLUX、Qwen-Image 等模型,內建 1M context 的 4-bit KV 快取。",
+      "feasibility": "需自行編譯或取得單一二進位檔,實測硬體為 AMD RX 6800 XT,對沒有 NVIDIA 顯卡但有 AMD 顯卡的使用者是少見的可行方案;AGPL-3.0 授權,為 1picassoai/orochi 的有註明來源之 fork。",
+      "limits": "僅支援 AMD RDNA2/RDNA3 架構顯卡,無法用於 NVIDIA/Apple 裝置;README 內大量超規格效能數字(推測:部分為作者自測,未經第三方覆核),AGPL-3.0 對衍生使用有著佈公開原始碼的義務。",
+      "reason": "40 星,填補「AMD 顯卡本地跑 LLM 不需要 ROCm」這個明確缺口,且有具體型號與數據佐證(即使未經第三方驗證),技術含金量高,入選。"
+    },
+    {
+      "full_name": "Gabson0x/offsec-browser",
+      "html_url": "https://github.com/Gabson0x/offsec-browser",
+      "stars": 29,
+      "selected": true,
+      "summary": "供 AI agent(Claude、OpenCode、Cursor 等)透過 MCP 驅動真實 Chrome/Chromium 瀏覽器進行攻擊面測試的伺服器:可攔截/竄改請求、操作 Cookie 與 localStorage、伺服器端重放請求、偵測 XSS 反射與 DOM-XSS,並提供 IDOR/BOLA 權限配對測試與一鍵偵察報告。",
+      "tech": "Node.js + Playwright/Chrome DevTools Protocol,以 MCP tools 形式暴露 intercept/replay/taint_scan/auto_recon 等滲透測試原語。",
+      "feasibility": "Node.js 專案,`npm install` 即可啟動,可附加到既有已登入的真實 Chrome session,文件與工具清單完整,屬授權滲透測試/漏洞賞金場景下可直接使用的工具。",
+      "limits": "屬攻擊性資安測試工具,設計上即會竄改請求、操控 Cookie 等,僅限於取得授權的測試環境或自有系統使用;不當使用可能違法。",
+      "reason": "29 星,把 AI agent 與瀏覽器自動化結合到「授權滲透測試」場景的工具組相對少見且功能完整(錄製證據、taint tracking、IDOR 配對測試),入選(僅限授權測試情境使用)。"
+    },
+    {
+      "full_name": "PLA-yi/mochi-local",
+      "html_url": "https://github.com/PLA-yi/mochi-local",
+      "stars": 20,
+      "selected": false,
+      "reason": "功能(溯源查證 + 圖文/短片創作)具巧思,且有實測案例佐證錯引偵測能力,但為 macOS(Apple Silicon)專屬的桌面應用,平台侷限性高,且與本次入選的 mindsurf(同為 macOS agent 類應用)定位部分重疊,故不選入。"
+    },
+    {
+      "full_name": "ProjectDMX/BigRabbit",
+      "html_url": "https://github.com/ProjectDMX/BigRabbit",
+      "stars": 20,
+      "selected": true,
+      "summary": "開放原始碼的本地 LLM 推論伺服器,主打「白箱服務」:讓使用者即時監看 agent 的內部推理訊號,在執行有風險的動作前要求人工核准;以 SafeServe 技術用模型內部訊號偵測並攔截 prompt injection / jailbreak,附 arXiv 技術報告佐證。",
+      "tech": "支援 Qwen4-35B-A3B、Qwen3.8-Flash-Next、GLM-5.3-Flash 等模型(BF16/FP8/NVFP4/GGUF 格式),動態批次調度提升多 agent 並發吞吐量。",
+      "feasibility": "僅支援 Linux x86-64 + NVIDIA Ampere 以上顯卡 + CUDA 13,需要較新的 NVIDIA GPU 與完整模型權重下載,門檻偏高但文件(含記憶體指南)完整。",
+      "limits": "平台侷限於 Linux + NVIDIA 新架構顯卡;SafeServe 的攻擊偵測率(18.1%→5.0%)仍非 0,屬降低風險而非完全消除。",
+      "reason": "20 星但有具體論文與基準數據支撐(攻擊成功率下降、解碼額外開銷低於 1.8%),針對「agent 執行風險動作前人工把關」提出可驗證的技術方案,入選。"
+    },
+    {
+      "full_name": "luizsdev/mindsurf",
+      "html_url": "https://github.com/luizsdev/mindsurf",
+      "stars": 20,
+      "selected": true,
+      "summary": "開源 macOS 語音/桌面 AI agent,號稱是 OpenAI Skydive 的開源替代方案:結合裝置端語音辨識、約 100 毫秒的本地路由、點擊前驗證與編號疊加層操控介面,並能視任務複雜度在「本地輕量模型」與「雲端模型(Claude/OpenAI/Gemini)」間動態切換。",
+      "tech": "Swift 6.2 原生應用,本地以 Qwen3-VL-4B(Metal llama-server)處理簡單視覺/文字指令,複雜任務再升級至雲端模型;另含 clickProof 防誤點、Secure Input 偵測與螢幕截圖前的隱私遮罩(OCR 偵測並遮蔽帳密/金鑰)。",
+      "feasibility": "macOS 14+ / Apple Silicon,MIT 授權;24GB 統一記憶體的 Mac 可流暢本地運行 Qwen3-VL-4B,8-16GB 機種則建議改走雲端優先模式,文件附實測延遲數據。",
+      "limits": "僅支援 macOS;本地視覺模型效果與記憶體大小高度相關,低記憶體機種體驗會退化為純雲端模式。",
+      "reason": "20 星,將語音控制、視覺理解與本地/雲端混合路由做了完整產品化,並附清楚的延遲與記憶體取捨數據,是本次候選中「桌面 AI agent」類別做得最細緻的一個,入選。"
+    }
+  ]
+}
