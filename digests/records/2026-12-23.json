@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-23",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-21 stars:>=20 | topic:machine-learning created:>=2026-12-21 stars:>=20 | topic:llm created:>=2026-12-21 stars:>=20 | topic:ai-agent created:>=2026-12-21 stars:>=20 | topic:generative-ai created:>=2026-12-21 stars:>=20",
+  "notice": {
+    "lede": "今日候選規模偏小，9 個候選中有 6 個入選，呈現「Agent 整合基礎設施」與「極限硬體展示」兩種取向並陳的樣貌。",
+    "body": "本輪 5 個 topic 合併後僅得 9 個獨特候選(多個 topic 回傳掛零)，反映近兩日新建、star 數達門檻的倉庫數量本就不多。入選項目中，AIChat、brain_core 與 offsec-browser 分別把客服、記憶與資安測試這三種既有場景「MCP/Agent 化」，呈現 Agent 基礎設施持續往細分領域擴張的趨勢；baremetal.llm 則是另一個極端——把作業系統整個拿掉，直接在裸機上跑 LLM 推理，展示系統層面可以把 AI 推理的依賴做到多輕。兩種取向都值得關注，但本質不同：前者重在「好不好整合進現有工作流」，後者重在「概念驗證與工程展示」。"
+  },
+  "candidates": [
+    {
+      "full_name": "yaojingang/AIChat",
+      "html_url": "https://github.com/yaojingang/AIChat",
+      "stars": 244,
+      "selected": true,
+      "summary": "開源自架的企業級多站點 AI Agent 客服系統：網頁懸浮掛件、獨立對話頁與 FAQ 帮助中心三種觸點共用同一套 Agent 中台，整合 pgvector 混合檢索(RAG)、雙模式客服/營銷回覆、人機協同轉接與 AI 原生 CLI 熱發布。",
+      "tech": "Node.js 22 + NestJS 11 + Socket.IO(核心業務網關)、Python FastAPI(AI Engine)、PostgreSQL 16 + pgvector(向量檢索)、Redis 7、MinIO(S3)、React 19 + Vite(管理中台)；可接 OpenAI 相容網關/DeepSeek/Anthropic Claude 等多家模型供應商。",
+      "feasibility": "提供 docker-compose 一鍵啟動(含 DB/向量/快取/物件儲存/Nginx)，也支援本機原始碼開發流程與宝塔面板零衝突部署腳本，文件完整、步驟清楚，本地可行性高。",
+      "limits": "仍需自備 LLM API Key(或相容網關)才能有真實推理能力；全棧 Monorepo 架構組件多，初次部署與維運有一定複雜度；企業客服場景導向，個人輕量使用略顯重。",
+      "reason": "功能完整、架構清晰、文件詳盡的開源企業 AI 客服/Agent 平台，星數成長快(244★)，具備清楚的本地部署路徑與多模型供應商整合，是本輪最紮實的候選。"
+    },
+    {
+      "full_name": "OpenSourceAds/developer-spotlight",
+      "html_url": "https://github.com/OpenSourceAds/developer-spotlight",
+      "stars": 151,
+      "selected": false,
+      "reason": "是「AI 每日吐槽 GitHub 個人檔案」的娛樂性排行榜/畫廊專案，核心玩法靠使用者送出個人檔案讓 AI 生成幽默短評，並非可本地部署使用的開發工具或整合元件，與本精選聚焦「AI 整合工具」的方向不符，故淘汰。"
+    },
+    {
+      "full_name": "Limbo0x01/osm",
+      "html_url": "https://github.com/Limbo0x01/osm",
+      "stars": 83,
+      "selected": false,
+      "reason": "README 無法取得(raw.githubusercontent.com 回傳 404)，依流程規則略過分析，不列入選中。"
+    },
+    {
+      "full_name": "aktor-lab/weight-xray",
+      "html_url": "https://github.com/aktor-lab/weight-xray",
+      "stars": 76,
+      "selected": true,
+      "summary": "純 CPU 的開放權重 LLM 「X 光」健檢工具：透過 HTTP Range 串流取樣，不下載完整模型權重即可做死神經元掃描、量化損壞/異常值偵測、MoE 路由器體檢，並支援本地無損剪枝(prune)、驗證(verify)與模型差異比較(diff)。",
+      "tech": "純 Python + numpy，無需 torch/GPU；支援 BF16/F16/F32/FP8/MXFP4/NVFP4/GGUF/EXL3/FITQ 等 7 種權重格式；內建本地 Web UI(zero Node/npm)。",
+      "feasibility": "`pip install` 或 `uvx` 一行指令即可用，對公開模型免 Hugging Face 登入、免 GPU，單次健檢只需串流約 100MB-0.5GB，本地可行性非常高，CI/腳本友善。",
+      "limits": "EXL3/FITQ 等量化格式的死神經元比例無法精確量測，僅能註記為「不可測量」；GGUF 的死神經元比例為取樣欄位估計值而非精確量測；專案版本仍在 0.5.0，API 可能持續調整。",
+      "reason": "CPU-only、零 GPU 依賴即可對開放權重 LLM 做確定性健檢與無損剪枝，解決「下載巨大模型才能體檢」的真實痛點，安裝與使用門檻低，具高度實用性。"
+    },
+    {
+      "full_name": "GenesysBrainLLD/brain_core",
+      "html_url": "https://github.com/GenesysBrainLLD/brain_core",
+      "stars": 52,
+      "selected": true,
+      "summary": "為 AI Agent 與人類共用的記憶系統：寫入文字先經過遮罩服務(masker)自動偵測並隱藏個資，再建構可供語意搜尋的段落、模型生成的答案與結構化記錄；多個 Agent 可透過型別化寫入與變更訂閱共享同一份記憶，並有對話模式讓聊天記得先前發言。",
+      "tech": "CLI `gb`、TypeScript/Python SDK 與兩個 MCP server；後端為 PostgreSQL + pgvector，身分驗證採 OpenID Connect；可接 OpenAI 相容 API 金鑰做推理。",
+      "feasibility": "文件提供 Mac 本機安裝指南(供個人使用與評估)，未設定模型金鑰時會以「替身模型」示範流程(但無法回答真實問題，回傳 answer_unavailable)；正式多人/GPU 部署則需 Linux + NVIDIA GPU 主機。",
+      "limits": "個人評估用的 Mac 安裝模式本身無法產生真實答案(除非接上模型金鑰)；正式產品部署需要 GPU 主機與較完整的身分/資料庫基礎設施，門檻高於純 CLI 工具；星數尚少(52★)，屬早期專案。",
+      "reason": "針對多 Agent 共享記憶與自動 PII 遮罩的題目切得精準，提供 MCP server 與雙語言 SDK，是少見把「隱私保護」與「Agent 記憶層」結合的整合型基礎設施專案。"
+    },
+    {
+      "full_name": "valvo2999/claude-jailbreak",
+      "html_url": "https://github.com/valvo2999/claude-jailbreak",
+      "stars": 45,
+      "selected": false,
+      "reason": "是一個說明 AI 越獄/提示注入概念與負責任研究方法的教育性質網站/倉庫，明確聲明不提供實際破解內容，本身無程式碼可安裝執行，屬於概念說明而非可整合的開發工具，與精選方向不符，故淘汰。"
+    },
+    {
+      "full_name": "Gabson0x/offsec-browser",
+      "html_url": "https://github.com/Gabson0x/offsec-browser",
+      "stars": 43,
+      "selected": true,
+      "summary": "給 AI Agent(Claude、OpenCode、Cursor 等)驅動的 Chrome/Chromium MCP 伺服器，鎖定「授權滲透測試/漏洞賞金」的執行階段 PoC 驗證：可攔截竄改請求、操作 Cookie/localStorage、伺服器端重放請求、XSS 反射探測、DOM 污點追蹤(taint_scan)與 IDOR/BOLA 權限配對測試，並能安全重用既有登入中的瀏覽器 session。",
+      "tech": "Node.js(>=18) + MCP 協定伺服器，底層以 Playwright/Chrome DevTools Protocol 操控瀏覽器，透過 stdio 對接 AI Agent 工具呼叫。",
+      "feasibility": "`git clone` + `npm install` + `node server.mjs` 即可在本機啟動 MCP server，無需額外基礎設施，對已熟悉 MCP 生態的 AI Agent 使用者整合成本低。",
+      "limits": "功能明確鎖定授權滲透測試/漏洞賞金場景，需使用者自行確保測試標的已獲授權；`taint_scan` 等偵測屬於啟發式，仍需人工覆核誤判；目前僅支援 Chrome/Chromium。",
+      "reason": "把瀏覽器滲透測試的關鍵原語(請求竄改、重放、IDOR 權限配對、DOM 污點追蹤)封裝成 MCP 工具讓 AI Agent 直接操作，是目前少見把資安測試流程 Agent 化的整合專案，且明確框定在授權測試場景。"
+    },
+    {
+      "full_name": "quanliew28/baremetal.llm",
+      "html_url": "https://github.com/quanliew28/baremetal.llm",
+      "stars": 42,
+      "selected": true,
+      "summary": "拿掉作業系統、用 Rust 寫的 no_std 核心，讓手機開機直接進入 LLM 聊天介面(透過 USB 把核心載入 RAM 執行，長按電源鍵即恢復 Android，不寫入手機儲存)；同一套推理引擎也能在電腦 CLI、Android App(JNI)與 QEMU 模擬器上執行。",
+      "tech": "Rust no_std 核心 + 可攜式純量後端與 ARM NEON/dot-product 後端；支援量化模型推理，在實機 POCO F3(Snapdragon 870)上測得 Qwen3.5 0.8B 約 26.5 tok/s。",
+      "feasibility": "無實機也能用 QEMU 模擬器體驗(`tools/qemu-infer.sh`)，只需 Rust + QEMU + 一般建置工具；但完整「裸機跑在真手機上」僅驗證過單一機型(POCO F3)，且標示為 0.1.0-alpha 研究/早期預覽階段。",
+      "limits": "裸機模式目前僅支援一款手機(alioth/POCO F3)，版本間可能出現破壞性變更；屬研究性質的早期開發者預覽，非生產可用；下載模型需數 GB 空間與時間。",
+      "reason": "以「刪掉整個作業系統、核心直接跑 LLM」的極端方式展示 AI 推理的最小化系統需求，概念新穎且有真機實測數據佐證，QEMU 模擬器也讓一般開發者零硬體門檻就能體驗，具代表性的新興技術示範。"
+    },
+    {
+      "full_name": "OnlyTerp/TerpPilot",
+      "html_url": "https://github.com/OnlyTerp/TerpPilot",
+      "stars": 24,
+      "selected": true,
+      "summary": "Windows 開源語音助理：對著麥克風說出需求，它會在背景實際按下你已開啟的應用程式與分頁裡的按鈕完成操作(開關分頁、捲動、下指令式操作)，並支援畫圖提示、跨 AI 應用傳話(問 Codex 為什麼建置失敗)、提醒與逐步教學等進階能力。",
+      "tech": "可切換 4 種「大腦」來源：Claude/ChatGPT 雲端方案、API 金鑰(相容 OpenRouter 等)、或完全本地模型(Ollama/LM Studio/llama.cpp/vLLM)；語音辨識用 Whisper，語音輸出用 Windows 內建語音。",
+      "feasibility": "`install.cmd` 互動式安裝並自動偵測/安裝缺少元件，`start.cmd` 啟動後用快捷鍵喚醒；提供 AGENTS.md 讓 Claude Code/Codex 等編碼 Agent 代為安裝設定，門檻低；完全本地模式下聲音與畫面都不離開本機。",
+      "limits": "僅支援 Windows 11；完全本地模式效能吃顯卡($\\geq$10GB 才算堪用，24GB 才流暢)，小顯卡明顯變慢且錯誤率上升(基準測試顯示 Gemma 12B 在關閉思考模式下 22 題僅對 13 題)；屬電腦操控類 Agent，需留意誤觸風險。",
+      "reason": "把語音助理與「電腦使用型」AI Agent 結合、且提供本地/雲端模型皆可切換的彈性選項，並附上不同模型的實測正確率比較表，透明度高，是兼具實用性與新穎整合度的候選。"
+    }
+  ]
+}
