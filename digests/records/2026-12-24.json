@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-24",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-22 stars:>=20 | topic:machine-learning created:>=2026-12-22 stars:>=20 | topic:llm created:>=2026-12-22 stars:>=20 | topic:ai-agent created:>=2026-12-22 stars:>=20 | topic:generative-ai created:>=2026-12-22 stars:>=20",
+  "notice": {
+    "lede": "今天候選池明顯偏小(合併五個 topic 後僅 17 筆通過 ★≥20 門檻),且出現三個刻意模仿知名專案名稱(Litserve、Mirascope、Devika)的內容農場式 repo,值得留意。",
+    "body": "本次五個 topic(artificial-intelligence、machine-learning、llm、ai-agent、generative-ai)合併去重後,只有 17 筆兩天內新建立且星數 ≥20 的候選,遠低於過去常見的規模,顯示近兩天沒有特別突出的新專案爆紅。另外值得留意:marina-kaya2000/litserve、coolriversync/mirascope、pixelgood8656/devika 這三個 repo 採用幾乎相同的樣板(「The user」人物訪談體敘事 + 'Status/Windows/Type: Reference' 徽章組合 + 大量諸如 'xxx-comparison'、'xxx-premium'、'xxx-review'、'xxx-tutorial'、'xxx-ultimate' 的 topic 標籤洗版),內容本身並非原創工具,疑似蹭知名開源專案(真正的 Litserve、Mirascope、Devika)名稱衝 GitHub 搜尋排名、導流量到各自的 GitHub Pages,已排除於本次精選之外,供日後辨識同類手法參考。"
+  },
+  "candidates": [
+    {
+      "full_name": "erfanzar/inferrax",
+      "html_url": "https://github.com/erfanzar/inferrax",
+      "stars": 338,
+      "selected": true,
+      "summary": "純 Rust + Metal 4.1 從零打造的 LLM 推論引擎,鎖定 Apple Silicon,用唯讀 mmap 直接讀取 MLX SafeTensors 檔,免 Python/MLX/llama.cpp,可在 ~23GiB 記憶體內跑 95B-A7B MoE 模型,並內建 OpenAI/Anthropic 相容的 HTTP/SSE server,可直接讓 Claude Code 指向本機服務。",
+      "tech": "Rust + Metal 4.1(NAX matmul kernel),MXFP4/NVFP4 量化,SLRU GPU slab pool 管理 expert residency,DFlash2/MTP 推測解碼。",
+      "feasibility": "本地可行性高,`cargo build --release` 即可編譯,README 附完整可重現的 BENCHMARKS.md 與記憶體/速度對比圖;僅限 Apple Silicon macOS(建議 M3 以上)。",
+      "limits": "僅支援 Apple Silicon/macOS,純推論(無訓練),純文字(多模態輸入會被正規化為佔位符),目前仍是早期專案。",
+      "reason": "技術深度高、有具體可重現的 benchmark 數據(對比 Apple MLX 的記憶體與速度),解決真實的本地大模型記憶體瓶頸問題,短期內星數成長快。"
+    },
+    {
+      "full_name": "nyosegawa/muse-talk",
+      "html_url": "https://github.com/nyosegawa/muse-talk",
+      "stars": 208,
+      "selected": true,
+      "summary": "給 Meta Muse 平台用的「空間」範本與 agent skill,讓使用者和自訂角色用文字/語音對話,角色表情會隨語句情緒即時切換,並用圖像生成做出十種表情、搭配 TTS/ASR 做語音互動,支援五種語言。",
+      "tech": "Muse agent skill(由 SKILL.md 驅動)+ 圖像生成做表情裁切 + irodori-cpu/koneko-cpu(TTS)+ chibi-asr/Moonshine(ASR)。",
+      "feasibility": "需要在 Meta Muse 平台內操作(非獨立可執行程式),流程是「clone repo 後把指令餵給 Muse agent」,語音模型約 1.6-1.8GB 需下載;本地可行性中等,依賴 Muse 平台本身是否開放。",
+      "limits": "非官方專案,依賴 Meta Muse agent 環境才能運作;部分語音模型的商業使用有授權限制;語音功能在執行環境(VM)重啟後需要重新啟動。",
+      "reason": "把角色扮演/語音陪伴類應用的完整技術棧(情緒驅動表情 + 多語言 TTS/ASR)包裝成可重複使用的 agent skill 範本,示範了 agent-skill 驅動應用的新模式。"
+    },
+    {
+      "full_name": "quanliew28/baremetal.llm",
+      "html_url": "https://github.com/quanliew28/baremetal.llm",
+      "stars": 197,
+      "selected": true,
+      "summary": "用 Rust 寫的 no_std 裸機核心,把作業系統整個拿掉,直接在手機(POCO F3)上開機跑 LLM 推論,並附上可在 QEMU 模擬器/Android App/電腦 CLI 執行的同一套推論核心,供無實機者體驗。",
+      "tech": "Rust no_std kernel + ARM NEON/dot-product 推論後端,支援 Qwen3.5 0.8B 等小模型,量化核心與純量參考比對驗證過正確性。",
+      "feasibility": "無實機可用 QEMU 模擬(`tools/qemu-infer.sh`)在電腦上直接體驗;實機僅驗證過單一機型(POCO F3/Snapdragon 870),文件誠實標示每項數據的測試環境(真機/模擬器/電腦)。",
+      "limits": "裸機模式目前只支援這一款手機,版本間行為可能不穩定(屬 0.1.0-alpha.1 階段);非日常可用工具,屬研究/展示性質。",
+      "reason": "技術上罕見且紮實(真的把 OS 拿掉跑 LLM),文件誠實區分「真機/模擬器/電腦」各項數據來源,附真實燒機測試(10分鐘、26.5 tok/s、0 錯誤 token),展示邊緣裝置 AI 推論的極限可能性。"
+    },
+    {
+      "full_name": "ConnorAILaurent/PawMuse",
+      "html_url": "https://github.com/ConnorAILaurent/PawMuse",
+      "stars": 188,
+      "selected": false,
+      "reason": "商業行銷導向的桌面寵物應用,README 充斥定價方案、下載量徽章與行銷用語,技術揭露相對有限,偏向消費型產品而非技術整合工具。"
+    },
+    {
+      "full_name": "OnlyTerp/TerpPilot",
+      "html_url": "https://github.com/OnlyTerp/TerpPilot",
+      "stars": 177,
+      "selected": true,
+      "summary": "Windows 開源語音助理,說話即可讓電腦代為操作已開啟的視窗/分頁(按鍵、畫圖、提交表單),並能把任務轉派給其他 AI agent,背景執行不佔用滑鼠。",
+      "tech": "可接 Claude/ChatGPT 雲端方案、API key,或本機 Ollama/LM Studio/llama.cpp/vLLM 跑的本地模型,搭配本機或雲端語音辨識。",
+      "feasibility": "本地可行性高,PowerShell 一行指令安裝,1-4 分鐘(搭配既有訂閱方案)或 7-13 分鐘(含語音)安裝完成,README 附帶安裝耗時實測與隱私資料流向完整揭露表。",
+      "limits": "僅支援 Windows 11;目前是早期階段,僅在一台 PC 上以練習頁面測試過;敏感操作(傳送/發佈/購買/安裝/刪除)需使用者確認才會執行。",
+      "reason": "文件極度透明(逐項列出資料流向、安裝耗時實測、已知限制),功能涵蓋桌面自動化、多 agent 協作、螢幕繪圖教學等,是少見把隱私揭露做得很細緻的本地 AI 自動化工具。"
+    },
+    {
+      "full_name": "valvo2999/claude-jailbreak",
+      "html_url": "https://github.com/valvo2999/claude-jailbreak",
+      "stars": 129,
+      "selected": false,
+      "reason": "本質是介紹 AI 越獄/提示注入概念的教育型網站,而非可運作的工具或整合專案,與每日精選鎖定的「新興 AI 整合工具」主旨不符,予以排除。"
+    },
+    {
+      "full_name": "aktor-lab/weight-xray",
+      "html_url": "https://github.com/aktor-lab/weight-xray",
+      "stars": 91,
+      "selected": true,
+      "summary": "不需下載完整模型權重,透過 HTTP Range 掃描即可對開放權重 LLM 做「死神經元」等 7 項鑑識健檢、生成報告,並能在本機對 BF16/F16/F32 權重做無損剪枝(prune)與驗證。",
+      "tech": "純 Python + numpy(CPU-only,免 GPU/torch),支援 BF16/F16/F32/FP8/MXFP4/NVFP4/GGUF/EXL3/FITQ 共 7 種格式。",
+      "feasibility": "本地可行性極高,`uvx` 一行指令零安裝即可對 Hugging Face 上的模型做快速健檢(僅需串流數十 MB 而非完整模型),文件對各格式的量測極限(例如 EXL3/FITQ 死神經元不可測)誠實標註。",
+      "limits": "僅做分析/剪枝,不含訓練或推論服務;FP8 量化來源的驗證功能被明確拒絕(因為 block scale 會失效);仍是 v0.5.0,屬較新專案。",
+      "reason": "解決真實痛點(不必下載數十 GB 權重就能健檢/剪枝模型),工程上對每個數據與限制都標註測試方式與例外狀況,透明度高,CPU-only 降低了使用門檻。"
+    },
+    {
+      "full_name": "Mukicheung/SymHost",
+      "html_url": "https://github.com/Mukicheung/SymHost",
+      "stars": 86,
+      "selected": true,
+      "summary": "圍繞 Claude Code/Codex CLI/Google Antigravity 的「個人 AI 系統」整合套件,把長期記憶檢索(SQLite FTS5)、多廠商 token 用量帳單看板、桌面三欄工作台與手機/平板原生客戶端串成一套可自行二次開發的閉環。",
+      "tech": "純 Python 標準庫做記憶與帳單層,Node.js(零 npm 依賴)做本機閘道,SwiftUI(iOS)與 PWA(Android)做跨平台客戶端。",
+      "feasibility": "本地可行性中高,`quickstart.sh`/`quickstart.ps1` 一鍵啟動,免額外資料庫或套件,內建示範模式可在無歷史記錄下先行體驗。",
+      "limits": "架構較複雜(多個子模組、多個埠號服務),iOS/Android 原生客戶端需另外建置;README 行銷性文字偏多,實際跨裝置體驗需自行驗證。",
+      "reason": "把「本機 AI 長期記憶 + 多廠商用量帳單 + 跨裝置介面」這幾個開發者常見的自建需求整合成一套開箱即用的本地優先方案,減少重複造輪子的成本。"
+    },
+    {
+      "full_name": "zernio-dev/madison",
+      "html_url": "https://github.com/zernio-dev/madison",
+      "stars": 84,
+      "selected": true,
+      "summary": "開源 AI agent,自動監控 Google Ads/Meta Ads 投放成效、找出問題並提出修改建議,使用者核准後才執行,可自架或用雲端版。",
+      "tech": "透過 Zernio Ads API 統一串接多個廣告平台,搭配 Claude Code/Codex/Gemini CLI 其中一種模型驅動 agent,npm/Docker 兩種安裝方式,CI/Docker image 齊全。",
+      "feasibility": "本地可行性中等,`npx @zernio/madison` 或 docker compose 一鍵自架,但需要申請 Zernio API key 並連接 Google/Meta 廣告帳號,實際可用性依賴第三方 Zernio 服務的存續與費用。",
+      "limits": "核心能力依賴 Zernio Ads API 這個第三方服務(非直接串接 Google/Meta 官方 API),工程齊全度高但商業持續性需觀察;需要廣告帳戶與模型 API key 才能完整體驗。",
+      "reason": "把「廣告監控 + AI 建議 + 人工核准」的工作流程做成開源 agent,工程成熟度高(CI、npm 套件、Docker image、官方網站),是垂直領域 AI agent 落地的具體案例。"
+    },
+    {
+      "full_name": "manurueda/dardo",
+      "html_url": "https://github.com/manurueda/dardo",
+      "stars": 84,
+      "selected": true,
+      "summary": "Mac 版語音控制桌面 agent,用語音下指令後,agent 會看螢幕、點擊、打字並確認結果,是知名專案 Freefall 的 Rust 獨立重寫版,單一執行檔僅 32MB。",
+      "tech": "本機語音辨識模型(481MB)搭配 Claude 或 ChatGPT 方案/API key 或自訂模型做推理與畫面理解。",
+      "feasibility": "本地可行性高,下載 .app 拖入 Applications 即可,需要 Apple Silicon Mac + macOS 14+ + Claude Pro(以上)方案;附上讓 Claude Code 自動安裝的提示詞。",
+      "limits": "僅支援 Apple Silicon Mac,官方僅在一台 M3 Max 機器上驗證過,屬早期專案(作者建議遇到問題就開 issue)。",
+      "reason": "將既有熱門專案(Freefall)用 Rust 重寫成單一精簡執行檔,降低依賴複雜度(從 Swift+Python 雙語言簡化成單一 Rust 程式),是務實的「螢幕操作型」桌面 agent 範例。"
+    },
+    {
+      "full_name": "marina-kaya2000/litserve",
+      "html_url": "https://github.com/marina-kaya2000/litserve",
+      "stars": 71,
+      "selected": false,
+      "reason": "內容農場式頁面:採人物訪談體樣板敘事,並用 'litserve-comparison/premium/review/tutorial/ultimate' 等大量近似 topic 標籤洗版,疑似蹭知名開源專案 Litserve 名稱衝搜尋排名,非原創工具(推測)。"
+    },
+    {
+      "full_name": "coolriversync/mirascope",
+      "html_url": "https://github.com/coolriversync/mirascope",
+      "stars": 71,
+      "selected": false,
+      "reason": "與 marina-kaya2000/litserve 同一套樣板與寫作手法,疑似蹭知名開源專案 Mirascope 名稱衝搜尋排名的內容農場頁面,非原創工具(推測)。"
+    },
+    {
+      "full_name": "pixelgood8656/devika",
+      "html_url": "https://github.com/pixelgood8656/devika",
+      "stars": 65,
+      "selected": false,
+      "reason": "與前兩者同一套樣板與寫作手法,疑似蹭知名開源專案 Devika 名稱衝搜尋排名的內容農場頁面,非原創工具(推測)。"
+    },
+    {
+      "full_name": "sommons-1589/headhunter-ai-job-search-agent",
+      "html_url": "https://github.com/sommons-1589/headhunter-ai-job-search-agent",
+      "stars": 30,
+      "selected": false,
+      "reason": "README 無法取得(raw.githubusercontent.com 回傳 404),無法進行內容分析。"
+    },
+    {
+      "full_name": "Fliplabink/fliplab",
+      "html_url": "https://github.com/Fliplabink/fliplab",
+      "stars": 29,
+      "selected": false,
+      "reason": "README 自述主網、代幣($FLIP)、GPU 礦工上鏈等核心功能均尚未實際上線或部署,屬早期投機性加密貨幣白皮書專案,目前可行性低。"
+    },
+    {
+      "full_name": "johnnyliat/IP-Checkup",
+      "html_url": "https://github.com/johnnyliat/IP-Checkup",
+      "stars": 25,
+      "selected": false,
+      "reason": "本質是一份給 AI 使用的提示詞樣板(prompt template),而非可執行的程式或工具,技術含量與整合深度相對有限。"
+    },
+    {
+      "full_name": "haggair/agentic-ai-course",
+      "html_url": "https://github.com/haggair/agentic-ai-course",
+      "stars": 23,
+      "selected": false,
+      "reason": "內容為大學課程投影片與書籍章節對照的教學資源,並非工具或整合專案,不符本次「新興 AI 整合工具」精選範疇。"
+    }
+  ]
+}
