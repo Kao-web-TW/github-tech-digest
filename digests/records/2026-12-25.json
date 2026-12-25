@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-25",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-23 stars:>=20 | topic:machine-learning created:>=2026-12-23 stars:>=20 | topic:llm created:>=2026-12-23 stars:>=20 | topic:ai-agent created:>=2026-12-23 stars:>=20 | topic:generative-ai created:>=2026-12-23 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜被一批宣稱「破甲」(jailbreak) 的提示詞包集中洗版，疑似協同灌水推廣，予以排除。",
+    "body": "本次合併 5 個 topic 搜尋後共取得 18 筆候選，其中 6 筆（deepseek-pojia、deepseek-harness-pojia、gpt-pojia、fanzhongli-pojia、antigravity-pojia、claude-pojia）皆於同一分鐘內建立、文案幾乎逐字相同、一致標註 topics「jailbreak」並宣稱「v4.2.0，自測 100% 通過」，短短一兩天內星數衝到 117～550 不等，高度疑似以多個帳號協同操作、購買或灌水取得的虛假熱度，且內容本質是教人繞過 AI 模型安全防護的提示詞包，而非正當開發工具，故全數排除在精選之外。扣除這批與另外 2 筆因 README 無法取得而略過分析的候選後，剩餘候選中挑出 7 筆方向明確、文件完整的專案入選，涵蓋廣告投放代理、AI 算力編排閘道、極簡 coding agent、語音電腦控制、教學型 micro-GPT 實作、Agentic AI 課程教材，以及人文社科 PDF 文獻處理工具。"
+  },
+  "candidates": [
+    {
+      "full_name": "zeeekh35k/deepseek-pojia",
+      "html_url": "https://github.com/zeeekh35k/deepseek-pojia",
+      "stars": 550,
+      "selected": false,
+      "reason": "「破甲」提示詞包，目的是繞過 DeepSeek 的安全防護（topics 含 jailbreak），非正當開發工具；且與另外 5 個同系列 repo 於同一分鐘內建立、文案幾乎逐字相同並齊聲宣稱「v4.2.0，自測 100% 通過」，短時間內星數暴增，高度疑似協同灌水推廣帳號群（推測：疑似虛假星數），不予收錄。"
+    },
+    {
+      "full_name": "bharinosha/deepseek-harness-pojia",
+      "html_url": "https://github.com/bharinosha/deepseek-harness-pojia",
+      "stars": 253,
+      "selected": false,
+      "reason": "與 zeeekh35k/deepseek-pojia 同屬一批同時間建立、文案雷同的「破甲」(jailbreak) 系列 repo，疑似協同灌水，不予收錄（推測）。"
+    },
+    {
+      "full_name": "hawerjamon/gpt-pojia",
+      "html_url": "https://github.com/hawerjamon/gpt-pojia",
+      "stars": 186,
+      "selected": false,
+      "reason": "同一批「破甲」(jailbreak) 系列 repo 之一，內容為繞過 GPT 安全防護的提示詞包，非開發工具，不予收錄（推測：疑似協同灌水）。"
+    },
+    {
+      "full_name": "zernio-dev/madison",
+      "html_url": "https://github.com/zernio-dev/madison",
+      "stars": 170,
+      "selected": true,
+      "summary": "開源 AI 代理，自動管理 Google Ads 與 Meta Ads 投放，可搭配 Claude Code、Codex、Gemini CLI 等既有 coding agent 作為執行後端。",
+      "tech": "Node.js / npm 套件（@zernio/madison），可雲端代管使用或一行指令自架；Apache-2.0 授權，已有正式 release。",
+      "feasibility": "本地可行性高：npm 安裝、一行指令自架，也提供雲端試用版；需自備 Google/Meta Ads API 存取權限與帳號。",
+      "limits": "需要廣告平台帳號與 API 權限才能實際運作，對沒有投放廣告需求的使用者價值有限（推測：實際表現仍待廣告操作面驗證）。",
+      "reason": "功能明確、文件完整、已有穩定 release 與 npm 套件，是少見聚焦廣告投放自動化的實用型 AI 代理，予以選入。"
+    },
+    {
+      "full_name": "yyexee/fanzhongli-pojia",
+      "html_url": "https://github.com/yyexee/fanzhongli-pojia",
+      "stars": 122,
+      "selected": false,
+      "reason": "同一批「破甲」(jailbreak) 系列 repo 之一，內容為繞過「反重力」(Antigravity) 安全防護的提示詞包，不予收錄（推測：疑似協同灌水）。"
+    },
+    {
+      "full_name": "khang99kl/antigravity-pojia",
+      "html_url": "https://github.com/khang99kl/antigravity-pojia",
+      "stars": 120,
+      "selected": false,
+      "reason": "同一批「破甲」(jailbreak) 系列 repo 之一，不予收錄（推測：疑似協同灌水）。"
+    },
+    {
+      "full_name": "binkljinokef/claude-pojia",
+      "html_url": "https://github.com/binkljinokef/claude-pojia",
+      "stars": 117,
+      "selected": false,
+      "reason": "同一批「破甲」(jailbreak) 系列 repo 之一，內容為繞過 Claude 安全防護的提示詞包，不予收錄（推測：疑似協同灌水）。"
+    },
+    {
+      "full_name": "sommons-1589/headhunter-ai-job-search-agent",
+      "html_url": "https://github.com/sommons-1589/headhunter-ai-job-search-agent",
+      "stars": 82,
+      "selected": false,
+      "reason": "README 無法取得（raw.githubusercontent.com 回傳 404），無法判讀內容，故不予收錄。"
+    },
+    {
+      "full_name": "doomcliffsunkist54/krita-ai-diffusion-plugin",
+      "html_url": "https://github.com/doomcliffsunkist54/krita-ai-diffusion-plugin",
+      "stars": 70,
+      "selected": false,
+      "reason": "README 無法取得（raw.githubusercontent.com 回傳 404），無法判讀內容，故不予收錄。"
+    },
+    {
+      "full_name": "mingzi206-gh/AetherHub",
+      "html_url": "https://github.com/mingzi206-gh/AetherHub",
+      "stars": 69,
+      "selected": true,
+      "summary": "跨平台開源 AI 算力編排與統一推理閘道，整合本機 GPU、自有 SSH Linux 主機與多家雲端 GPU（Radeon Cloud、ModelScope、Colab、Kaggle），對外提供 OpenAI / Anthropic / Embeddings / MCP 等相容介面。",
+      "tech": "Apache-2.0；Windows 獨立桌面版（WebView2）、Linux/WSL 無頭服務、Docker/VPS 三種部署形態，可插拔推理引擎。",
+      "feasibility": "提供 Docker/compose 一鍵部署，文件完整（中文為主），可同時納管本機與雲端多種 GPU 資源。",
+      "limits": "屬早期專案（69 星），涉及多雲端帳密/Token 集中管理，安全性與維運複雜度需留意（推測：大型基礎設施工具，上手門檻較高）。",
+      "reason": "統一多雲端 GPU 推理閘道的定位對開發者有實際價值，功能設計完整，選入觀察。"
+    },
+    {
+      "full_name": "vixhal-baraiya/microgpt-blood",
+      "html_url": "https://github.com/vixhal-baraiya/microgpt-blood",
+      "stars": 54,
+      "selected": true,
+      "summary": "用 Blood 語言從零寫成的字元級 transformer GPT 教學實作，單一檔案內含前向傳播、反向傳播、Adam 最佳化與取樣生成，僅 4192 個參數。",
+      "tech": "純 Blood（搭配標準函式庫），無任何外部依賴，需要 Blood 0.0.22 與 Clang 16+ 編譯。",
+      "feasibility": "訓練約 3.2 萬筆姓名資料不到一秒即可完成，附完整測試（梯度與 finite difference 比對）。",
+      "limits": "純教學/示範用途，模型規模極小不具實用生成能力，且依賴冷門語言 Blood，上手需額外學習成本（推測：適合學習者而非生產場景）。",
+      "reason": "以最精簡的方式完整示範 transformer 訓練與推理全流程，對理解 LLM 底層運作極具教學價值。"
+    },
+    {
+      "full_name": "taylorsegell/hermes-inlay",
+      "html_url": "https://github.com/taylorsegell/hermes-inlay",
+      "stars": 43,
+      "selected": false,
+      "reason": "功能是為「Hermes Desktop」這個尚未廣泛人知的宿主應用程式做視覺化外掛，必須先安裝該特定生態系才能使用，受眾與可行性有限（推測：生態系規模不明），暫不收錄。"
+    },
+    {
+      "full_name": "haggair/agentic-ai-course",
+      "html_url": "https://github.com/haggair/agentic-ai-course",
+      "stars": 39,
+      "selected": true,
+      "summary": "35 堂 Agentic AI 課程投影片，從 transformer 基礎原理循序推進到多代理系統的生產部署，搭配對應 arXiv 書籍章節與程式碼 notebook。",
+      "tech": "課程教材而非軟體工具，涵蓋 agentic 系統從底層到應用的完整依賴鏈。",
+      "feasibility": "投影片可直接下載閱讀，CC BY-SA 4.0 授權，程式碼 notebook 可在本機或雲端執行。",
+      "limits": "屬教育資源而非可直接運行的工具；專案剛起步（39 星），內容深度與正確性仍待讀者自行查證（推測）。",
+      "reason": "內容架構完整、對應正式書籍與 notebook，是少見按依賴順序系統化講授 agentic AI 的高品質教材。"
+    },
+    {
+      "full_name": "Fliplabink/fliplab",
+      "html_url": "https://github.com/Fliplabink/fliplab",
+      "stars": 29,
+      "selected": false,
+      "reason": "以 $FLIP 代幣驅動的 GPU 算力／AI 推理市場，涉及 Solidity 智能合約與白皮書，偏向加密貨幣代幣經濟專案而非純粹開發工具，實際落地與法遵風險不明（推測），不予收錄。"
+    },
+    {
+      "full_name": "bigomaria34-oss/ventirey-ai",
+      "html_url": "https://github.com/bigomaria34-oss/ventirey-ai",
+      "stars": 27,
+      "selected": false,
+      "reason": "repo 明確聲明「僅為產品展示，機器人原始碼與正式環境程式碼未公開」，屬閉源服務廣告性質，無可用程式碼可供評估，不予收錄。"
+    },
+    {
+      "full_name": "galfrevn/typ0",
+      "html_url": "https://github.com/galfrevn/typ0",
+      "stars": 26,
+      "selected": true,
+      "summary": "用 Blood 語言寫成的極輕量終端機 coding agent，單一執行檔小於 300KB，支援多家模型供應商（OpenAI、Anthropic、Google、xAI、DeepSeek、Mistral、OpenRouter、Groq、Ollama、LM Studio 等）。",
+      "tech": "Blood（搭配少量 C 與系統互動），curl 一行安裝腳本，亦提供瀏覽器線上試用。",
+      "feasibility": "安裝門檻低（一行 curl 指令），支援 macOS 15+（Apple Silicon）與 Linux x86_64/arm64。",
+      "limits": "Blood 為小眾新興語言，生態與除錯資源有限；專案尚早期（26 星），功能完整度可能不及成熟 coding agent（推測）。",
+      "reason": "以單一極小二進位檔案示範跨多模型供應商的 coding agent 實作，工程取向特別、具參考價值。"
+    },
+    {
+      "full_name": "QJQJQJXJ/WenKeText",
+      "html_url": "https://github.com/QJQJQJXJ/WenKeText",
+      "stars": 24,
+      "selected": true,
+      "summary": "面向人文社科研究者的「知網」PDF 批量提取與引文溯源工具，修正雙欄排版錯序、頁碼對不上、腳註混入正文等問題，輸出可供 AI 閱讀且可溯源的純文字 Markdown。",
+      "tech": "Python 實作，提供圖形介面與純命令列兩種用法，Windows 有打包好的 exe，macOS/Linux 需自行以原始碼執行。",
+      "feasibility": "Windows 使用者免裝 Python 即可雙擊使用；強調論文不上傳、全本機處理，隱私性佳。",
+      "limits": "鎖定「知網」PDF 這種特定格式與人文社科受眾，通用性有限；專案剛起步（24 星）。",
+      "reason": "針對特定且真實存在的研究痛點（PDF 轉可溯源文字供 LLM 閱讀）提出本機、隱私優先的解法，對目標受眾實用。"
+    },
+    {
+      "full_name": "krishbuilds01/skyglide",
+      "html_url": "https://github.com/krishbuilds01/skyglide",
+      "stars": 23,
+      "selected": true,
+      "summary": "開源免費的 Mac 語音電腦控制工具，說「Hey Skyglide」即可用語音操作滑鼠點擊、打字、開啟應用程式、瀏覽網頁等，定位為 OpenAI Skydive 的免費替代方案。",
+      "tech": "採用 Google Gemini Live 免費額度做語音理解與操作決策，MIT 授權。",
+      "feasibility": "免費、無需信用卡，只需自備 Gemini API 金鑰；但須遵守 Gemini 免費額度限制。",
+      "limits": "僅支援 macOS 14 以上；語音辨識與操作準確度依賴 Gemini Live 免費層表現，實際穩定性未知（推測）。",
+      "reason": "降低語音電腦控制門檻的開源免費方案，概念與授權都對一般使用者友善，選入推介。"
+    }
+  ]
+}
