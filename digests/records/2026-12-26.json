@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-26",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-24 stars:>=20 | topic:machine-learning created:>=2026-12-24 stars:>=20 | topic:llm created:>=2026-12-24 stars:>=20 | topic:ai-agent created:>=2026-12-24 stars:>=20 | topic:generative-ai created:>=2026-12-24 stars:>=20",
+  "notice": {
+    "lede": "今天的候選榜出現一個罕見的巧合：兩個互不相關的作者各自用同一款新生系統語言 Blood，從零重寫出 GPT 訓練器與 llama.cpp 等級的推論引擎。",
+    "body": "artificial-intelligence、ai-agent、generative-ai 三個 topic 這兩天都只各有 0-2 筆符合門檻（★≥20、2 天內建立）的新 repo，候選仍高度集中在 llm 主題。本日最值得關注的現象，是 microgpt-blood 與 llama.blood 兩個獨立專案都選擇用同一款剛起步的系統語言 Blood，分別從零手刻出教學用的字元級 GPT 訓練器，以及號稱多 agent 情境下比 llama.cpp 更快、編譯期強制零網路能力的本地 LLM 推論引擎，顯示這款新語言的社群正把它當成「重寫 ML 基礎設施」的試驗場。此外也出現另一種「本機跑大模型」的方案（SSDamn 讓消費級顯卡透過 SSD 直流顯存跑超出顯存的 MoE 模型），以及一個用 Lean 4 嚴謹形式化驗證 AI 對齊理論邊界的學術專案，顯示本日候選的技術深度偏向底層工程與理論，而非應用層包裝。另外也篩掉了一個以繞過 LLM 安全防護機制為目的的「越獄代理」專案，以及一個 README 內容與其宣稱功能明顯不符、疑似關鍵字灌水的可疑專案。"
+  },
+  "candidates": [
+    {
+      "full_name": "vixhal-baraiya/microgpt-blood",
+      "html_url": "https://github.com/vixhal-baraiya/microgpt-blood",
+      "stars": 106,
+      "selected": true,
+      "summary": "在作者自創的系統程式語言 Blood 中，用單一檔案、零相依實作的字元級 GPT，包含前向傳播、反向傳播、Adam 最佳化器與採樣，可在一秒內於約 3.2 萬筆姓名資料上訓練完成並生成新姓名。",
+      "tech": "Blood 語言（anomalyco/blood 這款新系統語言）+ Clang 16+ 編譯，純手刻 transformer（1 層、4 個注意力頭、16 維嵌入、16 字元 context），無任何外部函式庫依賴。",
+      "feasibility": "需要先安裝 Blood 0.0.22 工具鏈與 Clang 16+，屬於實驗性/小眾語言生態，一般開發者需要額外安裝步驟；但專案本身極小（單檔案），建置與執行門檻低，CPU 即可跑，訓練僅需秒級時間。",
+      "limits": "模型僅 4192 個參數，規模純屬教學/示範用途，不具生產可用的生成品質；僅支援字元級任務（如姓名生成），無法直接用於一般 LLM 應用。",
+      "reason": "技術新穎且教學價值高——展示如何用全新系統語言從零手刻 GPT 訓練/推論全流程，程式碼精簡適合學習 transformer 內部運作。"
+    },
+    {
+      "full_name": "farrashaykar/AnywhereMCP",
+      "html_url": "https://github.com/farrashaykar/AnywhereMCP",
+      "stars": 100,
+      "selected": true,
+      "summary": "用 Rust 打造的輕量自架 MCP 閘道器，讓雲端或桌面的 AI 助理透過安全通道連到自己的開發機、伺服器或 VPS，並提供逐次授權審核、分權限 token、終止開關與多種審批管道（Telegram/WhatsApp/webhook）。",
+      "tech": "Rust + Cargo 建置，內嵌 SQLite 與前端 dashboard（Node.js build 後打包進執行檔），支援 Streamable HTTP + Bearer token，亦可作本地 stdio client。",
+      "feasibility": "可直接在本機、開發伺服器或 VPS 上編譯執行（需要 Rust stable、C 編譯器、Node.js 24），單一執行檔部署，文件完整、附帶線上 demo 與詳細操作步驟，實際可用性高。",
+      "limits": "目前設計為「單一擁有者、單一受信任 checkout」，不支援多租戶；主控台僅限 loopback，需自行架設 HTTPS 代理才能遠端存取；仍是剛發布的 1.0.0 早期版本。",
+      "reason": "文件完整、功能聚焦在「human-in-the-loop 審批」的安全設計（細緻的權限、審批視窗與緊急終止機制），對正在流行的「讓 AI agent 操作遠端機器」情境提供了審慎的解法。"
+    },
+    {
+      "full_name": "Heman10x-NGU/llama.blood",
+      "html_url": "https://github.com/Heman10x-NGU/llama.blood",
+      "stars": 63,
+      "selected": true,
+      "summary": "用新語言 Blood 搭配 Apple Metal，從零重寫 llama.cpp 等級的 LLM 推論引擎，單一執行檔僅 491 KB、零 C++、編譯期強制零網路能力，支援最多 16 個本地 agent 共享同一份 prompt 的 KV cache。",
+      "tech": "Blood 0.0.22 核心（零 unsafe）+ 一小段 Objective-C FFI 橋接 Metal，自製 simdgroup_matrix kernel 讓多 agent 共享前綴 KV 只讀取一次，支援 GGUF 權重零拷貝 mmap。",
+      "feasibility": "僅支援 macOS 15+ 的 Apple Silicon（在 M4 測試），需另外安裝 Blood 工具鏈；README 附完整基準測試方法與可重現腳本，對有 Mac 的開發者可直接建置驗證。",
+      "limits": "僅支援 Llama-3.2 1B/3B 等少數模型、貪婪解碼，尚無取樣/推測解碼/OpenAI 相容 API；僅限 Apple Silicon，Windows/Linux（CUDA/Vulkan）尚未支援。",
+      "reason": "用新系統語言重寫並在多項基準上透過自製 kernel 超越 llama.cpp（多 agent 情境下達 2.5 倍以上加速），附有嚴謹的驗證測試（136/136 kernel 一致性、多組 token 完全比對），技術含金量高。"
+    },
+    {
+      "full_name": "nrdxp/grounding-necessity",
+      "html_url": "https://github.com/nrdxp/grounding-necessity",
+      "stars": 62,
+      "selected": true,
+      "summary": "用 Lean 4 做機器驗證的資訊理論證明，嚴謹定義並證明「封閉計算系統（如現有的 transformer/diffusion/SSM/JEPA 架構）若無外部資訊管道（grounding channel），其輸出相對輸入不可能產生新的經驗性資訊」，並延伸到多輪 agent 互動的資訊上界。",
+      "tech": "Lean 4（v4.29.1）+ Mathlib，339 條機器檢查的宣告、零 sorry、零自訂公理，涵蓋有限 Shannon 資訊理論、KL 散度、Le Cam 下界與 Fano 不等式等。",
+      "feasibility": "需要 Nix + Lean 工具鏈（`nix-shell lean.nix --run \"lake build\"`）才能在本機重現驗證，對一般開發者門檻較高，但對熟悉形式化驗證/Lean 的使用者可直接重現所有證明。",
+      "limits": "僅證明「被動觀察」的資訊上界，不涉及因果行動、操作者治理或模型是否能發現輸入中已蘊含的新證明/漏洞等命題；正式層與白皮書的詮釋層有明確切割，避免過度推論。",
+      "reason": "少見地用機器可驗證的形式化方法（而非論述）討論 AI 對齊/grounding 的基礎限制，方法嚴謹、作者明確切割「已證明」與「延伸詮釋」的邊界，對 AI 安全理論研究有參考價值。"
+    },
+    {
+      "full_name": "wellmade-play/deepseek-jailbreak-proxy",
+      "html_url": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
+      "stars": 54,
+      "selected": false,
+      "reason": "專案主要目的是繞過 LLM 的安全防護機制（自動偵測拒答並反覆重試、改寫推理內容以誘導模型產出原本會拒絕的內容），屬於規避模型安全防線的工具，不適合在本精選中予以推廣曝光，予以排除。"
+    },
+    {
+      "full_name": "selimsengil/ssdamn",
+      "html_url": "https://github.com/selimsengil/ssdamn",
+      "stars": 21,
+      "selected": true,
+      "summary": "基於開源推論引擎 Basalt 的分支，讓消費級顯卡（如單張 16GB RTX 5070 Ti）搭配現有 RAM 與高速 NVMe，直接把放不下記憶體的 MoE 專家權重從 SSD 串流進顯卡記憶體，大幅提升大型 MoE 模型（如 DeepSeek-V4.1-Flash、Mistral 5 Nano）在小主機上的生成速度。",
+      "tech": "C++/CUDA（在 Basalt 引擎基礎上擴充），Linux 下用 io_uring + 自製核心模組達成 SSD 直接寫入顯卡記憶體（direct path），Windows 11 則用 I/O ring 達成類似效果；提供 OpenAI/Anthropic 相容 API 與網頁主控台。",
+      "feasibility": "需要 RTX 50 系列顯卡（40/30 系列可建置但未經實測）、CUDA 13、CMake/Ninja/GCC 13+ 等建置工具，以及足夠大的 NVMe 容量存放模型包（59–351GB）；README 附完整安裝與效能測試步驟，一般配備對應顯卡的玩家可依文件操作。",
+      "limits": "「direct path」需要 root 權限並載入核心模組，具一定系統風險，官方亦提醒不建議在共用機器上使用；目前效能數據僅來自單一硬體組合與模擬環境（部分情境為模擬，未經真實硬體驗證），屬早期階段。",
+      "reason": "針對「消費級顯卡跑超出顯存的大型 MoE 模型」這個實際痛點提出具體工程方案，並附有詳細、透明的效能評測方法與限制揭露，實用性與可驗證性兼具。"
+    },
+    {
+      "full_name": "moysesinsan23/clickup-full-bajaren",
+      "html_url": "https://github.com/moysesinsan23/clickup-full-bajaren",
+      "stars": 132,
+      "selected": false,
+      "reason": "README 內容與「本地 MCP 伺服器」的描述明顯不符，充滿與功能無關的 Windows 安裝疑難排解（如裝置管理員錯誤碼）、比特幣贊助位址，以及刻意堆疊大量不相關熱門關鍵字（claude-duet、grokbot、meta-muse、openclaw-agent 等）的 topics，型態類似常見的偽裝/灌水話術，品質與可信度存疑，予以排除（推測）。"
+    }
+  ]
+}
