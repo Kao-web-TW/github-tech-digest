@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-28",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-26 stars:>=20 | topic:machine-learning created:>=2026-12-26 stars:>=20 | topic:llm created:>=2026-12-26 stars:>=20 | topic:ai-agent created:>=2026-12-26 stars:>=20 | topic:generative-ai created:>=2026-12-26 stars:>=20",
+  "notice": {
+    "lede": "今日候選池明顯偏薄，artificial-intelligence 與 machine-learning 兩個主題完全沒有符合條件（建立於近 2 天內且星數 ≥20）的新倉庫。",
+    "body": "本次 5 個 topic 合併後僅取得 9 個不重複候選，其中 llm 與 ai-agent 主題各 4 個、generative-ai 僅 1 個，artificial-intelligence 與 machine-learning 兩個主題則是 0 筆——可能反映假期前後（12/26–12/28）新倉庫建立與獲星速度都偏慢，也可能是這兩個熱門主題標籤本身競爭過於激烈，短短兩天內很難衝到 20 星門檻。今日選入的 6 個項目中，有兩個是面向 Claude Code/Codex 等編碼代理的 MCP/Skill 工具（agy-bili、blood-phone），呼應近期『AI Agent 操控真實系統/裝置』的持續熱度；另有一個遭剔除的高星候選（Tundra）則是因其賣點集中在繞過模型安全防護的『uncensored』模型，而非本精選鎖定的生產力/整合類工具。"
+  },
+  "candidates": [
+    {
+      "full_name": "alesha-pro/Tundra",
+      "html_url": "https://github.com/alesha-pro/Tundra",
+      "stars": 143,
+      "selected": false,
+      "reason": "雖有紮實的 CUDA 核心調優與基準測試（數據對 Ampere 顯卡具體可信），但 README 的核心賣點集中在『uncensored/abliterated』模型與內建的 refusal-direction 轉向量，主要應用場景是繞過模型安全防護，與本精選鎖定『有助於開發者生產力/整合』的定位不符，予以剔除。"
+    },
+    {
+      "full_name": "paipiange2/ai-minigame-publisher",
+      "html_url": "https://github.com/paipiange2/ai-minigame-publisher",
+      "stars": 141,
+      "selected": true,
+      "summary": "AI Agent 技能（skill），讓 Claude Code/Codex/Cursor/Antigravity 等代理一鍵將 H5/Canvas/Three.js/Roblox/Unity 等小遊戲工程發佈到抖音、B站、TapTap、Roblox、YouTube Playables 等 13 個平台，自動偵測專案類型、補裝官方 CLI、打合規包，並在正式提審前有二次確認門禁。",
+      "tech": "純 Node.js 18+ 編排器（零第三方依賴），調度各平台官方 CLI/Open API，以 Agent Skill 形式接入主流編碼代理。",
+      "feasibility": "本地可行性高——僅需 Node.js，無需第三方依賴；一鍵安裝腳本涵蓋 Windows/macOS/Linux；附帶示例小遊戲可直接試跑。",
+      "limits": "依賴各平台官方 CLI/API 的可用性與帳號登入態，13 個平台中僅 7 個為 CLI/API 全自動直發，其餘為半自動（產生打包/交接包後仍需人工在網頁後台操作）。",
+      "reason": "覆蓋面廣、落地性強的 Agent Skill，安全設計（不收集密鑰、人工確認門禁）到位，屬本次候選中少見的『可直接用』工具。"
+    },
+    {
+      "full_name": "fuzionix/muse-os",
+      "html_url": "https://github.com/fuzionix/muse-os",
+      "stars": 47,
+      "selected": false,
+      "reason": "本質是針對 Meta『Muse』AI 虛擬人平台的一次性建置指南（文件形態，非可安裝套件），需要使用者已擁有 Muse 實例才能套用，對一般開發者的可行性與泛用性偏低，予以剔除。"
+    },
+    {
+      "full_name": "MuhammadSadiyev/zllm",
+      "html_url": "https://github.com/MuhammadSadiyev/zllm",
+      "stars": 37,
+      "selected": true,
+      "summary": "純 C/CUDA 實作的本地 LLM 推理引擎與 OpenAI 相容 API 伺服器，內建文件問答功能，將長文件的 KV 快取以壓縮格式存在 SSD 上，重複提問同一文件時可跳過重新 prefill，號稱比 llama.cpp 快 15–28 倍。",
+      "tech": "自研 `.zllm` 單檔模型格式、SmoothQuant + Block-Hadamard + GPTQ 混合量化、CUDA Graphs、零依賴 C11+OpenMP+CUDA Driver API 引擎 `zllm-run`。",
+      "feasibility": "本地可行性高——`make build` 即可編譯，Python 包裝層可選裝；CPU/GPU 均可跑，文件中附上 Intel i5 筆電與消費級 RTX 顯卡的實測數字。",
+      "limits": "為新專案（單一開發者維護），量化帶來的困惑度（PPL）略高於 BF16 基準，效能數字由作者自測，尚缺獨立第三方覆現驗證（推測）。",
+      "reason": "技術路線清晰（SSD KV 快取 + 自研量化格式），附帶可重現的 benchmark 腳本與技術報告，對本地 RAG/文件問答場景有實用價值。"
+    },
+    {
+      "full_name": "zixinwng/verqua",
+      "html_url": "https://github.com/zixinwng/verqua",
+      "stars": 34,
+      "selected": true,
+      "summary": "端到端的搜尋品質與相關性營運平台，涵蓋離線評測/回歸門禁、Badcase 治理、規則引擎與 Learning-to-Rank、AI 回答（RAG）、線上 A/B 實驗與護欄告警，並內建供 AI Agent 使用的 MCP 工具與自然語言診斷助手。",
+      "tech": "Node 22 monorepo，架於 Elasticsearch/OpenSearch/REST 搜尋引擎之上的中立品質治理層，Cloudflare Workers/Node 雙執行時網關，SQLite/Postgres 雙方言。",
+      "feasibility": "本地可行性中高——提供 Docker Compose 一鍵啟動（含 demo 搜尋引擎與 396 筆示例商品資料），也支援 pnpm 本地全端開發模式。",
+      "limits": "主程式碼為 AGPL-3.0（商用需另洽授權），定位偏企業級搜尋治理，對缺乏搜尋工程背景的個人開發者學習曲線較高。",
+      "reason": "功能完整度高、文件與 Demo 齊備的企業級搜尋品質平台，AI 回答與 Agent 診斷功能（MCP 工具）與當前 AI 整合趨勢高度契合。"
+    },
+    {
+      "full_name": "lusor-ai/blood-phone",
+      "html_url": "https://github.com/lusor-ai/blood-phone",
+      "stars": 34,
+      "selected": true,
+      "summary": "用新語言 Blood 撰寫的手機控制 CLI 與 MCP Server，透過 adb/零 Xcode iOS 27+ 助手/WebDriverAgent 控制 Android 與 iPhone，供 AI Agent（Claude Code/Codex/Cursor）以 11 個 MCP 工具操作真機 UI（截圖、點擊、輸入、滑動等）。",
+      "tech": "Blood 0.0.22（pre-alpha 語言）編譯為單一原生二進位檔，零第三方套件、零 C FFI、零 TLS，內建 stdio JSON-RPC 2.0 MCP server。",
+      "feasibility": "本地可行性高——`curl` 一行安裝或 `npx` 直接執行，`claude mcp add` 一條指令即可接入 Claude Code；體積僅 1.53 MiB，冷啟動 1.17ms。",
+      "limits": "所用 Blood 語言為 pre-alpha 階段，作者自陳『視為快速本地 CLI/參考實作，而非生產級執行時』；預編譯二進位檔僅支援 macOS Apple Silicon 與 Linux x86_64。",
+      "reason": "為『AI Agent 操控真機』這一垂直需求提供了極致輕量化實作，附帶與 Appium 的詳實效能對比，MCP 整合成熟度高。"
+    },
+    {
+      "full_name": "imagine-art/OpenHeyGen",
+      "html_url": "https://github.com/imagine-art/OpenHeyGen",
+      "stars": 32,
+      "selected": true,
+      "summary": "開源版 HeyGen 替代品，完整複刻 AI 頭像說話影片、Video Agent（腳本轉分鏡）、多場景 8 面板影片工作室、字幕高亮與 SRT 匯出、多語言翻譯等功能，可在瀏覽器直接免費使用，也可本地執行或串接各家 API。",
+      "tech": "Node.js/TypeScript 技術棧，支援本地語音與對口型模型外掛，或串接 ImagineArt/fal/ElevenLabs/OpenAI 等相容 API。",
+      "feasibility": "本地可行性高——瀏覽器版免安裝可用，本地模式僅需 `npm ci && npm run local`（Node 22.18+）。",
+      "limits": "本地 AI 模型品質取決於使用者自行串接的外掛，官方宣傳語（對標 HeyGen 29–149 美元/月訂閱定價）帶有一定行銷色彩，需自行驗證實際生成品質與付費 API 的差距（推測）。",
+      "reason": "對標知名商業 SaaS 的完整開源替代方案，三種使用模式（瀏覽器/本地/自帶 API Key）覆蓋不同需求，是本次候選中少見的面向終端使用者的完整產品。"
+    },
+    {
+      "full_name": "LingJingMaster/CS329Z_CN",
+      "html_url": "https://github.com/LingJingMaster/CS329Z_CN",
+      "stars": 26,
+      "selected": false,
+      "reason": "為史丹佛課程講義的中文翻譯/學習筆記，本質是教材而非軟體工具，與本精選鎖定的『新興 AI 整合工具』類型不符，予以剔除。"
+    },
+    {
+      "full_name": "HFZL4444/agy-bili",
+      "html_url": "https://github.com/HFZL4444/agy-bili",
+      "stars": 22,
+      "selected": true,
+      "summary": "面向 Google Antigravity/Claude Code/Codex 的 Bilibili 只讀 MCP 外掛，以『先轉錄後按需視覺』架構解決登入態限制、海外 IP 限流與多模態 token 浪費三大痛點，提供官方 AI 摘要、分頁字幕、熱門/最新留言雷達、彈幕密度抓取關鍵畫格等工具。",
+      "tech": "Python 實作的 MCP Server，QR 登入本地保存並自動刷新 Cookie，direct-first 代理韌性設計（繞開本機 VPN 干擾），FFmpeg Range-Seek 按需抓畫格避免下載整段影片。",
+      "feasibility": "本地可行性高——一行安裝腳本自動建立虛擬環境，`pip install -e .` 即可接入任何標準 MCP 客戶端，FFmpeg 為可選依賴。",
+      "limits": "僅支援 Bilibili 單一平台，100% 只讀設計（無法發佈/互動），部分功能（彈幕峰值抓取、原生側欄）僅在 Google Antigravity 環境下才有完整體驗。",
+      "reason": "針對『AI Agent 消化長影片』這一具體真實痛點的垂直 MCP 工具，安全與隱私設計（憑證僅存本地、只讀、無繞過反爬）說明清楚，工程細節紮實。"
+    }
+  ]
+}
