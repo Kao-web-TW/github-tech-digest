@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-29",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-27 stars:>=20 | topic:machine-learning created:>=2026-12-27 stars:>=20 | topic:llm created:>=2026-12-27 stars:>=20 | topic:ai-agent created:>=2026-12-27 stars:>=20 | topic:generative-ai created:>=2026-12-27 stars:>=20",
+  "notice": {
+    "lede": "今天候選數量明顯偏少（僅 4 個通過門檻），但清一色圍繞在「給 AI coding agent 加裝工具 / 儀表板」這個主題上。",
+    "body": "四個候選中有三個都是直接服務 AI coding agent 開發者的輔助工具——agy-bili 讓 agent 能安全讀取 Bilibili 影片文字稿而不爆 token，TokenView 是看多種 agent 本地用量與快取效率的零依賴儀表板，muse-os 則讓使用者在 Meta Muse 平台內取得代理背後主機的檔案與終端機存取；另一個未選入的候選 awesome-blood-agents，則提醒我們留意一個新出現、專為 agent 基礎設施設計的系統語言 Blood，不過目前仍處於未經稽核的早期 pre-alpha 階段。"
+  },
+  "candidates": [
+    {
+      "full_name": "fuzionix/muse-os",
+      "html_url": "https://github.com/fuzionix/muse-os",
+      "description": "A desktop-style Muse Space with files, terminal, editor, previews, and live system status.",
+      "stars": 73,
+      "created_at": "2026-12-27T06:31:12Z",
+      "topics": [
+        "ai-agent",
+        "build-guide",
+        "dashboard",
+        "file-manager",
+        "monaco-editor",
+        "muse",
+        "muse-ai",
+        "muse-space",
+        "terminal",
+        "virtual-desktop",
+        "web-desktop"
+      ],
+      "language": null,
+      "selected": true,
+      "summary": "在 Meta 的 Muse AI 平台內建構一個桌面風格的「Muse Space」，讓使用者看得到、用得到代理背後其實擁有的那台機器：檔案總管、拖曳上傳/下載、ZIP 匯出、仿 Linux 終端機、Monaco 程式編輯器（含 Vim 模式）、即時 CPU/記憶體/儲存空間監控儀表板。",
+      "tech": "前端為 Muse Space（web 頁面形式的沙盒環境）；終端機指令採「允許清單解析器」對應到預先實作好的安全操作，不會真的呼叫 shell；上傳檔案視為資料、不會被執行。",
+      "feasibility": "僅能在 Meta Muse 平台的 Muse Space 環境中運作，無法獨立安裝於一般電腦或伺服器；本地可行性低，屬平台專屬擴充（推測：需有 Muse 帳號與該平台存取權）。",
+      "limits": "明確聲明「不是真正的作業系統」，沒有 SSH/shell/任意程式執行能力；寫入僅限於該 Space 的虛擬工作區；為非官方社群專案，未獲 Meta 認可，Muse 相關品牌/吉祥物素材需使用者自行產生。",
+      "reason": "今日候選中星數最高（73），且是少見的「讓使用者安全地窺視/掌控代理背後主機」整合模式，具代表性，故選入；但平台綁定度高是其主要限制。"
+    },
+    {
+      "full_name": "HFZL4444/agy-bili",
+      "html_url": "https://github.com/HFZL4444/agy-bili",
+      "description": "Transcript-first Bilibili video reader plugin & MCP server for Google Antigravity, Claude Code, and Codex — persistent QR login with auto-refresh, cursor-paged subtitles, hot/latest comment radar, and on-demand FFmpeg keyframes/audio/clips.",
+      "stars": 58,
+      "created_at": "2026-12-27T00:37:43Z",
+      "topics": [
+        "agy-plugin",
+        "ai-agent",
+        "antigravity",
+        "antigravity-plugin",
+        "bilibili",
+        "claude-code",
+        "codex",
+        "ffmpeg",
+        "mcp",
+        "mcp-server",
+        "plugin",
+        "python",
+        "subtitles"
+      ],
+      "language": "Python",
+      "selected": true,
+      "summary": "為 Google Antigravity、Claude Code、Codex 等 AI coding agent 打造的唯讀 Bilibili 影片閱讀外掛與 MCP 伺服器，採「先文字稿、視覺按需」架構：自動抓取官方 AI 摘要、章節、CC/AI 字幕（支援游標分頁）、動態/專欄文章全文、熱門與最新留言雷達，並可按需用 FFmpeg 擷取關鍵影格/音訊/片段。",
+      "tech": "Python 實作的 MCP server；直連 Bilibili API（trust_env=False）避免代理觸發海外 IP 限流；本地 QR 登入並自動以 RSA-OAEP-SHA256 輪替 cookie，避免反覆掃碼；可處理多 P 課程、合輯、系列播放清單的跨集字幕搜尋與一鍵匯出 Obsidian 筆記。",
+      "feasibility": "可透過 pip 安裝（PyPI 已發布），本地執行門檻低，只需 Python 環境與一次 QR 登入即可運作，具備 CI 與版本發布流程。",
+      "limits": "僅支援 Bilibili 平台，且功能設計高度綁定特定 AI coding agent（Antigravity/Claude Code/Codex）使用情境；登入態與 cookie 輪替機制涉及帳號憑證，需注意保管本地儲存檔案的安全性。",
+      "reason": "解決「把長影片內容餵給 AI agent 會爆 token」的實際痛點，架構設計（文字優先、視覺按需）具參考價值，且可直接 pip 安裝使用，故選入。"
+    },
+    {
+      "full_name": "yanstd888/awesome-blood-agents",
+      "html_url": "https://github.com/yanstd888/awesome-blood-agents",
+      "description": "The agent stack, written in Blood — curated, verified list of 65 agent & AI infrastructure projects in Anomaly's Blood language",
+      "stars": 30,
+      "created_at": "2026-12-27T23:54:23Z",
+      "topics": [
+        "agents",
+        "ai-agents",
+        "awesome",
+        "awesome-list",
+        "blood",
+        "blood-lang",
+        "coding-agent",
+        "llm",
+        "mcp"
+      ],
+      "language": null,
+      "selected": false,
+      "reason": "本身是一份 awesome-list（收錄 65 個以 Blood 語言撰寫的 agent/AI 基礎設施專案），而非可直接使用的工具；且 Blood 語言本身仍處於「early pre-alpha」、作者明言其加密與 TLS 實作未經稽核，生態系整體可行性與穩定性偏低（推測），故未選入，但作為新興語言生態系觀察值得留意（已反映於 notice）。"
+    },
+    {
+      "full_name": "Fei2411/TokenView",
+      "html_url": "https://github.com/Fei2411/TokenView",
+      "description": "Zero-dependency local token usage, prompt-cache efficiency, speed (tok/s), and model-fingerprint dashboard for coding agents.",
+      "stars": 29,
+      "created_at": "2026-12-27T14:39:08Z",
+      "topics": [
+        "analytics",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "dashboard",
+        "devin",
+        "llm",
+        "opencode",
+        "python",
+        "tokens"
+      ],
+      "language": "Python",
+      "selected": true,
+      "summary": "零依賴、純本地執行的 coding agent 用量儀表板，整合 23 種常見 agent/IDE（Claude Code、Codex、Antigravity、Cursor、Gemini CLI、Devin 等）的本地 session 紀錄，呈現 token 用量、prompt cache 命中率、速度（tok/s）與模型指紋。",
+      "tech": "Python 3.10+，零外部依賴，以模組方式啟動本地 web 介面（`python3 -m tokenview`），自動掃描各 agent 預設的本地 session 路徑（亦支援環境變數覆寫路徑）。",
+      "feasibility": "git clone 後直接執行或 `pip install .` 安裝為 CLI 工具即可使用，無需額外套件安裝，本地可行性高；提供 `--demo` 模式可先用合成資料試用。",
+      "limits": "僅能讀取「本地已存在」的 agent session 紀錄檔，若 agent 把紀錄存在雲端或自訂不同路徑則需手動設定環境變數；目前支援清單雖廣但仍可能漏掉較新或較冷門的 agent 工具（推測）。",
+      "reason": "對日常使用多種 AI coding agent 的開發者而言是實用的可觀測性工具，零依賴、本地優先、可行性高，故選入。"
+    }
+  ]
+}
