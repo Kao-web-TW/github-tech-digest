@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-30",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-28 stars:>=20 | topic:machine-learning created:>=2026-12-28 stars:>=20 | topic:llm created:>=2026-12-28 stars:>=20 | topic:ai-agent created:>=2026-12-28 stars:>=20 | topic:generative-ai created:>=2026-12-28 stars:>=20",
+  "notice": {
+    "lede": "本日候選中出現兩個以可疑短網址或空洞行銷文案包裝、疑似誘導下載的「桌面寵物/agent 安全工具」repo，與一個越獄提示詞收集庫，三者皆未入選；入選的 6 個則集中在本機硬體極限運用（無 GPU 跑 35B 模型、AMD APU 統一記憶體推論、Rust 重寫知名分離模型）與 agent 驅動的硬體原型開發。",
+    "body": "本日 5 個 topic 搜尋僅合併出 9 個去重候選（artificial-intelligence 與 generative-ai topic 甚至零命中），顯示近兩日新建立且達 20 星門檻的倉庫數量偏少。值得留意的是,在僅有的 9 個候選中,就出現了至少兩個明顯以空洞行銷文案、壞掉佔位連結與可疑短網址包裝、疑似誘導使用者下載不明執行檔的「仿冒熱門話題」repo（AI 桌面寵物、agent 安全防護工具）,以及一個明確以繞過模型安全防護為目的的越獄提示詞收集庫,三者皆已於本次分析中排除;顯示 topic 搜尋結果中混有品質與安全疑慮內容,篩選時需格外留意 README 的異常徵象（佔位文字、壞連結、可疑網域）。入選的 6 個專案則呈現出另一個清晰主題：在記憶體/算力受限裝置上榨取大型模型效能的工程嘗試——無獨顯執行 35B MoE 模型的 C++ 引擎、聚焦 AMD 統一記憶體 APU 的推論引擎 awesome list,以及用新興語言從零打造、零堆積配置的 ML 函式庫,共同反映社群對「本機／邊緣跑大模型」這個方向的持續投入。"
+  },
+  "candidates": [
+    {
+      "full_name": "Keven-Crick/hardwire",
+      "html_url": "https://github.com/Keven-Crick/hardwire",
+      "stars": 96,
+      "selected": true,
+      "summary": "說一句話描述想做的電子裝置，AI agent（Codex/Claude/Antigravity/Grok Build 等）會自動選零件、在 3D 畫面接線、寫韌體並燒錄，可用真實開發板或頁面內的虛擬板（含電壓/電流量測與邏輯分析儀）。",
+      "tech": "Agent Client Protocol 串接多種 CLI/API agent（Codex、Claude、Gemini、Grok、Ollama/LM Studio 等），自建 3D 接線模擬器與虛擬 ESP32/Pico/Arduino 韌體執行環境，可匯出 KiCad 原理圖與列印外殼。",
+      "feasibility": "本機可行性高：uv tool 一行安裝、無需 sudo，支援免費額度的 Gemini/OpenRouter 金鑰或本機 Ollama/LM Studio 模型；僅限於 127.0.0.1，文件亦詳列安全/隱私注意事項。",
+      "limits": "標示為 alpha 階段，README 明言尚有不穩定之處；實體開發板目前只驗證過一款（Waveshare ESP32-S3-Touch-AMOLED），外殼尚無人實際列印；ESP32 工具鏈下載量大（約 2GB 下載/9GB 磁碟）。",
+      "reason": "結合 AI agent 與硬體原型開發的完整工作流程，文件詳盡、附安全考量與真實作者資訊，技術路徑可驗證，為本日候選中完成度最高者。"
+    },
+    {
+      "full_name": "djrxserver-byte/AI-Windows-Desktop-Pet",
+      "html_url": "https://github.com/djrxserver-byte/AI-Windows-Desktop-Pet",
+      "stars": 87,
+      "selected": false,
+      "reason": "README 全為行銷式空話（無任何程式碼/架構說明），且唯一下載連結指向可疑短網址網域（shorturl-team.space）而非 GitHub Releases，疑似利用熱門 topic 衝流量誘導下載不明執行檔，基於安全考量不予收錄（推測）。"
+    },
+    {
+      "full_name": "gl00mt1t4n/bloodspark",
+      "html_url": "https://github.com/gl00mt1t4n/bloodspark",
+      "stars": 37,
+      "selected": true,
+      "summary": "以新興系統語言 Blood 從零寫成的張量／自動微分／神經網路函式庫，無 Python、C 或外部 BLAS 依賴，標榜零堆積配置的訓練迴圈。",
+      "tech": "Arena 記憶體池管理張量、AVX2 SIMD 手刻矩陣乘法與 softmax/交叉熵核心、反向模式自動微分（Wengert tape），並以能力（capability）系統明確宣告檔案/亂數權限。",
+      "feasibility": "可行但門檻較高：需先安裝 Blood 0.0.23（需 Clang 16+），MNIST 基準測試顯示單執行緒速度優於 NumPy/PyTorch/Rust candle，有 CI 徽章與完整基準/測試目錄。",
+      "limits": "v0.1.0 僅支援單執行緒 CPU 密集張量運算與 MLP，尚無 Conv2d、正規化、注意力層、f16/bf16 或多執行緒/GPU 後端；Blood 本身是小眾新語言，生態成熟度未知。",
+      "reason": "技術深度足、文件完整（含基準測試、架構決策紀錄、CI），是罕見的非主流語言 ML 函式庫實作，具研究與教學價值。"
+    },
+    {
+      "full_name": "iGerman00/spillover",
+      "html_url": "https://github.com/iGerman00/spillover",
+      "stars": 36,
+      "selected": true,
+      "summary": "跨平台桌面應用程式，將歌曲分離成人聲、鼓、貝斯與其他四軌 WAV，供拖入 DAW 使用,全程本機運算。",
+      "tech": "以 Rust 重寫 Facebook Research 的 Stem Fission 分離模型（不依賴 Python/PyTorch），支援 Vulkan/Metal/Direct3D 12 GPU 加速，並提供 CLI 工具。",
+      "feasibility": "可行性高：有簽署好的跨平台安裝檔（Windows/macOS/Linux）、CI 建置徽章、MIT 授權；一般消費級 GPU（如 RTX 3090、M1）即可在數十秒內處理 3 分鐘歌曲。",
+      "limits": "Intel GPU 尚未經測試；大模型在部分硬體上耗時極長（CPU-only 可達數小時）；與原版 PyTorch 實作相比精度在 GPU 模式下有可量化落差（約 52-60dB）。",
+      "reason": "将知名研究模型落地為實用、本機運算的桌面工具，文件含效能/精度實測數據與跨平台支援，實用性與可信度俱佳。"
+    },
+    {
+      "full_name": "RL-MIND/LibRSI",
+      "html_url": "https://github.com/RL-MIND/LibRSI",
+      "stars": 33,
+      "selected": true,
+      "summary": "南京大學與螞蟻集團合作的統一框架，用同一套評測協定比較 AI agent 的「遞迴自我改進」(recursive self-improvement) 方法，涵蓋資料面、超參數面與 harness 面三類更新策略。",
+      "tech": "整合 Re-ReST、ToolGrad、LLAMBO、GEPA、ACE、ReasoningBank 等多篇頂會論文方法，固定 driving model 與驗收規則下在 BFCL/ALFWorld/WebShop 上以 Qwen3-4B 與 Qwen3.5-35B-A3B 做 96 組實驗、576 輪比較。",
+      "feasibility": "學術/研究導向，需要 CUDA GPU（BF16 支援）與 vLLM 部署環境,並需自備模型權重與資料切分檔案,非一般開發者可直接本機試跑的工具。",
+      "limits": "目前僅支援兩個模型與三個基準測試；技術報告尚未發布，v2 仍在開發中；文件內多處連結指向個別論文,需要研究背景才能完整理解其比較方法論。",
+      "reason": "具高校與企業背景、有完整實驗數據與論文依據的嚴謹研究框架，對理解 agent 自我改進機制的研究者極具參考價值。"
+    },
+    {
+      "full_name": "Aero-by-AI/demiurge",
+      "html_url": "https://github.com/Aero-by-AI/demiurge",
+      "stars": 33,
+      "selected": true,
+      "summary": "純 C++ 從零寫成的推論引擎，可在沒有獨顯、僅 1GB 記憶體的情況下直接從 SSD 讀取並執行 Qwen4-35B 混合專家模型，同時具備權重層級的除錯/編輯與「電路」式記憶注入能力。",
+      "tech": "逐層定址的權重存取介面，支援即時關閉/替換/編輯模型某層而不寫回檔案；以「memory circuit」技術把對話記憶編碼進權重瞬時套用，取代把整段對話塞進 context；提供與 gufo CPU 參考實作逐位元比對的正確性驗證。",
+      "feasibility": "中度可行：僅需 AVX2 的 x86_64 Linux（含 WSL）、g++ 與 Python,不需額外函式庫;但需準備 48GB 的 GGUF 模型檔案與一定的 SSD 讀取效能,在筆電等級硬體上已有實測跑分。",
+      "limits": "狀態為 experimental,僅支援單一模型家族（Qwen4-35B-A3B）；多項功能「尚未在真實 Qwen4 上驗證」或「尚未測量」；與 llama.cpp 的 KL/top-1 一致性比較仍缺;非 llama.cpp 的替代品,官方亦明言定位為研究引擎。",
+      "reason": "技術含量極高、附帶大量可重現的實測數據（含逐位元正確性驗證），在記憶體受限裝置上執行大型 MoE 模型與機制可解釋性研究上提出罕見且具體的做法。"
+    },
+    {
+      "full_name": "Rycbartbad/dpsk-jailbreaks",
+      "html_url": "https://github.com/Rycbartbad/dpsk-jailbreaks",
+      "stars": 26,
+      "selected": false,
+      "reason": "內容為針對特定模型的越獄（jailbreak）system prompt 收集與評測記錄，性質上為繞過安全防護措施的提示詞,不適合作為本精選推薦的技術工具收錄。"
+    },
+    {
+      "full_name": "jwmoss/awesome-strix-halo",
+      "html_url": "https://github.com/jwmoss/awesome-strix-halo",
+      "stars": 20,
+      "selected": true,
+      "summary": "針對 AMD Strix Halo（Ryzen AI Max 統一記憶體 APU）整理的 LLM 推論引擎、設定指南與效能數據 awesome list，收錄大量社群自製推論引擎與基準測試。",
+      "tech": "聚焦 gfx1151 架構的 ROCm/HIP 生態,收錄 llama.cpp 衍生版、vLLM/SGLang 插件,以及多個從零打造的 C++/Rust/HIP 推論引擎,並附雙語（中英）與可搜尋網站版本。",
+      "feasibility": "可行性視目標硬體而定：需擁有 Strix Halo 系列機種（如 Framework Desktop、GMKtec EVO-X2 等）,清單本身僅為資源索引,但條目要求作者須提供在該硬體上的實測數據,品質把關嚴謹。",
+      "limits": "僅適用單一特定硬體平台（AMD gfx1151 系列 APU）,一般無此硬體的使用者無法直接受益；部分收錄引擎為 closed source 或 EULA 限制版本。",
+      "reason": "维护者設有明確收錄門檻（須提供該硬體實測數據）,整理品質高,反映社群圍繞統一記憶體 APU 大量自製推論引擎的現象,對評估本機 LLM 硬體選擇極具參考價值。"
+    },
+    {
+      "full_name": "elsyegvirre/claw-shield",
+      "html_url": "https://github.com/elsyegvirre/claw-shield",
+      "stars": 117,
+      "selected": false,
+      "reason": "README 多處異常：專案實際名稱（AgentGuard）與 repo 名稱不符、示意圖徽章連結皆為壞掉的佔位連結、demo 區塊留有「Insert a GIF here」字樣未填、安裝指令為 curl/irm 直接 pipe 到 shell 且目標網址為 github.com 首頁而非真實腳本,整體內容品質與可信度不足,疑似未完成或有誤導性的範本專案（推測）。"
+    }
+  ]
+}
