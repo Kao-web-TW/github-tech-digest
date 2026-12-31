@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-31",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-29 stars:>=20 | topic:machine-learning created:>=2026-12-29 stars:>=20 | topic:llm created:>=2026-12-29 stars:>=20 | topic:ai-agent created:>=2026-12-29 stars:>=20 | topic:generative-ai created:>=2026-12-29 stars:>=20",
+  "notice": {
+    "lede": "今天（UTC 過去 2 天內、star>=20）符合條件的新 repo 很少，僅 6 個候選，且有一半是「替既有工具做本地化/效能重寫」而非全新能力。",
+    "body": "本輪 5 個 topic 搜尋合計只找到 6 個符合門檻的新倉庫，regenerative-ai 與 artificial-intelligence 兩個 topic 甚至掛零，顯示跨年夜前後新專案發布量明顯偏低。入選的四個候選有個共通脈絡：把原本綁定單一廠商雲端服務的能力（Skydive 電腦操作、Stem Fission 音軌分離、LLM 內部機制）改造成可在本機、換模型、可檢驗的版本，而 hardwire 則是把 coding agent 的能力延伸到實體硬體佈線與燒錄。落選的兩個分別因為 README 存在明顯未完工/不可行的安裝指令（claw-shield），以及只是既有工具的效能重寫、未新增能力（ocb）。"
+  },
+  "candidates": [
+    {
+      "full_name": "Keven-Crick/hardwire",
+      "html_url": "https://github.com/Keven-Crick/hardwire",
+      "stars": 251,
+      "selected": true,
+      "summary": "讓 Claude/Codex/Antigravity/Grok 等 coding agent 直接規劃、佈線、寫韌體、燒錄並自我檢測 Arduino/ESP32/Pico 等嵌入式專案；內建瀏覽器端虛擬開發板（含螢幕、按鈕、感測器、邏輯分析儀），也支援實體板燒錄/監控。",
+      "tech": "本地 Node.js/Python 服務 + 瀏覽器前端，透過 ACP (agent-client-protocol) adapter 串接 Claude/Codex 等既有 agent CLI，或直接用各家 API key／本地 Ollama/LM Studio 模型；底層用 arduino-cli/PlatformIO/ESP-IDF/Pico SDK 編譯燒錄。",
+      "feasibility": "安裝簡單（curl/npm/uv 一行指令），全在 localhost 執行，不需雲端；但要完整體驗需另外安裝對應開發板工具鏈（ESP32 core 下載約 2GB），且目前仍是 alpha，README 自陳多處功能僅在模擬器驗證過、尚未在真實硬體覆蓋測試。",
+      "limits": "Windows/macOS/Linux 皆可跑主程式，但部分板子模擬功能不全（如藍牙、部分感測器未模擬）；AppImage 僅 Linux 支援；agent 本身的操作權限取決於所用 CLI 的 permission mode，仍需使用者留意。",
+      "reason": "star 數最高（2 天內 251 顆），功能完整且文件詳實，把「agent + 實體硬體」這個新穎組合做得相當扎實，符合 ai-agent 主題核心。"
+    },
+    {
+      "full_name": "elsyegvirre/claw-shield",
+      "html_url": "https://github.com/elsyegvirre/claw-shield",
+      "stars": 162,
+      "selected": false,
+      "reason": "README 品質偏低且有明顯未完成跡象：示範區塊是「請在這裡放一段 GIF」的佔位文字，Quick Start 的安裝指令是 `curl -fsSL https://github.com | sh` 與 `irm https://github.com | iex`——直接把 GitHub 首頁 HTML 當腳本執行，技術上無法真正安裝；且找不到原始碼目錄說明、Rust 實作細節或測試證據，可信度與可行性存疑（推測：可能是尚未完工或為刷星測試用的半成品倉庫）。"
+    },
+    {
+      "full_name": "Aero-by-AI/demiurge",
+      "html_url": "https://github.com/Aero-by-AI/demiurge",
+      "stars": 83,
+      "selected": true,
+      "summary": "純 C++20、零依賴、CPU 推理引擎，專為 Qwen4-35B-A3B (MoE/GQA, GGUF Q8_0) 打造，可直接從 SSD 串流讀取權重，無需顯卡；提供 MCP 工具讓 agent 對模型做「機制可解釋性」分析（找出是哪些 attention head/expert 影響某個輸出詞）、即時插拔式「circuit」做暫時性權重編輯與單次記憶注入，並附多項可重現的量化基準測試。",
+      "tech": "C++20（AVX2/AVX-512 向量化）+ Python/MCP server；核心賣點是逐 bit 對齊官方 CPU 參考實作（gufo）輸出，所有效能/精度數據皆有附上測量方法與樣本數。",
+      "feasibility": "需要 Linux + 64-bit 處理器（AVX2 以上）、C++ 編譯環境與約 48GB 磁碟空間存放模型檔；1GB 記憶體即可運作（犧牲速度），對沒有 GPU 的研究者是可行的本地方案，但僅支援單一模型家族。",
+      "limits": "目前只驗證 Qwen4-35B-A3B 這一種模型（其他模型需加 --any-shape 強制跑，未保證正確）；僅 Linux，Windows port 尚未編譯測試；「記憶/circuit」等進階功能仍是小規模實驗（作者自陳未經大規模驗證），不應視為生產可用。",
+      "reason": "技術深度與誠實的限制揭露在候選中最突出，提供少見的「逐 bit 可驗證」CPU 推理 + 模型內部可解釋性 MCP 工具組合，對 LLM 研究/除錯社群有實質價值。"
+    },
+    {
+      "full_name": "iGerman00/spillover",
+      "html_url": "https://github.com/iGerman00/spillover",
+      "stars": 74,
+      "selected": true,
+      "summary": "桌面應用程式，將歌曲分離成人聲/鼓/貝斯/其他四軌，可直接輸出 WAV/FLAC/MP3；底層模型為 Meta 的 Stem Fission，但用 Rust 重寫（不需 Python/PyTorch），支援 Windows/macOS/Linux。",
+      "tech": "Rust + Vulkan/Metal/Direct3D 12 GPU 推理，無 GPU 時自動退回 CPU；附完整命令列工具 spillover-cli。",
+      "feasibility": "有現成安裝檔（spillover.igerman.cc）與原始碼建置方式（cargo build），一般消費級 GPU（如 RTX 3090/5070、M1/M4）皆可在數分鐘內完成分離，入門門檻低；模型檔 1.8GB（small）或 4.1GB（large）需下載。",
+      "limits": "Intel GPU 未經測試；老舊 GPU 或純 CPU 跑 large 模型可能要數小時；精度（相對 PyTorch 原版）在 GPU 模式下略有差距（約 55-60dB vs CPU 模式 85-95dB）。",
+      "reason": "把現有研究模型用 Rust 重寫成無 Python 依賴、跨平台、可離線執行的消費級工具，完成度高、文件清楚附有精度與效能實測數據，屬於紮實的 ML 落地應用。"
+    },
+    {
+      "full_name": "vibheksoni/skydive-sdk",
+      "html_url": "https://github.com/vibheksoni/skydive-sdk",
+      "stars": 55,
+      "selected": true,
+      "summary": "概念驗證專案：保留 ChatGPT 桌面版 Skydive 的螢幕/滑鼠/鍵盤/語音 overlay 客戶端，但用本地自製伺服器（account HTTP + WebRTC realtime）取代 OpenAI 原本的雲端後端，讓使用者可以改接任何視覺模型（OpenAI/Anthropic/Gemini/OpenRouter/本地模型），並提供 Python SDK 與 MCP server 讓 agent 直接操作電腦。",
+      "tech": "Python 3.11，對 Skydive.exe 做同長度位元組 patch（把 chatgpt.com 網域換成 127.0.0.1），自建 aiortc WebRTC 伺服器與登入 stub 來重現 codex app-server 協定。",
+      "feasibility": "僅支援 Windows 11，安裝步驟清楚（pip install + 一支 patch 腳本），不需 ChatGPT 帳號；但效能受限於使用者自選模型的推理速度，天生比 OpenAI 原生 `sd-fast` 專用模型慢。",
+      "limits": "需要修改 OpenAI 官方執行檔（雖為同長度位元組置換、不逆向還原演算法），屬於灰色地帶的客戶端行為修改，作者已聲明為非官方研究、非生產產品；安全防護僅為 best-effort，OpenAI 原生的伺服器端安全檢查並未啟用，需人員在旁監看操作。",
+      "reason": "電腦操作型 agent（computer-use）目前多半綁定單一廠商雲端模型，這個專案示範了如何把既有商用 client 接到任意模型與 MCP，對 agent 工具鏈有參考價值；限制與風險（修改官方執行檔、無官方安全檢查）已在 limits 中明確標註，推測：法律/服務條款層面需使用者自行評估。"
+    },
+    {
+      "full_name": "DanielOu1208/ocb",
+      "html_url": "https://github.com/DanielOu1208/ocb",
+      "stars": 22,
+      "selected": false,
+      "reason": "本質是把既有 coding agent（OpenCode）用另一個實驗性、pre-alpha 語言（Blood）重寫成單一精簡執行檔以省記憶體，功能上並未新增能力，只是既有工具的效能改寫版；作者自陳「不提供支援」、「大量功能仍缺」，且僅支援 Apple Silicon macOS 15+，star 數也僅略高於門檻，整體新穎性與可行性皆偏低。"
+    }
+  ]
+}
