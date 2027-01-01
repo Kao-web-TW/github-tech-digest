@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-30 stars:>=20 | topic:machine-learning created:>=2026-12-30 stars:>=20 | topic:llm created:>=2026-12-30 stars:>=20 | topic:ai-agent created:>=2026-12-30 stars:>=20 | topic:generative-ai created:>=2026-12-30 stars:>=20",
+  "notice": {
+    "lede": "今天候選榜出現兩個用同一款新興語言 Blood 重寫既有知名 AI Agent 工具的專案，但都因功能重複未入選。",
+    "body": "本次時間窗內僅 6 個候選通過門檻（★≥20、48 小時內建立），數量偏少。其中 DanielOu1208/ocb（重寫 OpenCode 終端機應用）與 duozokker/hermes-agent-blood（重寫 Nous Research 的 Hermes Agent）都選擇以輕量原生語言 Blood 重寫既有熱門 AI Agent 工具，訴求是大幅降低記憶體用量與啟動時間（ocb 宣稱記憶體僅原版約 1%、啟動快 12 倍），顯示社群持續嘗試「用更輕量的語言重寫現有 AI 工具」這個方向；但兩者都是非官方、實驗性質且與原版功能重複，因此未列入精選。真正入選的三個專案分別涵蓋語音驅動系統操控（voicedive）、多供應商容錯的桌面 coding agent（zenshi）與本地 LLM 量化推理效能（ora-vllm），顯示今天真正新穎的工具集中在「降低使用 AI Agent 的操作門檻」與「讓本地硬體跑更大模型更省顯存」兩個方向。"
+  },
+  "candidates": [
+    {
+      "full_name": "KinGao294/voicedive",
+      "html_url": "https://github.com/KinGao294/voicedive",
+      "stars": 262,
+      "selected": true,
+      "summary": "開源版語音控制 Mac 工具，按下快捷鍵後全程用語音驅動各類 AI Agent，並可操控微信、飛書等應用程式，取代滑鼠操作。",
+      "tech": "Swift 6.2 原生實作、零額外依賴，透過 OpenRouter 串接 LLM 做語音指令理解與任務路由，並支援語音回話與記詞。",
+      "feasibility": "僅支援 macOS 26+ Apple Silicon；需自備 OpenRouter API Key（宣稱每小時約人民幣一塊五），安裝包僅約 2MB，安裝門檻低。",
+      "limits": "僅限 macOS 環境；依賴 OpenRouter 第三方服務的可用性與費用；License 為 PolyForm Noncommercial，禁止商業用途。",
+      "reason": "零依賴原生實作、短時間內獲得 262 星，語音驅動 AI Agent 操控整個系統是明確的新興 AI 整合場景，且功能完整、可立即試用。"
+    },
+    {
+      "full_name": "unicodef1wn/aiskilltree",
+      "html_url": "https://github.com/unicodef1wn/aiskilltree",
+      "stars": 79,
+      "selected": false,
+      "reason": "屬於 AI 學習資源索引/路線圖網站（53,584 筆外部連結依技能分類），並非可直接執行或整合的 AI 工具，與每日精選聚焦「新興整合工具」的定位不符。"
+    },
+    {
+      "full_name": "Zenshi-dev/zenshi",
+      "html_url": "https://github.com/Zenshi-dev/zenshi",
+      "stars": 53,
+      "selected": true,
+      "summary": "桌面端 coding agent，整合 OpenAI/Anthropic/Gemini/DeepSeek/OpenRouter/Ollama 多家供應商並支援多組 API key 自動 429/5xx failover，可平行執行子代理或多代理 Swarm，並以沙箱機制回滾工作區編輯。",
+      "tech": "核心引擎為 Rust（zenshi-native 二進位），另提供桌面殼層、CLI、JSON-RPC 2.0、ACP 協定與 TypeScript SDK 等多種介面。",
+      "feasibility": "提供 Windows/macOS/Linux 安裝包並內建自動更新，不需自行編譯；需自備各 LLM 供應商的 API Key 才能使用對應模型。",
+      "limits": "多 Key failover 與多代理 Swarm 是較新的功能，成熟度與社群規模仍待觀察；文件主要面向有一定開發經驗的使用者。",
+      "reason": "多供應商容錯路由＋多代理 Swarm＋沙箱回滾是少見的完整 AI coding agent 整合方案，介面涵蓋桌面/CLI/SDK，架構設計成熟。"
+    },
+    {
+      "full_name": "DanielOu1208/ocb",
+      "html_url": "https://github.com/DanielOu1208/ocb",
+      "stars": 35,
+      "selected": false,
+      "reason": "為 OpenCode 終端機應用的非官方實驗性重寫（以 Blood 語言改寫），作者明確聲明「非官方、不提供支援」，功能與既有 OpenCode 重複，主要差異僅在記憶體/啟動效能。"
+    },
+    {
+      "full_name": "OraLLMCompress/ora-vllm",
+      "html_url": "https://github.com/OraLLMCompress/ora-vllm",
+      "stars": 32,
+      "selected": true,
+      "summary": "第三方 vLLM CUDA kernel 外掛，讓 GGUF 與 EXL3 量化模型以「exact-wire」單一駐留權重副本直接在 VRAM 執行，避免額外的解碼權重副本與磁碟暫存，藉此提升本地大模型推理的顯存效率。",
+      "tech": "以 `vllm.general_plugins` 進入點形式安裝，搭配 PyPI 的 `humming-kernels`，不需 fork `vllm` 或 `humming-kernels`；底層以 C++20 + CUDA 於首次啟動時現場編譯啟動器。",
+      "feasibility": "`pip install ora-vllm` 即可安裝，但需要 CUDA GPU、g++/clang++ 編譯器與 CUDA headers；對已在本地用 vLLM 跑量化模型的使用者可直接受益。",
+      "limits": "僅支援 CUDA GPU 環境，不支援 CPU 或其他加速器；依賴特定版本的 `vllm`/`humming-kernels`，屬於較新的第三方專案，生態尚未廣泛驗證。",
+      "reason": "針對本地 LLM 量化推理的顯存效率做了具體、可驗證的技術改進（單一駐留權重副本、直接 GGUF 串流），對自架模型使用者有實質價值。"
+    },
+    {
+      "full_name": "duozokker/hermes-agent-blood",
+      "html_url": "https://github.com/duozokker/hermes-agent-blood",
+      "stars": 24,
+      "selected": false,
+      "reason": "為 Nous Research 旗下 Hermes Agent 的非官方重寫（同樣使用 Blood 語言），功能與原版重複，且自述僅 4,879/7,874 項既有行為通過驗證，仍屬 WIP 階段，尚未經真實帳號/頻道驗證。"
+    }
+  ]
+}
