@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-02",
+  "status": "success",
+  "query": "topic:artificial-intelligence created:>=2026-12-31 stars:>=20 | topic:machine-learning created:>=2026-12-31 stars:>=20 | topic:llm created:>=2026-12-31 stars:>=20 | topic:ai-agent created:>=2026-12-31 stars:>=20 | topic:generative-ai created:>=2026-12-31 stars:>=20",
+  "notice": {
+    "lede": "今天候選數量偏少（僅 6 個），且其中一個打著「免費 AI API 大全」旗號的高星倉庫實為引導使用者規避免費額度限制與存取未審查模型的推廣型目錄，未列入精選。",
+    "body": "入選的三個專案方向各異：voicedive 延續近兩日的熱度(從 262 星漲到 448 星)，持續展示「語音驅動本機 AI Agent 操控整個系統」這個新興場景；paddock 是少見的「讓 Claude Code/Codex 等編碼代理長駐運行、具自我改寫能力」的完整開源平台，架構成熟度高；furu-manga-automation 則從個人漫畫創作者的真實痛點出發，示範如何為重複執行的 AI 自動化流程做冪等記錄與續跑判斷，雖星數剛達門檻但概念具體且誠實標註目前僅離線可試。落選的三個分別是：hermes-agent-blood(Nous Research Hermes Agent 的非官方 Blood 重寫版，仍是 WIP、功能未超越原版)、kimi-jailbreak-proxy(明確以繞過模型安全防護為目的的越獄代理)，以及 awesome-free-ai-apis(大量 Telegram 頻道/機器人導流、包含「Top for Abuz」「Uncensored Hub」等暗示規避限制與存取未審查模型的內容，可信度與定位皆與本精選「新興整合工具」不符)。"
+  },
+  "candidates": [
+    {
+      "full_name": "KinGao294/voicedive",
+      "html_url": "https://github.com/KinGao294/voicedive",
+      "stars": 448,
+      "selected": true,
+      "summary": "開源版語音控制 Mac 工具，按下快捷鍵後全程用語音驅動各類 AI Agent(Grok Bot、Codex、Claude、Cursor 等 26 款)，並可穩定操控微信、飛書等應用程式，取代滑鼠操作；會語音回話、有持久記憶、操作時窗口亮藍色光圈提示。",
+      "tech": "Swift 6.2 原生實作、零額外依賴，透過 OpenRouter 按量計費串接 LLM 做語音指令理解與任務路由，本機記憶檔案與安全規則可自行修改。",
+      "feasibility": "僅支援 macOS 26+ Apple Silicon(另有 Windows 試用版)；需自備 OpenRouter API Key，安裝包僅約 2MB，安裝門檻低；作者自測連續使用 1 小時成本約人民幣 1.5 元。",
+      "limits": "License 為 PolyForm Noncommercial，禁止商業用途；作者自陳目前綜合能力約為官方 SkyDive 的六成；僅 Apple 芯片 macOS 為主要支援平台。",
+      "reason": "連續多日候選榜常客，星數持續快速成長(兩天內 262→448)，零依賴原生實作且功能完整、可立即試用，是「語音驅動本機 AI Agent」這個新興場景的代表性專案，故再次選入。"
+    },
+    {
+      "full_name": "7shdcd77cb-ship-it/awesome-free-ai-apis",
+      "html_url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
+      "stars": 376,
+      "selected": false,
+      "reason": "README 充斥大量 Telegram 頻道/機器人導流連結，並包含「Top for Abuz(疑似 Abuse)」「Uncensored Hub(未審查模型)」等明顯引導規避免費額度限制與存取未審查模型的內容區塊，整體定位偏向規避服務條款的推廣型目錄而非本精選鎖定的「新興整合工具」，可信度與適切性存疑(推測：內容可能涉及條款規避或灰色地帶用途)，故不予收錄。"
+    },
+    {
+      "full_name": "wenfengwang/paddock",
+      "html_url": "https://github.com/wenfengwang/paddock",
+      "stars": 155,
+      "selected": true,
+      "summary": "開源平台，讓 Claude Code、Codex 或 Pi 以「長駐、自我改寫」的代理形式運作：每個代理是一個 git 倉庫(自己的 .paddock 資料夾)，可被 GitHub webhook、Slack 訊息、告警、排程或自訂後端喚醒，閒置時休眠、可連續工作數天，並能自行編輯指令/技能/觸發器後提交，每次提交皆經檢查、可回滾失敗版本。",
+      "tech": "單一二進位檔(無需 Docker)，提供 Go/TypeScript SDK 與 HTTP API，可用 E2B、InstaBox 或自有機器(SSH)做每代理獨立沙箱，前端有 React hooks 串流顯示即時工作階段。",
+      "feasibility": "`curl | sh` 一行安裝腳本即可在 macOS/Linux 執行單一伺服器二進位檔，不需帳號或 Docker，文件含完整 Quickstart 與範例程式碼，本地可行性高。",
+      "limits": "License 為 AGPL-3.0 或 Apache-2.0 雙授權；「自我改寫並自動套用」機制雖有提交檢查與回滾，但讓代理自行修改自己的指令與工具仍是較新穎、風險需留意的設計；目前版本與生態成熟度仍待觀察。",
+      "reason": "把「讓編碼代理像常駐服務一樣長期運作、具自我改進能力」這個架構做得完整且文件清楚，涵蓋 SDK、沙箱、回滾等工程細節，在 AI agent 基礎設施類候選中完成度突出，故選入。"
+    },
+    {
+      "full_name": "duozokker/hermes-agent-blood",
+      "html_url": "https://github.com/duozokker/hermes-agent-blood",
+      "stars": 65,
+      "selected": false,
+      "reason": "為 Nous Research 旗下 Hermes Agent 的非官方 Blood 語言重寫版，明確聲明為社群港口、與原作者無關；雖測試覆蓋率有提升(7,108/7,875)，但本質仍是既有工具的效能重寫、未新增能力，且自陳尚未以真實帳號/頻道驗證，與前幾日已分析過的同類候選(ocb、bloodspark 等)性質重複，故不予收錄。"
+    },
+    {
+      "full_name": "wellmade-play/kimi-jailbreak-proxy",
+      "html_url": "https://github.com/wellmade-play/kimi-jailbreak-proxy",
+      "stars": 46,
+      "selected": false,
+      "reason": "明確定位為繞過 Kimi K3.1/K3.2 模型安全防護的「越獄代理」(jailbreak proxy)，與本精選鎖定的正向生產力/整合型工具定位不符，予以剔除。"
+    },
+    {
+      "full_name": "FURUYAN1234/furu-manga-automation",
+      "html_url": "https://github.com/FURUYAN1234/furu-manga-automation",
+      "stars": 20,
+      "selected": true,
+      "summary": "個人漫畫創作者公開的 AI 自動化製作心法：示範如何為「每日固定時段產出新聞漫畫、讀切、LINE 貼圖」這類重複執行的 AI 生成流程做冪等(idempotent)記錄，確保流程中斷後重跑不會重複產生同一批內容，並提供掲載先照合工具離線檢查是否有遺漏投稿管道。",
+      "tech": "以 Markdown 提示詞(prompts/)搭配一支小型 Node.js demo(demo.mjs)示範記錄格式與續跑判斷邏輯，另有獨立的 nano-banana-pro 作畫 App 原始碼供參考。",
+      "feasibility": "MIT 授權，下載 ZIP 或 clone 後直接執行 `demo.mjs` 即可離線試跑記錄/續跑邏輯；作者明確聲明本倉庫不會真的呼叫圖像生成 API、不會扣款、不會排程或投稿，降低誤用風險。",
+      "limits": "星數剛達門檻(20)，屬個人經驗分享性質而非成熟框架；實際產圖、投稿、審查仍需自行串接外部服務與取得授權(作者已在 SERVICES.md 說明相關權利與條款)。",
+      "reason": "從真實創作者的重複性 AI 自動化痛點出發，具體示範「讓下一次 AI 執行知道從哪裡接續」這個在多數 agent 自動化教學中被忽略的冪等性設計，概念小而明確、且誠實標示目前僅離線可試，故選入。"
+    }
+  ]
+}
